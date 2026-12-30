@@ -1282,6 +1282,34 @@
   html[data-view="desktop-mode"] nav.bottom-nav{display:none}
   html[data-view="desktop-mode"] .install-banner{bottom:24px}
   html[data-view="desktop-mode"] .cf-turnstile{transform:scale(1.15);transform-origin:center}
+
+  /* ——— desktop header two-row (2026-12-30): row1 brand | bell/theme/lang,
+     row2 nav (large, own lower line) | auth pills right. Real desktop
+     >=1024 and phone desktop-mode share layout; desktop-mode sizes up. ——— */
+  @media (min-width:1024px){
+    .top-in{flex-wrap:wrap;row-gap:2px}
+    .brand{order:1;margin-inline-end:auto}
+    .notif-wrap{order:2}
+    #themeBtn{order:2}
+    .lang-switch{order:2}
+    nav.main{order:3;flex:0 1 auto;flex-wrap:wrap;gap:2px 6px}
+    nav.main a{font-size:16px;font-weight:600;min-height:48px;padding:10px 12px;gap:8px}
+    nav.main a .nav-icon{width:20px;height:20px}
+    .auth-bar{order:4;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+    #installBtn{order:5}
+  }
+  html[data-view="desktop-mode"] .top-in{flex-wrap:wrap;row-gap:4px;padding-top:12px;padding-bottom:10px}
+  html[data-view="desktop-mode"] .brand{order:1;margin-inline-end:auto}
+  html[data-view="desktop-mode"] .brand b{font-size:22px}
+  html[data-view="desktop-mode"] .brand .mono{width:48px;height:48px;font-size:15px}
+  html[data-view="desktop-mode"] .notif-wrap,html[data-view="desktop-mode"] #themeBtn,html[data-view="desktop-mode"] .lang-switch{order:2}
+  html[data-view="desktop-mode"] nav.main{order:3;flex:0 1 auto;flex-wrap:wrap;gap:2px 8px}
+  html[data-view="desktop-mode"] nav.main a{font-size:19px;font-weight:600;min-height:56px;padding:12px 14px;gap:9px}
+  html[data-view="desktop-mode"] nav.main a .nav-icon{width:23px;height:23px}
+  html[data-view="desktop-mode"] .auth-bar{order:4;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  html[data-view="desktop-mode"] #installBtn{order:5}
+  html[data-view="desktop-mode"] .auth-btn{min-height:54px;font-size:16px;padding:10px 16px}
+  html[data-view="desktop-mode"] .auth-name{font-size:16px;max-width:130px}
 </style>
 </head>
 <body>
