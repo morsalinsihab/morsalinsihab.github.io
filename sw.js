@@ -9,7 +9,7 @@
    IMPORTANT: bump CACHE version on EVERY publish that changes
    index.html or other precached files, so installed apps purge
    the old cache and pick up the new version. */
-var CACHE = 'morsalin-sihab-v3';
+var CACHE = 'morsalin-sihab-v4';
 var PRECACHE = [
   './',
   './index.html',

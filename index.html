@@ -535,6 +535,24 @@
   .auth-btn{border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);color:#cfe5fc;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;line-height:1.5;max-width:100%;white-space:normal;text-align:center}
   .auth-btn:hover{color:#fff;background:rgba(143,193,242,.22)}
   .auth-name{color:#fff;font-size:13.5px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .auth-profile-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);border-radius:999px;padding:3px 13px 3px 4px;min-height:38px;max-width:100%}
+  [dir="rtl"] .auth-profile-btn{padding:3px 4px 3px 13px}
+  .auth-profile-btn:hover{background:rgba(143,193,242,.22)}
+  .auth-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;display:block;background:var(--soft);border:1.5px solid rgba(143,193,242,.7)}
+  .auth-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;border:0}
+  .user-avatar-img{object-fit:cover}
+  .comment-avatar{width:38px;height:38px;border-radius:50%;flex:none;display:block;background:var(--soft);border:1.5px solid var(--soft-line)}
+  .comment-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;border:0}
+  .comment-main{flex:1;min-width:0}
+  .comment-bio{color:var(--muted);font-size:13.5px;margin:1px 0 0;word-break:break-word}
+  .convo-bio{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .profile-photo-edit{display:flex;align-items:center;gap:16px;margin:4px 0 14px;flex-wrap:wrap}
+  .profile-photo-preview{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--soft-line);background:var(--soft);flex:none;display:block}
+  .profile-photo-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:38px;border:0}
+  .profile-photo-actions{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+  .perm-head{display:flex;gap:12px;align-items:center}
+  .perm-avatar{width:44px;height:44px;border-radius:50%;flex:none;display:block;background:var(--soft);border:1.5px solid var(--soft-line)}
+  .perm-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;border:0}
   .modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(1,8,19,.62);display:grid;place-items:center;padding:18px}
   .modal-overlay[hidden]{display:none}
   .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:100%;max-width:min(460px,calc(100vw - 36px));max-height:92vh;overflow:auto;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(2,12,30,.35)}
@@ -556,7 +574,7 @@
   .form-msg[hidden]{display:none}
   .comments{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
   .comments h2{font-size:22px;margin:0 0 14px}
-  .comment{padding:13px 0;border-bottom:1px solid var(--line)}
+  .comment{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
   .comment-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .comment-name{font-weight:700;font-size:15.5px}
   .comment-time{color:var(--muted);font-size:13px}
@@ -2586,7 +2604,7 @@
       emptyHint:'শীঘ্রই নতুন লেখা আসবে, ইনশাআল্লাহ।',deleted:'মুছে ফেলা হয়েছে।',updated:'আপডেট হয়েছে।',
       waitComment:'একটু অপেক্ষা করুন — দুটি মন্তব্যের মাঝে অন্তত ২০ সেকেন্ড বিরতি দিন।',
       duplicateComment:'একই মন্তব্য আবার পাঠানো যাবে না।',
-      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।',chatStatus:'সাধারণত দ্রুত উত্তর দেন',today:'আজ',yesterday:'গতকাল',newMessages:'নতুন বার্তা',attachImage:'ছবি',attachLink:'লিংক',removeAttach:'সরান',chatEmptyHint:'কিছু জানতে চাইলে প্রথম বার্তাটা লিখে পাঠান।',searchConvo:'নাম বা বার্তা খুঁজুন…',unreadOnly:'শুধু অপঠিত',noConvoFound:'কোনো কথোপকথন পাওয়া যায়নি।',photoMsg:'ছবি',relNow:'এখন',relMin:'{n} মি.',relHour:'{n} ঘণ্টা',viewImage:'ছবি বড় করে দেখুন',msgCount:'{n}টি বার্তা'},
+      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।',chatStatus:'সাধারণত দ্রুত উত্তর দেন',today:'আজ',yesterday:'গতকাল',newMessages:'নতুন বার্তা',attachImage:'ছবি',attachLink:'লিংক',removeAttach:'সরান',chatEmptyHint:'কিছু জানতে চাইলে প্রথম বার্তাটা লিখে পাঠান।',searchConvo:'নাম বা বার্তা খুঁজুন…',unreadOnly:'শুধু অপঠিত',noConvoFound:'কোনো কথোপকথন পাওয়া যায়নি।',photoMsg:'ছবি',relNow:'এখন',relMin:'{n} মি.',relHour:'{n} ঘণ্টা',viewImage:'ছবি বড় করে দেখুন',msgCount:'{n}টি বার্তা',myProfile:'আমার প্রোফাইল',profileBioPh:'নিজের সম্পর্কে এক লাইনে লিখুন…',removePhoto:'ছবি সরান',profileHint:'ছবি ও ছোট পরিচিতি মন্তব্য ও বার্তায় আপনার নামের পাশে দেখা যাবে।',profileSaveFailed:'প্রোফাইল সংরক্ষণ হয়নি। আবার চেষ্টা করুন।',profileNameRequired:'নাম দিন।',profilePartial:'নাম সংরক্ষিত হয়েছে, কিন্তু ছবি/bio এখনো চালু হয়নি।'},
     en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
       savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
       loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
@@ -2601,7 +2619,7 @@
       emptyHint:'New writings are coming soon, in shaa Allah.',deleted:'Deleted.',updated:'Updated.',
       waitComment:'Please wait — leave at least 20 seconds between comments.',
       duplicateComment:'The same comment cannot be sent again.',
-      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.',chatStatus:'Usually replies soon',today:'Today',yesterday:'Yesterday',newMessages:'New messages',attachImage:'Photo',attachLink:'Link',removeAttach:'Remove',chatEmptyHint:'Write your first message below to start.',searchConvo:'Search name or message…',unreadOnly:'Unread only',noConvoFound:'No conversations found.',photoMsg:'Photo',relNow:'now',relMin:'{n}m',relHour:'{n}h',viewImage:'View image larger',msgCount:'{n} messages'},
+      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.',chatStatus:'Usually replies soon',today:'Today',yesterday:'Yesterday',newMessages:'New messages',attachImage:'Photo',attachLink:'Link',removeAttach:'Remove',chatEmptyHint:'Write your first message below to start.',searchConvo:'Search name or message…',unreadOnly:'Unread only',noConvoFound:'No conversations found.',photoMsg:'Photo',relNow:'now',relMin:'{n}m',relHour:'{n}h',viewImage:'View image larger',msgCount:'{n} messages',myProfile:'My profile',profileBioPh:'Write one line about yourself…',removePhoto:'Remove photo',profileHint:'Your photo and short bio will appear next to your name in comments and messages.',profileSaveFailed:'Profile could not be saved. Please try again.',profileNameRequired:'Please enter your name.',profilePartial:'Name saved, but photo/bio is not enabled yet.'},
     ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
       savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
       loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
@@ -2616,7 +2634,7 @@
       emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
       waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
       duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
-      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغامات'},
+      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغامات',myProfile:'میرا پروفائل',profileBioPh:'اپنے بارے میں ایک سطر لکھیں…',removePhoto:'تصویر ہٹائیں',profileHint:'آپ کی تصویر اور مختصر تعارف تبصروں اور پیغامات میں آپ کے نام کے ساتھ نظر آئے گا۔',profileSaveFailed:'پروفائل محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔',profileNameRequired:'نام لکھیں۔',profilePartial:'نام محفوظ ہو گیا، لیکن تصویر/bio ابھی فعال نہیں۔'},
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
@@ -2631,7 +2649,7 @@
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة'}
+      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
   };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
@@ -2923,6 +2941,57 @@
     return (typeof aboutPhotoSrc === 'function')
       ? aboutPhotoSrc(PROFILE_ROW) : 'profile.jpg';
   }
+  /* ——— user profile (প্রতিটা account-এর নিজের ছবি/bio) ———
+     অন্যের ছবি/bio আসে public_profiles view থেকে (id, নাম, ছবি,
+     bio — email/permissions কখনো public নয়)। View/column এখনো
+     তৈরি না হলে query ব্যর্থ হবে, তখন initial avatar-ই দেখাবে। */
+  var PUBLIC_PROFILES = {};
+  var PUBLIC_PROFILE_TRIED = {};
+  function googleAvatarUrl(user){
+    var meta = user && user.user_metadata ? user.user_metadata : {};
+    return safeHttpUrl(meta.avatar_url || meta.picture || '');
+  }
+  function ownAvatarUrl(){
+    if (currentProfile && currentProfile.avatar_url){
+      var uploaded = safeHttpUrl(currentProfile.avatar_url);
+      if (uploaded) return uploaded;
+    }
+    return googleAvatarUrl(currentUser);
+  }
+  function publicProfileOf(id){
+    return id ? (PUBLIC_PROFILES[id] || null) : null;
+  }
+  function fetchPublicProfiles(ids){
+    var want = [];
+    (ids || []).forEach(function(id){
+      if (id && !PUBLIC_PROFILES[id] && !PUBLIC_PROFILE_TRIED[id] &&
+          want.indexOf(id) === -1) want.push(id);
+    });
+    if (!sb || !want.length) return Promise.resolve();
+    want.forEach(function(id){ PUBLIC_PROFILE_TRIED[id] = true; });
+    return sb.from('public_profiles')
+      .select('id,display_name,avatar_url,bio').in('id', want)
+      .then(function(res){
+        if (!res.error && res.data) res.data.forEach(function(row){
+          PUBLIC_PROFILES[row.id] = row;
+        });
+      }).catch(function(){});
+  }
+  function userAvatar(name, url, className, initialClassName){
+    var safe = safeHttpUrl(url);
+    if (!safe) return initialAvatar(name, initialClassName || className);
+    var img = document.createElement('img');
+    img.className = className + ' user-avatar-img';
+    img.src = safe;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', function(){
+      if (img.parentNode)
+        img.parentNode.replaceChild(
+          initialAvatar(name, initialClassName || className), img);
+    });
+    return img;
+  }
   function fmtClock(iso){
     try {
       return new Intl.DateTimeFormat(LOCALES[currentLang],
@@ -2991,8 +3060,8 @@
           av.loading = 'lazy';
           slot.appendChild(av);
         } else {
-          slot.appendChild(initialAvatar(item.name,
-            'chat-avatar chat-avatar-initial'));
+          slot.appendChild(userAvatar(item.name, item.avatarUrl,
+            'chat-avatar', 'chat-avatar chat-avatar-initial'));
         }
       }
       wrap.appendChild(slot);
@@ -3044,12 +3113,33 @@
       bubble.appendChild(time);
     }
     wrap.appendChild(bubble);
+    if (item.own && opts.groupEnd){
+      var ownSlot = el('span', 'chat-avatar-slot');
+      if (item.name === 'Morsalin Sihab'){
+        var ownAv = document.createElement('img');
+        ownAv.className = 'chat-avatar';
+        ownAv.src = morsalinPhoto();
+        ownAv.alt = '';
+        ownAv.loading = 'lazy';
+        ownSlot.appendChild(ownAv);
+      } else {
+        ownSlot.appendChild(userAvatar(item.name, item.avatarUrl,
+          'chat-avatar', 'chat-avatar chat-avatar-initial'));
+      }
+      wrap.appendChild(ownSlot);
+    }
     return wrap;
   }
   function mergeThread(messages, replies, ownIsSender){
     var items = [];
     (messages || []).forEach(function(m){
-      items.push({ own: ownIsSender, name: m.display_name || '',
+      var pub = publicProfileOf(m.user_id);
+      items.push({ own: ownIsSender,
+        name: (pub && pub.display_name) || m.display_name || '',
+        avatarUrl: (pub && pub.avatar_url) ||
+          (currentUser && m.user_id === currentUser.id
+            ? ownAvatarUrl() : ''),
+        userId: m.user_id,
         body: m.body || '', link: m.link_url, image: m.image_url,
         at: m.created_at, isRead: !!m.is_read, kind: 'message' });
     });
@@ -3194,6 +3284,8 @@
           .then(function(r2){
             if (!currentUser || currentUser.id !== uid) return;
             var replies = r2.error ? [] : r2.data;
+            return fetchPublicProfiles([uid]).then(function(){
+            if (!currentUser || currentUser.id !== uid) return;
             paintThread(box, mergeThread(messages, replies, true),
               at('noMyMessages'), at('chatEmptyHint'));
             var latest = 0;
@@ -3206,6 +3298,7 @@
                 ? new Date(latest).toISOString() : undefined);
               renderAuthBar();
             }
+            });
           });
       }).catch(function(){});
   }
@@ -3251,6 +3344,205 @@
     }
     openMessage(true);
   }
+  /* ——— আমার প্রোফাইল: নিজের ছবি / নাম / bio ——— */
+  function openMyProfile(){
+    if (!currentUser){ openAuth('signin'); return; }
+    openModal(at('myProfile'), function(modal, close){
+      var form = el('form', '');
+      var removePhoto = false;
+      var photoEdit = el('div', 'profile-photo-edit');
+      var previewSlot = el('span', '');
+      function paintPreview(url){
+        previewSlot.textContent = '';
+        if (url && /^(blob:|data:)/.test(url)){
+          var img = document.createElement('img');
+          img.className = 'profile-photo-preview';
+          img.src = url;
+          img.alt = '';
+          previewSlot.appendChild(img);
+          return;
+        }
+        previewSlot.appendChild(userAvatar(
+          displayNameOf(currentUser, currentProfile), url,
+          'profile-photo-preview',
+          'profile-photo-preview profile-photo-initial'));
+      }
+      paintPreview(ownAvatarUrl());
+      photoEdit.appendChild(previewSlot);
+      var photoActions = el('div', 'profile-photo-actions');
+      var pick = el('label', 'about-photo-pick');
+      var fileIn = document.createElement('input');
+      fileIn.type = 'file';
+      fileIn.accept = 'image/*,.heic,.heif';
+      pick.appendChild(fileIn);
+      pick.appendChild(document.createTextNode(at('aboutPhotoUpload')));
+      photoActions.appendChild(pick);
+      var removeBtn = el('button', 'ghost-btn', at('removePhoto'));
+      removeBtn.type = 'button';
+      removeBtn.hidden = !(currentProfile && currentProfile.avatar_url);
+      photoActions.appendChild(removeBtn);
+      photoEdit.appendChild(photoActions);
+      form.appendChild(photoEdit);
+      form.appendChild(el('p', 'admin-meta', at('profileHint')));
+      var nameIn = textInput();
+      nameIn.required = true;
+      nameIn.maxLength = 80;
+      nameIn.autocomplete = 'name';
+      nameIn.value = displayNameOf(currentUser, currentProfile);
+      form.appendChild(field(at('name'), nameIn));
+      var bioIn = document.createElement('textarea');
+      bioIn.maxLength = 200;
+      bioIn.style.minHeight = '76px';
+      bioIn.placeholder = at('profileBioPh');
+      bioIn.value = currentProfile && currentProfile.bio
+        ? currentProfile.bio : '';
+      form.appendChild(field(at('aboutBio'), bioIn));
+      var emailIn = textInput('email');
+      emailIn.value = currentUser.email || '';
+      emailIn.readOnly = true;
+      form.appendChild(field(at('email'), emailIn));
+      var btn = el('button', 'primary-btn', at('save'));
+      btn.type = 'submit';
+      form.appendChild(btn);
+      var msg = el('p', 'form-msg');
+      msg.setAttribute('role', 'status');
+      msg.hidden = true;
+      form.appendChild(msg);
+      function fail(text){
+        btn.disabled = false;
+        msg.textContent = text;
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+        showToast(text);
+      }
+      fileIn.addEventListener('change', function(){
+        var file = fileIn.files && fileIn.files[0];
+        if (!file) return;
+        if (!isPhotoFile(file)){
+          fileIn.value = '';
+          fail(at('aboutPhotoBadFormat'));
+          return;
+        }
+        removePhoto = false;
+        removeBtn.hidden = false;
+        msg.hidden = true;
+        try {
+          paintPreview(URL.createObjectURL(file));
+        } catch (e) {
+          var reader = new FileReader();
+          reader.onload = function(){ paintPreview(reader.result); };
+          reader.readAsDataURL(file);
+        }
+      });
+      removeBtn.addEventListener('click', function(){
+        fileIn.value = '';
+        removePhoto = true;
+        removeBtn.hidden = true;
+        paintPreview(googleAvatarUrl(currentUser));
+      });
+      function finish(payload, partial){
+        currentProfile = Object.assign({}, currentProfile || {},
+          { id: currentUser.id, email: currentUser.email }, payload);
+        PUBLIC_PROFILES[currentUser.id] = {
+          id: currentUser.id,
+          display_name: payload.display_name,
+          avatar_url: payload.avatar_url || null,
+          bio: payload.bio || null
+        };
+        btn.disabled = false;
+        renderAuthBar();
+        if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (currentArticle &&
+            !document.getElementById('view-article').hidden) route(false);
+        showToast(partial ? at('profilePartial') : at('saved'));
+        close();
+      }
+      function saveProfile(payload){
+        sb.from('profiles').update(payload).eq('id', currentUser.id)
+          .select('id,display_name,avatar_url,bio')
+          .then(function(res){
+            if (!res.error && res.data && res.data.length){
+              finish(payload, false);
+              return;
+            }
+            var errText = res.error
+              ? (res.error.code + ' ' + res.error.message) : '';
+            var missingColumn = /avatar_url|bio|PGRST204|42703/
+              .test(errText);
+            if (missingColumn){
+              /* avatar_url/bio column এখনো তৈরি হয়নি — অন্তত
+                 নামটা save করার চেষ্টা, বাকিটা পরে চালু হবে */
+              sb.from('profiles')
+                .update({ display_name: payload.display_name })
+                .eq('id', currentUser.id).select('id')
+                .then(function(r2){
+                  if (!r2.error && r2.data && r2.data.length){
+                    finish({ display_name: payload.display_name,
+                      avatar_url: currentProfile &&
+                        currentProfile.avatar_url || null,
+                      bio: currentProfile && currentProfile.bio || null },
+                      true);
+                  } else {
+                    fail(at('profileSaveFailed') +
+                      (errText ? ' (' + errText + ')' : ''));
+                  }
+                }).catch(function(){
+                  fail(at('profileSaveFailed'));
+                });
+              return;
+            }
+            fail(at('profileSaveFailed') +
+              (errText ? ' (' + errText + ')' : ''));
+          }).catch(function(err){
+            fail(at('profileSaveFailed') + ' (' +
+              (err && err.message ? err.message : String(err)) + ')');
+          });
+      }
+      form.addEventListener('submit', function(event){
+        event.preventDefault();
+        if (!sb || !currentUser) return;
+        var name = nameIn.value.trim();
+        if (!name){ fail(at('profileNameRequired')); return; }
+        var payload = {
+          display_name: name,
+          bio: bioIn.value.trim().slice(0, 200) || null,
+          avatar_url: removePhoto ? null
+            : (currentProfile && currentProfile.avatar_url || null)
+        };
+        var file = fileIn.files && fileIn.files[0];
+        btn.disabled = true;
+        msg.hidden = true;
+        if (!file){ saveProfile(payload); return; }
+        msg.textContent = at('aboutUploading');
+        msg.className = 'form-msg';
+        msg.hidden = false;
+        processAboutPhoto(file, function(perr, blob, ctype, ext){
+          if (perr){ fail(at('aboutPhotoBadFormat')); return; }
+          var path = currentUser.id + '/avatar-' + Date.now() +
+            '.' + (ext || 'jpg').replace(/[^a-z0-9]/g, '');
+          sb.storage.from('message-images')
+            .upload(path, blob, { contentType: ctype, upsert: false })
+            .then(function(res){
+              if (res.error){
+                fail(at('aboutUploadFailed') + ' (' +
+                  res.error.message + ')');
+                return;
+              }
+              var pub = sb.storage.from('message-images')
+                .getPublicUrl(path);
+              var url = pub && pub.data ? pub.data.publicUrl : '';
+              if (!url){ fail(at('aboutUploadFailed')); return; }
+              payload.avatar_url = url;
+              saveProfile(payload);
+            }).catch(function(err){
+              fail(at('aboutUploadFailed') + ' (' +
+                (err && err.message ? err.message : String(err)) + ')');
+            });
+        });
+      });
+      modal.appendChild(form);
+    });
+  }
   function renderAuthBar(){
     var bar = document.getElementById('authBar');
     if (!bar) return;
@@ -3263,9 +3555,17 @@
       renderMsgFab();
       return;
     }
+    var profileBtn = el('button', 'auth-profile-btn');
+    profileBtn.type = 'button';
+    profileBtn.title = at('myProfile');
+    profileBtn.setAttribute('aria-label', at('myProfile'));
+    profileBtn.appendChild(userAvatar(
+      displayNameOf(currentUser, currentProfile), ownAvatarUrl(),
+      'auth-avatar', 'auth-avatar auth-avatar-initial'));
     var name = el('span', 'auth-name', displayNameOf(currentUser, currentProfile));
-    name.title = currentUser.email || '';
-    bar.appendChild(name);
+    profileBtn.appendChild(name);
+    profileBtn.addEventListener('click', openMyProfile);
+    bar.appendChild(profileBtn);
     var savedBtn = el('button', 'auth-btn');
     savedBtn.type = 'button';
     savedBtn.appendChild(svgIcon('bookmark'));
@@ -3762,11 +4062,22 @@
   }
   function commentNode(comment, reload, likeInfo, postId){
     var node = el('div', 'comment');
+    var pub = publicProfileOf(comment.user_id);
+    var cname = (pub && pub.display_name) || comment.display_name || '';
+    var cavatar = (pub && pub.avatar_url) ||
+      (currentUser && comment.user_id === currentUser.id
+        ? ownAvatarUrl() : '');
+    node.appendChild(userAvatar(cname, cavatar,
+      'comment-avatar', 'comment-avatar comment-avatar-initial'));
+    var main = el('div', 'comment-main');
+    node.appendChild(main);
     var head = el('div', 'comment-head');
-    head.appendChild(el('span', 'comment-name', comment.display_name || ''));
+    head.appendChild(el('span', 'comment-name', cname));
     head.appendChild(el('span', 'comment-time', fmtTime(comment.created_at)));
-    node.appendChild(head);
-    node.appendChild(el('p', 'comment-body', comment.body || ''));
+    main.appendChild(head);
+    if (pub && pub.bio)
+      main.appendChild(el('p', 'comment-bio', pub.bio));
+    main.appendChild(el('p', 'comment-body', comment.body || ''));
     var actions = el('div', 'comment-actions');
     var info = (likeInfo && likeInfo[comment.id]) || { count: 0, mine: false };
     var likeBtn = el('button', 'mini-btn');
@@ -3816,10 +4127,10 @@
         if (area) area.focus();
       });
       actions.appendChild(replyBtn);
-      node.appendChild(actions);
-      node.appendChild(replySlot);
+      main.appendChild(actions);
+      main.appendChild(replySlot);
     } else {
-      node.appendChild(actions);
+      main.appendChild(actions);
     }
     var canDelete = currentUser &&
       (comment.user_id === currentUser.id || hasPerm('moderate_comments'));
@@ -3864,6 +4175,9 @@
                   likeInfo[row.comment_id].mine = true;
               });
             }
+            return fetchPublicProfiles(comments.map(function(c){
+              return c.user_id;
+            })).then(function(){
             list.textContent = '';
             var byId = {};
             comments.forEach(function(c){ byId[c.id] = c; });
@@ -3886,6 +4200,7 @@
                 });
                 list.appendChild(box);
               }
+            });
             });
           });
       })
@@ -5136,6 +5451,12 @@
       return Object.keys(byUser).map(function(uid){
         var convo = byUser[uid];
         var ids = convo.messages.map(function(m){ return m.id; });
+        var pub = publicProfileOf(uid);
+        if (pub){
+          if (pub.display_name) convo.name = pub.display_name;
+          convo.avatarUrl = pub.avatar_url || '';
+          convo.bio = pub.bio || '';
+        }
         convo.replies = cache.replies.filter(function(r){
           return ids.indexOf(r.message_id) !== -1;
         });
@@ -5199,9 +5520,12 @@
           var item = el('button', 'convo-item' +
             (convo.unread ? ' has-unread' : ''));
           item.type = 'button';
-          item.appendChild(initialAvatar(convo.name, 'convo-avatar'));
+          item.appendChild(userAvatar(convo.name, convo.avatarUrl,
+            'convo-avatar', 'convo-avatar'));
           var main = el('span', 'convo-main');
           main.appendChild(el('span', 'convo-name', convo.name || '—'));
+          if (convo.bio)
+            main.appendChild(el('span', 'convo-bio', convo.bio));
           var preview = convo.last
             ? ((convo.last.own ? '↩ ' : '') +
                (convo.last.body || convo.last.link ||
@@ -5255,12 +5579,13 @@
         renderList();
       });
       head.appendChild(backBtn);
-      head.appendChild(initialAvatar(convo.name,
+      head.appendChild(userAvatar(convo.name, convo.avatarUrl,
+        'chat-head-avatar',
         'chat-head-avatar chat-head-avatar-initial'));
       var headMain = el('div', 'chat-head-main');
       headMain.appendChild(el('h2', '', convo.name || '—'));
       headMain.appendChild(el('p', 'chat-head-status',
-        at('msgCount').replace('{n}',
+        convo.bio || at('msgCount').replace('{n}',
           formatNumber(convo.items.length))));
       head.appendChild(headMain);
       wrap.appendChild(head);
@@ -5353,6 +5678,9 @@
             return null;
           }
           cache.messages = res.data || [];
+          return fetchPublicProfiles(cache.messages.map(function(m){
+            return m.user_id;
+          })).then(function(){
           return fetchReplies(cache.messages.map(function(m){ return m.id; }))
             .then(function(r2){
               cache.replies = r2.error ? [] : r2.data;
@@ -5371,6 +5699,7 @@
               }
               renderList();
             });
+          });
         }).catch(function(){});
     }
     load(false);
@@ -5474,9 +5803,18 @@
         }
         (res.data || []).forEach(function(profile){
           var card = el('div', 'admin-card');
-          var head = el('p', 'admin-body', profile.display_name || '');
-          card.appendChild(head);
-          card.appendChild(el('p', 'perm-email', profile.email || ''));
+          var permHead = el('div', 'perm-head');
+          permHead.appendChild(userAvatar(profile.display_name || '',
+            profile.avatar_url, 'perm-avatar',
+            'perm-avatar perm-avatar-initial'));
+          var permMain = el('div', '');
+          permMain.appendChild(el('p', 'admin-body',
+            profile.display_name || ''));
+          permMain.appendChild(el('p', 'perm-email', profile.email || ''));
+          if (profile.bio)
+            permMain.appendChild(el('p', 'perm-email', profile.bio));
+          permHead.appendChild(permMain);
+          card.appendChild(permHead);
           var rootRow = profile.email === ROOT_EMAIL;
           if (rootRow) card.appendChild(el('p', 'perm-email', at('rootAdmin')));
           var row = el('div', 'perm-row');
@@ -5535,10 +5873,14 @@
             list.appendChild(el('p', 'admin-empty', at('noComments')));
             return;
           }
+          fetchPublicProfiles(res.data.map(function(c){
+            return c.user_id;
+          })).then(function(){
           res.data.forEach(function(comment){
             var card = el('div', 'admin-card');
             card.appendChild(commentNode(comment, load));
             list.appendChild(card);
+          });
           });
         });
     }
