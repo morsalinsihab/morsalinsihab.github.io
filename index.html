@@ -965,6 +965,26 @@
   .now-sec h3{margin:0 0 6px;font-size:23px}
   .now-updated{color:var(--muted);font-size:13.5px;margin:0 0 12px}
   .now-body p{margin:10px 0}
+
+  /* ——— notifications / typing / push ——— */
+  .notif-wrap{position:relative;flex:none}
+  .notif-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:999px;background:#d64545;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+  .notif-badge[hidden]{display:none}
+  .notif-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;width:min(360px,88vw);max-height:min(70vh,560px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(2,12,30,.28);z-index:120;padding:14px}
+  .notif-panel[hidden]{display:none}
+  .notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .notif-head h3{margin:0;font-size:18px}
+  .notif-item{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 4px;color:var(--ink);font:inherit}
+  .notif-item:hover{background:var(--band)}
+  .notif-item.unread .notif-text{font-weight:800}
+  .notif-text{display:block;font-size:15px;line-height:1.5}
+  .notif-sub{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .notif-time{display:block;color:var(--muted);font-size:12.5px}
+  .notif-empty{color:var(--muted);text-align:center;padding:22px 8px}
+  .push-box{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+  .push-box b{font-size:15px}.push-box p{color:var(--muted);font-size:13.5px;margin:4px 0 10px}
+  .typing-row{padding:4px 18px;color:var(--muted);font-size:13.5px;font-style:italic}
+  .typing-row[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -984,6 +1004,10 @@
       <a href="#reviews" data-nav="reviews"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h13.5V20H5z"/><path d="M5 17.5h13.5"/><path fill="currentColor" stroke="none" d="M11.75 7.2l1.05 2.15 2.35.35-1.7 1.65.4 2.35-2.1-1.1-2.1 1.1.4-2.35-1.7-1.65 2.35-.35z"/></svg><span data-i18n="reviews">বুক রিভিউ</span></a>
       <a href="#about" data-nav="about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg><span data-i18n="about">পরিচিতি</span></a>
     </nav>
+    <div class="notif-wrap">
+      <button class="icon-btn" id="notifBtn" type="button" aria-label="বিজ্ঞপ্তি" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="notif-badge" id="notifBadge" hidden></span></button>
+      <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="বিজ্ঞপ্তি"></div>
+    </div>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="থিম বদলান" data-i18n-aria="theme">◐</button>
     <!-- ভাষা বদল: header-এর কোণে dark/light বাটনের পাশে ছোট হালকা অপশন;
          ক্রম: English, বাংলা, العربية, اردو -->
@@ -1159,6 +1183,7 @@
       <div class="chat-thread" id="chatThread" aria-live="polite"></div>
       <button type="button" class="chat-new-pill" id="chatNewPill" hidden></button>
     </div>
+    <p class="typing-row" id="chatTyping" hidden></p>
     <p class="form-msg" id="messageMsg" role="status" hidden style="padding:0 18px"></p>
     <form id="messageForm" class="chat-composer">
       <div class="chat-attach-menu" id="chatAttachMenu" hidden>
@@ -2566,6 +2591,10 @@
     renderSearch();
     if (typeof renderAuthBar === 'function') renderAuthBar();
     if (typeof applyAuthTexts === 'function') applyAuthTexts();
+    if (typeof renderNotifBadge === 'function') renderNotifBadge();
+    var np = document.getElementById('notifPanel');
+    if (np && !np.hidden && typeof renderNotifPanel === 'function')
+      renderNotifPanel();
     if (!document.getElementById('messageModal').hidden &&
         typeof renderChatThread === 'function'){
       var chatArea = document.getElementById('messageBody');
@@ -3540,7 +3569,7 @@
         return;
       }
       renderChatThread(false);
-    }, 10000);
+    }, (typeof realtimeOk !== 'undefined' && realtimeOk) ? 30000 : 10000);
   }
   function stopChatPolling(){
     if (chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer = null; }
@@ -4051,6 +4080,8 @@
     document.getElementById('messageBody').addEventListener('input', function(){
       autoGrowTextarea(this);
       updateChatSendState();
+      if (currentUser && this.value.trim())
+        sendTyping(currentUser.id, 'user');
     });
     document.getElementById('messageBody').addEventListener('keydown', function(event){
       if (event.key === 'Enter' && !event.shiftKey){
@@ -4269,6 +4300,7 @@
     });
     return form;
   }
+  var commentsRealtimeTarget = null;
   function appendComments(page, entry){
     var section = el('section', 'comments');
     section.appendChild(el('h2', '', at('comments')));
@@ -4276,6 +4308,7 @@
     list.appendChild(el('p', 'comments-empty', at('loading')));
     section.appendChild(list);
     var postId = commentPostId(entry);
+    commentsRealtimeTarget = { list: list, postId: postId };
     function reload(){ loadComments(list, postId); }
     if (currentUser){
       section.appendChild(commentForm(postId, null, reload, false));
@@ -6134,6 +6167,11 @@
       pill.hidden = true;
       threadWrap.appendChild(pill);
       wrap.appendChild(threadWrap);
+      var typingRow = el('p', 'typing-row');
+      typingRow.id = 'adminTyping';
+      typingRow.hidden = true;
+      wrap.appendChild(typingRow);
+      typingChannelFor(convo.userId);
       var form = el('form', 'chat-composer');
       var row = el('div', 'chat-input-row');
       var area = document.createElement('textarea');
@@ -6156,6 +6194,7 @@
       area.addEventListener('input', function(){
         autoGrowTextarea(area);
         sendBtn.disabled = !area.value.trim();
+        if (area.value.trim()) sendTyping(convo.userId, 'admin');
       });
       area.addEventListener('keydown', function(event){
         if (event.key === 'Enter' && !event.shiftKey){
@@ -6247,7 +6286,9 @@
         return;
       }
       load(true);
-    }, 10000);
+    }, (typeof realtimeOk !== 'undefined' && realtimeOk) ? 30000 : 10000);
+    var inboxRealtimeHandler = function(){ load(true); };
+    window.addEventListener('ms-realtime-message', inboxRealtimeHandler);
     return sec;
   }
 
@@ -6497,10 +6538,374 @@
         rerenderLists();
         renderSearch();
         fetchCounts();
+        refreshNotifications();
         if (!document.getElementById('view-article').hidden) route(false);
       });
   }
 
+
+  /* ——— notification center + realtime + typing + push ———
+     Notifications derive from real rows (posts/messages/replies/
+     comments); nothing is faked. Realtime needs the tables in the
+     supabase_realtime publication; if unavailable, polling stays. */
+  var NOTIFS = [];
+  var realtimeOk = false;
+  var realtimeChannel = null;
+  var typingChannels = {};
+  var typingTimers = {};
+  var VAPID_PUBLIC_KEY = 'BOjrKWb-9WO7fzLMjifPmDJltW0CtFsLZPWOcnXGaYzYwp4mr3e_UbKHPPEuegKWQyVfyHV3Gd11TvdslengnlQ';
+  function notifSeenAt(){
+    try {
+      var raw = window.localStorage.getItem('ms-notif-seen');
+      var ms = raw ? Date.parse(raw) : 0;
+      return isNaN(ms) ? 0 : ms;
+    } catch (e) { return 0; }
+  }
+  function renderNotifBadge(){
+    var badge = document.getElementById('notifBadge');
+    if (!badge) return;
+    var seen = notifSeenAt();
+    var n = NOTIFS.filter(function(item){
+      return Date.parse(item.at) > seen;
+    }).length;
+    badge.hidden = !(n > 0);
+    badge.textContent = n > 0 ? formatNumber(n) : '';
+    var btn = document.getElementById('notifBtn');
+    if (btn) btn.setAttribute('aria-label',
+      at('notifications') + (n > 0 ? ' (' + formatNumber(n) + ')' : ''));
+  }
+  function refreshNotifications(){
+    if (!sb) return Promise.resolve();
+    var uid = currentUser ? currentUser.id : null;
+    var items = [];
+    var jobs = [];
+    jobs.push(sb.from('posts').select('*')
+      .order('created_at', { ascending: false }).limit(30)
+      .then(function(res){
+        (res.data || []).forEach(function(row){
+          if (row.type === 'profile' || row.type === 'now') return;
+          if (row.status && row.status !== 'published') return;
+          if (row.publish_at && Date.parse(row.publish_at) > Date.now()) return;
+          if (uid && row.author_id === uid) return;
+          items.push({ id: 'post-' + row.id, kind: 'post',
+            text: at('notifNewPost'),
+            sub: localized(row.title, 'bn'),
+            at: row.created_at, hash: '#post/' + row.id });
+        });
+      }).catch(function(){}));
+    if (currentUser && hasPerm('read_messages')){
+      jobs.push(sb.from('messages').select('*')
+        .order('created_at', { ascending: false }).limit(30)
+        .then(function(res){
+          (res.data || []).filter(function(m){ return !m.is_read; })
+            .slice(0, 10).forEach(function(m){
+              items.push({ id: 'msg-' + m.id, kind: 'message',
+                text: at('notifMessage'),
+                sub: (m.display_name || '') +
+                  (m.body ? ' · ' + String(m.body).slice(0, 80) : ''),
+                at: m.created_at, action: 'inbox' });
+            });
+        }).catch(function(){}));
+    }
+    if (currentUser && hasPerm('moderate_comments')){
+      jobs.push(sb.from('comments').select('*')
+        .order('created_at', { ascending: false }).limit(30)
+        .then(function(res){
+          (res.data || []).filter(function(c){
+            return c.user_id !== uid;
+          }).slice(0, 10).forEach(function(c){
+            items.push({ id: 'comment-' + c.id, kind: 'comment',
+              text: at('notifComment'),
+              sub: (c.display_name || '') + ' · ' +
+                String(c.body || '').slice(0, 80),
+              at: c.created_at,
+              hash: /^[0-9a-f-]{20,}$/i.test(String(c.post_id))
+                ? '#post/' + c.post_id : '#feed' });
+          });
+        }).catch(function(){}));
+    }
+    if (currentUser && !hasPerm('read_messages')){
+      jobs.push(sb.from('messages').select('id').eq('user_id', uid)
+        .limit(200).then(function(res){
+          var ids = (res.data || []).map(function(m){ return m.id; });
+          if (!ids.length) return null;
+          return sb.from('message_replies').select('*')
+            .in('message_id', ids)
+            .order('created_at', { ascending: false }).limit(20)
+            .then(function(r2){
+              (r2.data || []).filter(function(r){
+                return r.admin_id !== uid;
+              }).slice(0, 10).forEach(function(r){
+                items.push({ id: 'reply-' + r.id, kind: 'reply',
+                  text: at('notifReply'),
+                  sub: String(r.body || '').slice(0, 80),
+                  at: r.created_at, action: 'chat' });
+              });
+            });
+        }).catch(function(){}));
+    }
+    if (currentUser){
+      jobs.push(sb.from('comments').select('id').eq('user_id', uid)
+        .limit(200).then(function(res){
+          var ids = (res.data || []).map(function(c){ return c.id; });
+          if (!ids.length) return null;
+          return sb.from('comments').select('*')
+            .in('parent_id', ids)
+            .order('created_at', { ascending: false }).limit(20)
+            .then(function(r2){
+              (r2.data || []).filter(function(c){
+                return c.user_id !== uid;
+              }).slice(0, 10).forEach(function(c){
+                items.push({ id: 'creply-' + c.id, kind: 'commentReply',
+                  text: at('notifCommentReply'),
+                  sub: (c.display_name || '') + ' · ' +
+                    String(c.body || '').slice(0, 80),
+                  at: c.created_at,
+                  hash: /^[0-9a-f-]{20,}$/i.test(String(c.post_id))
+                    ? '#post/' + c.post_id : '#feed' });
+              });
+            });
+        }).catch(function(){}));
+    }
+    return Promise.all(jobs).then(function(){
+      var seenIds = {};
+      NOTIFS = items.filter(function(item){
+        if (seenIds[item.id]) return false;
+        seenIds[item.id] = true;
+        return true;
+      }).sort(function(a, b){
+        return Date.parse(b.at) - Date.parse(a.at);
+      }).slice(0, 30);
+      renderNotifBadge();
+      var panel = document.getElementById('notifPanel');
+      if (panel && !panel.hidden) renderNotifPanel();
+    }).catch(function(){});
+  }
+  function renderNotifPanel(){
+    var panel = document.getElementById('notifPanel');
+    if (!panel) return;
+    panel.textContent = '';
+    var head = el('div', 'notif-head');
+    head.appendChild(el('h3', '', at('notifications')));
+    var markBtn = el('button', 'mini-btn', at('markAllRead'));
+    markBtn.type = 'button';
+    markBtn.addEventListener('click', function(){
+      try {
+        window.localStorage.setItem(
+          'ms-notif-seen', new Date().toISOString());
+      } catch (e) {}
+      renderNotifBadge();
+      renderNotifPanel();
+    });
+    head.appendChild(markBtn);
+    panel.appendChild(head);
+    var seen = notifSeenAt();
+    if (!NOTIFS.length){
+      panel.appendChild(el('p', 'notif-empty', at('noNotifications')));
+    }
+    NOTIFS.forEach(function(item){
+      var btn = el('button', 'notif-item' +
+        (Date.parse(item.at) > seen ? ' unread' : ''));
+      btn.type = 'button';
+      btn.appendChild(el('span', 'notif-text', item.text));
+      if (item.sub) btn.appendChild(el('span', 'notif-sub', item.sub));
+      btn.appendChild(el('span', 'notif-time', relTime(item.at)));
+      btn.addEventListener('click', function(){
+        panel.hidden = true;
+        document.getElementById('notifBtn')
+          .setAttribute('aria-expanded', 'false');
+        if (item.action === 'chat' || item.action === 'inbox'){
+          openMessagesFromFab();
+        } else if (item.hash){
+          if (location.hash === item.hash) route(true);
+          else location.hash = item.hash;
+        }
+      });
+      panel.appendChild(btn);
+    });
+    panel.appendChild(pushBox());
+  }
+  function urlBase64ToUint8Array(base64String){
+    var padding = '='.repeat((4 - base64String.length % 4) % 4);
+    var base64 = (base64String + padding)
+      .replace(/-/g, '+').replace(/_/g, '/');
+    var raw = window.atob(base64);
+    var output = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) output[i] = raw.charCodeAt(i);
+    return output;
+  }
+  function pushSupported(){
+    return 'serviceWorker' in navigator && 'PushManager' in window &&
+      'Notification' in window;
+  }
+  function pushBox(){
+    var box = el('div', 'push-box');
+    box.appendChild(el('b', '', at('pushTitle')));
+    box.appendChild(el('p', '', at('pushText')));
+    var btn = el('button', 'mini-btn', at('pushEnable'));
+    btn.type = 'button';
+    var note = el('p', '');
+    note.setAttribute('role', 'status');
+    box.appendChild(btn);
+    box.appendChild(note);
+    if (!pushSupported()){
+      btn.disabled = true;
+      note.textContent = at('pushUnsupported');
+      return box;
+    }
+    if (Notification.permission === 'denied'){
+      btn.disabled = true;
+      note.textContent = at('pushDenied');
+      return box;
+    }
+    function paint(sub){
+      btn.textContent = sub ? at('pushDisable') : at('pushEnable');
+      note.textContent = sub ? at('pushEnabled') : '';
+      btn.dataset.subscribed = sub ? '1' : '';
+    }
+    navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription();
+    }).then(paint).catch(function(){ paint(null); });
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.getSubscription().then(function(sub){
+          if (sub){
+            var endpoint = sub.endpoint;
+            return sub.unsubscribe().then(function(){
+              if (sb) return sb.from('push_subscriptions')
+                .delete().eq('endpoint', endpoint);
+            }).then(function(){ paint(null); btn.disabled = false; });
+          }
+          return Notification.requestPermission().then(function(perm){
+            if (perm !== 'granted') throw new Error('denied');
+            return reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+          }).then(function(sub){
+            var payload = {
+              endpoint: sub.endpoint,
+              subscription: sub.toJSON ? sub.toJSON() : sub,
+              user_id: currentUser ? currentUser.id : null
+            };
+            if (!sb) throw new Error('no backend');
+            return sb.from('push_subscriptions').insert(payload)
+              .then(function(res){
+                if (res.error) throw res.error;
+                paint(sub);
+                showToast(at('pushSaved'));
+              });
+          });
+        });
+      }).catch(function(err){
+        note.textContent = (err && err.message === 'denied')
+          ? at('pushDenied') : at('pushFailed');
+      }).then(function(){ btn.disabled = false; });
+    });
+    return box;
+  }
+  function bindNotifications(){
+    var btn = document.getElementById('notifBtn');
+    var panel = document.getElementById('notifPanel');
+    if (!btn || !panel || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.setAttribute('aria-label', at('notifications'));
+    btn.addEventListener('click', function(event){
+      event.stopPropagation();
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open){
+        renderNotifPanel();
+        refreshNotifications();
+      }
+    });
+    document.addEventListener('click', function(event){
+      if (!panel.hidden && !panel.contains(event.target) &&
+          event.target !== btn && !btn.contains(event.target)){
+        panel.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    setInterval(function(){ refreshNotifications(); }, 60000);
+  }
+  function typingChannelFor(userId){
+    if (!sb || !sb.channel || !userId) return null;
+    if (typingChannels[userId]) return typingChannels[userId];
+    var ch = sb.channel('typing-' + userId,
+      { config: { broadcast: { self: false } } });
+    ch.on('broadcast', { event: 'typing' }, function(payload){
+      var data = payload && payload.payload ? payload.payload : {};
+      if (currentUser && data.from === currentUser.id) return;
+      showTyping(data.role);
+    });
+    ch.subscribe();
+    typingChannels[userId] = ch;
+    return ch;
+  }
+  function showTyping(role){
+    var targets = [];
+    var chatRow = document.getElementById('chatTyping');
+    if (role === 'admin' && chatRow &&
+        !document.getElementById('messageModal').hidden)
+      targets.push(chatRow);
+    var adminRow = document.getElementById('adminTyping');
+    if (role === 'user' && adminRow) targets.push(adminRow);
+    targets.forEach(function(row){
+      row.textContent = at('typing');
+      row.hidden = false;
+      var key = row.id;
+      if (typingTimers[key]) clearTimeout(typingTimers[key]);
+      typingTimers[key] = setTimeout(function(){
+        row.hidden = true;
+      }, 3000);
+    });
+  }
+  var lastTypingSent = 0;
+  function sendTyping(userId, role){
+    var now = Date.now();
+    if (now - lastTypingSent < 2000) return;
+    lastTypingSent = now;
+    var ch = typingChannelFor(userId);
+    if (ch && ch.send){
+      ch.send({ type: 'broadcast', event: 'typing',
+        payload: { from: currentUser ? currentUser.id : '', role: role } });
+    }
+  }
+  function initRealtime(){
+    if (!sb || !sb.channel || realtimeChannel) return;
+    try {
+      realtimeChannel = sb.channel('site-realtime');
+      ['messages', 'message_replies', 'comments', 'posts'].forEach(
+        function(table){
+          realtimeChannel.on('postgres_changes',
+            { event: 'INSERT', schema: 'public', table: table },
+            function(){
+              refreshNotifications();
+              if (table === 'messages' || table === 'message_replies'){
+                refreshAdminBadge();
+                if (currentUser) refreshUnreadReplies();
+                if (!document.getElementById('messageModal').hidden)
+                  renderChatThread(false);
+                window.dispatchEvent(new Event('ms-realtime-message'));
+              }
+              if (table === 'comments' && commentsRealtimeTarget &&
+                  document.body.contains(commentsRealtimeTarget.list)){
+                loadComments(commentsRealtimeTarget.list,
+                  commentsRealtimeTarget.postId);
+              }
+              if (table === 'posts') loadDbPosts();
+            });
+        });
+      realtimeChannel.subscribe(function(status){
+        realtimeOk = status === 'SUBSCRIBED';
+      });
+    } catch (e) {
+      realtimeOk = false;
+      realtimeChannel = null;
+    }
+  }
   /* ——— session ——— */
   function refreshSession(user){
     currentUser = user || null;
@@ -6512,7 +6917,12 @@
     myLikes = {};
     renderAuthBar();
     fetchCounts();
-    if (currentUser) refreshUnreadReplies();
+    initRealtime();
+    if (currentUser){
+      refreshUnreadReplies();
+      typingChannelFor(currentUser.id);
+    }
+    refreshNotifications();
     if (!currentUser || !sb){
       if (!document.getElementById('view-admin').hidden) renderAdmin();
       return;
@@ -6532,6 +6942,7 @@
   }
   function initAuth(){
     applyAuthTexts();
+    bindNotifications();
     bindAuthForms();
     renderAuthBar();
     loadCategories();

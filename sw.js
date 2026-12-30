@@ -9,7 +9,7 @@
    IMPORTANT: bump CACHE version on EVERY publish that changes
    index.html or other precached files, so installed apps purge
    the old cache and pick up the new version. */
-var CACHE = 'morsalin-sihab-v5';
+var CACHE = 'morsalin-sihab-v6';
 var PRECACHE = [
   './',
   './index.html',
@@ -80,5 +80,38 @@ self.addEventListener('fetch', function (event) {
         }).catch(function () { return cached; });
       return cached || network;
     })
+  );
+});
+
+/* Web Push: payload {title, body, url} from push-sender Edge Function. */
+self.addEventListener('push', function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  var title = data.title || 'Morsalin Sihab';
+  var options = {
+    body: data.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    data: { url: data.url || './' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || './';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if ('focus' in list[i]) {
+            if ('navigate' in list[i]) list[i].navigate(target);
+            return list[i].focus();
+          }
+        }
+        return clients.openWindow(target);
+      })
   );
 });
