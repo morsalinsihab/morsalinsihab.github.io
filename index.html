@@ -1204,6 +1204,43 @@
     html[lang="ur"] nav.bottom-nav a{font-size:10px}
     .article-title{font-size:27px}
   }
+
+  /* install banner + voice + reactions (2026-12-30) */
+  .install-banner{position:fixed;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:230;max-width:520px;margin-inline:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(2,12,30,.28);padding:14px 16px;display:flex;gap:12px;align-items:center}
+  .install-banner[hidden]{display:none}
+  .install-banner img{width:44px;height:44px;border-radius:12px;flex:none}
+  .install-banner-main{flex:1;min-width:0}
+  .install-banner-main b{display:block;font-size:15.5px}
+  .install-banner-main p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+  .install-banner-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+  .install-banner .primary-btn{padding:9px 16px;min-height:40px}
+  .install-banner .ghost-btn{padding:6px 12px;min-height:36px}
+  @media (min-width:769px){.install-banner{bottom:24px;inset-inline-start:auto;inset-inline-end:24px;margin-inline:0}}
+  .chat-mic-btn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+  .chat-mic-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .chat-mic-btn.recording{background:#c0392b;color:#fff;border-color:transparent;animation:micPulse 1.2s ease-in-out infinite}
+  @keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.chat-mic-btn.recording{animation:none}}
+  .voice-rec-row{display:flex;align-items:center;gap:10px;padding:8px 4px 2px;flex-wrap:wrap}
+  .voice-rec-row[hidden]{display:none}
+  .voice-rec-dot{width:11px;height:11px;border-radius:50%;background:#c0392b;flex:none;animation:micPulse 1.2s ease-in-out infinite}
+  .voice-rec-time{font-variant-numeric:tabular-nums;font-weight:600}
+  .voice-rec-row audio{height:38px;max-width:100%;flex:1;min-width:170px}
+  .voice-player{display:flex;align-items:center;gap:10px;min-width:min(230px,62vw);padding:2px 0}
+  .voice-play{flex:none;border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:rgba(127,160,220,.25);color:inherit;cursor:pointer}
+  .voice-play svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .voice-track{flex:1;height:5px;border-radius:99px;background:rgba(127,160,220,.35);overflow:hidden;min-width:70px}
+  .voice-fill{height:100%;width:0;background:currentColor;border-radius:99px;transition:width .2s linear}
+  .voice-dur{font-size:12.5px;font-variant-numeric:tabular-nums;opacity:.85;flex:none}
+  .chat-react-row{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap;position:relative}
+  .react-btn{border:0;background:transparent;color:inherit;opacity:.65;cursor:pointer;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;padding:0}
+  .react-btn:hover,.react-btn:focus-visible{opacity:1}
+  .react-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+  .react-chip{border:1px solid rgba(127,160,220,.45);background:rgba(127,160,220,.16);color:inherit;border-radius:99px;padding:2px 9px;font-size:13px;cursor:pointer;line-height:1.5}
+  .react-chip.mine{border-color:currentColor;font-weight:700}
+  .react-picker{position:absolute;bottom:calc(100% + 4px);inset-inline-start:0;z-index:30;display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 7px;box-shadow:0 10px 28px rgba(2,12,30,.25)}
+  .react-picker button{border:0;background:transparent;font-size:21px;cursor:pointer;border-radius:50%;width:38px;height:38px;line-height:1;padding:0}
+  .react-picker button:hover,.react-picker button:focus-visible{background:rgba(127,160,220,.2)}
 </style>
 </head>
 <body>
@@ -1420,9 +1457,11 @@
         <div class="chat-link-row"><input type="url" dir="ltr" id="messageLink" placeholder="https://…"><button type="button" class="chat-chip-remove" id="chatLinkRemove" aria-label="সরান" data-at-aria="removeAttach">✕</button></div>
       </div>
       <input type="file" id="messageImage" accept="image/*" hidden>
+      <div class="voice-rec-row" id="voiceRecRow" hidden></div>
       <div class="chat-input-row">
         <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Link / ছবি যোগ করুন" data-at-aria="attach" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
         <textarea id="messageBody" maxlength="4000" rows="1"></textarea>
+        <button type="button" class="chat-mic-btn" id="chatMicBtn" aria-label="ভয়েস বার্তা রেকর্ড করুন"></button>
         <button type="submit" class="chat-send" id="chatSendBtn" disabled aria-label="পাঠান" data-at-aria="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z"/></svg></button>
       </div>
     </form>
@@ -1457,6 +1496,7 @@
   <a href="#about" data-nav="about"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg></span><span data-i18n="about">পরিচিতি</span></a>
 </nav>
 <button type="button" class="msg-fab" id="msgFab" aria-label="Message Morsalin Sihab" title="Message Morsalin Sihab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span class="msg-fab-badge" id="msgFabBadge" aria-hidden="true" hidden></span></button>
+<div class="install-banner" id="installBanner" hidden role="dialog" aria-labelledby="installBannerTitle"><img src="icon-192.png" alt=""><div class="install-banner-main"><b id="installBannerTitle"></b><p id="installBannerText"></p></div><div class="install-banner-actions"><button type="button" class="primary-btn" id="installBannerBtn"></button><button type="button" class="ghost-btn" id="installBannerLater"></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span></div>
 <button type="button" id="toTop" aria-label="উপরে যান" data-i18n-aria="backToTop">↑</button>
 
@@ -3320,6 +3360,13 @@ function startSite(){
     ur:{genericError:'کچھ مسئلہ ہو گیا۔ دوبارہ کوشش کریں۔',networkError:'انٹرنیٹ کنکشن میں مسئلہ ہے۔ دوبارہ کوشش کریں۔',invalidCredentials:'ای میل یا پاس ورڈ درست نہیں۔',emailNotConfirmed:'پہلے ای میل میں بھیجے گئے لنک سے اکاؤنٹ کی تصدیق کریں۔',userExists:'اس ای میل سے پہلے ہی اکاؤنٹ موجود ہے۔ لاگ ان کریں۔',weakPassword:'مضبوط پاس ورڈ منتخب کریں (کم از کم 8 حروف)۔',invalidEmail:'درست ای میل پتہ درج کریں۔',rateLimited:'بہت زیادہ کوششیں ہو گئیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔',sessionExpired:'لاگ ان کی مدت ختم ہو گئی۔ دوبارہ لاگ ان کریں۔',permissionDenied:'اس کام کی اجازت نہیں۔',notFoundPost:'یہ تحریر نہیں ملی۔',backToFeed:'فیڈ پر واپس جائیں',retry:'دوبارہ کوشش کریں',loadFailed:'معلومات لوڈ نہیں ہو سکیں۔',loadOlder:'پرانے دیکھیں',adminBadge:'ایڈمن',reservedName:'یہ نام استعمال نہیں ہو سکتا۔ کوئی اور نام منتخب کریں۔',waitMessage:'ذرا انتظار کر کے دوبارہ بھیجیں۔',editingLang:'ترمیم ہو رہی ہے: {lang}',categoryLangHint:'اس زمرے کا اس زبان میں نام ابھی نہیں۔ محفوظ کرنے سے صرف اسی زبان کا نام شامل ہو گا۔',backupExport:'بیک اپ (JSON) ڈاؤن لوڈ کریں',backupDone:'بیک اپ ڈاؤن لوڈ ہو گیا۔',backupFailed:'بیک اپ نہیں بن سکا۔',skipToContent:'اصل متن پر جائیں',copyFailed:'کاپی نہیں ہو سکا۔',emptyFeedHint:'نئی پوسٹس شائع ہونے پر یہاں نظر آئیں گی۔',emptyWritingHint:'اس زمرے کی تحریریں شائع ہونے پر یہاں نظر آئیں گی۔',emptyWorkHint:'کام اور منصوبے شامل ہونے پر یہاں نظر آئیں گے۔',emptyReviewsHint:'کتابوں کے جائزے شائع ہونے پر یہاں نظر آئیں گے۔'},
     ar:{genericError:'حدثت مشكلة. حاول مرة أخرى.',networkError:'مشكلة في الاتصال بالإنترنت. حاول مرة أخرى.',invalidCredentials:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',emailNotConfirmed:'أكّد حسابك أولًا عبر الرابط المرسل إلى بريدك.',userExists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول.',weakPassword:'اختر كلمة مرور أقوى (8 أحرف على الأقل).',invalidEmail:'أدخل بريدًا إلكترونيًا صحيحًا.',rateLimited:'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.',sessionExpired:'انتهت جلستك. سجّل الدخول مرة أخرى.',permissionDenied:'ليس لديك صلاحية لهذا.',notFoundPost:'لم يتم العثور على هذه الكتابة.',backToFeed:'عودة إلى المنشورات',retry:'حاول مرة أخرى',loadFailed:'تعذّر تحميل البيانات.',loadOlder:'عرض الأقدم',adminBadge:'مشرف',reservedName:'لا يمكن استخدام هذا الاسم. اختر اسمًا آخر.',waitMessage:'انتظر قليلًا قبل الإرسال مرة أخرى.',editingLang:'التحرير الآن: {lang}',categoryLangHint:'لا اسم لهذه الفئة بهذه اللغة بعد. الحفظ سيضيف اسم هذه اللغة فقط.',backupExport:'تنزيل نسخة احتياطية (JSON)',backupDone:'تم تنزيل النسخة الاحتياطية.',backupFailed:'تعذّر إنشاء النسخة الاحتياطية.',skipToContent:'تخطَّ إلى المحتوى',copyFailed:'تعذّر النسخ.',emptyFeedHint:'ستظهر المنشورات الجديدة هنا عند نشرها.',emptyWritingHint:'ستظهر كتابات هذه الفئة هنا عند نشرها.',emptyWorkHint:'ستظهر الأعمال والمشاريع هنا عند إضافتها.',emptyReviewsHint:'ستظهر مراجعات الكتب هنا عند نشرها.'}
   };
+
+  var VOICE_STRINGS = {
+    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।'},
+    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.'},
+    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔'},
+    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.'}
+  };
   function friendlyError(err){
     if (err && typeof console !== 'undefined' && console.error)
       console.error(err);
@@ -3377,7 +3424,8 @@ function startSite(){
     else fallback();
   }
   function at(key){
-    return (FIX_STRINGS[currentLang] && FIX_STRINGS[currentLang][key]) ||
+    return (VOICE_STRINGS[currentLang] && VOICE_STRINGS[currentLang][key]) ||
+      (FIX_STRINGS[currentLang] && FIX_STRINGS[currentLang][key]) ||
       (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
       (EXTRA_STRINGS[currentLang] && EXTRA_STRINGS[currentLang][key]) ||
       (NEW_STRINGS[currentLang] && NEW_STRINGS[currentLang][key]) ||
@@ -3405,6 +3453,15 @@ function startSite(){
       search: [['circle', { cx:'11', cy:'11', r:'7' }],
                ['line', { x1:'16.5', y1:'16.5', x2:'21', y2:'21' }]],
       send: [['path', { d:'M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z' }]],
+      mic: [['rect', { x:'9', y:'2.5', width:'6', height:'11', rx:'3' }],
+            ['path', { d:'M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' }]],
+      play: [['path', { d:'M7 4.5l13 7.5-13 7.5z', fill:'currentColor', stroke:'none' }]],
+      pause: [['line', { x1:'8', y1:'5', x2:'8', y2:'19' }],
+              ['line', { x1:'16', y1:'5', x2:'16', y2:'19' }]],
+      smile: [['circle', { cx:'12', cy:'12', r:'9' }],
+              ['path', { d:'M8.5 14.5a4.5 4.5 0 0 0 7 0' }],
+              ['circle', { cx:'9', cy:'9.5', r:'0.6', fill:'currentColor' }],
+              ['circle', { cx:'15', cy:'9.5', r:'0.6', fill:'currentColor' }]],
       info: [['circle', { cx:'12', cy:'12', r:'9' }],
              ['line', { x1:'12', y1:'11', x2:'12', y2:'16' }],
              ['circle', { cx:'12', cy:'8', r:'0.6', fill:'currentColor' }]]
@@ -3662,9 +3719,13 @@ function startSite(){
     head.appendChild(el('span', 'reply-time', fmtTime(reply.created_at)));
     if (isNew) head.appendChild(el('span', 'reply-new-label', at('newReply')));
     node.appendChild(head);
-    var replyBody = el('p', 'reply-body', reply.body || '');
-    replyBody.setAttribute('dir', 'auto');
-    node.appendChild(replyBody);
+    var replyVoice = parseVoice(reply.body);
+    if (replyVoice) node.appendChild(voicePlayerNode(replyVoice));
+    else {
+      var replyBody = el('p', 'reply-body', reply.body || '');
+      replyBody.setAttribute('dir', 'auto');
+      node.appendChild(replyBody);
+    }
     return node;
   }
   function renderRepliesInto(box, replies, highlightAfter){
@@ -3693,7 +3754,9 @@ function startSite(){
       p.appendChild(a);
       card.appendChild(p);
     }
-    if (m.image_url && messageImageInfo(m.image_url)){
+    var cardVoice = parseVoice(m.image_url);
+    if (cardVoice) card.appendChild(voicePlayerNode(cardVoice));
+    if (!cardVoice && m.image_url && messageImageInfo(m.image_url)){
       var img = document.createElement('img');
       img.className = 'msg-img';
       img.alt = '';
@@ -3921,6 +3984,412 @@ function startSite(){
     var box = document.getElementById('chatLightbox');
     if (box) box.hidden = true;
   }
+
+  /* ——— voice messages + reactions (2026-12-30) ———
+     Voice storage marker, no new column needed:
+       messages.image_url = "voice:<stored>|<seconds>"
+       message_replies.body = "voice:<stored>|<seconds>"
+     <stored> is "private:<path>" (private bucket, signed URL)
+     or an old public URL, exactly like message images.
+     Reactions live in public.message_reactions (SQL for parent
+     in supabase-schema.sql); until that table exists the react
+     button explains instead of crashing. */
+  function parseVoice(value){
+    if (!value || typeof value !== 'string') return null;
+    if (value.indexOf('voice:') !== 0) return null;
+    var rest = value.slice(6);
+    var bar = rest.lastIndexOf('|');
+    var dur = 0;
+    if (bar > 0){
+      dur = parseFloat(rest.slice(bar + 1)) || 0;
+      rest = rest.slice(0, bar);
+    }
+    if (!rest) return null;
+    return { stored: rest, dur: dur };
+  }
+  function fmtDur(sec){
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), r = sec % 60;
+    return formatNumber(m) + ':' +
+      (r < 10 ? formatNumber(0) : '') + formatNumber(r);
+  }
+  var currentVoiceAudio = null;
+  function voicePlayerNode(voice){
+    var wrap = el('div', 'voice-player');
+    var btn = el('button', 'voice-play');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', at('playVoice'));
+    btn.appendChild(svgIcon('play'));
+    var track = el('span', 'voice-track');
+    var fill = el('span', 'voice-fill');
+    track.appendChild(fill);
+    var durEl = el('span', 'voice-dur', fmtDur(voice.dur));
+    var audio = document.createElement('audio');
+    audio.preload = 'metadata';
+    resolveMessageImage(voice.stored, function(url){
+      if (url) audio.src = url;
+    });
+    function paintBtn(){
+      btn.textContent = '';
+      btn.appendChild(svgIcon(audio.paused ? 'play' : 'pause'));
+      btn.setAttribute('aria-label',
+        audio.paused ? at('playVoice') : at('pauseVoice'));
+    }
+    audio.addEventListener('loadedmetadata', function(){
+      if (isFinite(audio.duration) && audio.duration > 0)
+        durEl.textContent = fmtDur(audio.duration);
+    });
+    audio.addEventListener('timeupdate', function(){
+      var total = isFinite(audio.duration) && audio.duration > 0
+        ? audio.duration : voice.dur;
+      if (total > 0)
+        fill.style.width = Math.min(100,
+          audio.currentTime / total * 100) + '%';
+      durEl.textContent = fmtDur(audio.currentTime) +
+        ' / ' + fmtDur(total);
+    });
+    audio.addEventListener('ended', function(){
+      fill.style.width = '0';
+      durEl.textContent = fmtDur(voice.dur);
+      paintBtn();
+    });
+    audio.addEventListener('pause', paintBtn);
+    audio.addEventListener('play', paintBtn);
+    btn.addEventListener('click', function(){
+      if (!audio.src) return;
+      if (audio.paused){
+        if (currentVoiceAudio && currentVoiceAudio !== audio)
+          currentVoiceAudio.pause();
+        currentVoiceAudio = audio;
+        audio.play().catch(function(){});
+      } else audio.pause();
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(track);
+    wrap.appendChild(durEl);
+    wrap.appendChild(audio);
+    return wrap;
+  }
+  function voiceSupported(){
+    return !!(navigator.mediaDevices &&
+      navigator.mediaDevices.getUserMedia &&
+      typeof window.MediaRecorder !== 'undefined');
+  }
+  function pickVoiceMime(){
+    var types = ['audio/webm;codecs=opus', 'audio/webm',
+      'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
+    for (var i = 0; i < types.length; i++){
+      try {
+        if (window.MediaRecorder.isTypeSupported(types[i]))
+          return types[i];
+      } catch (e) {}
+    }
+    return '';
+  }
+  /* Shared recorder UI. opts: {micBtn, row, onSend(blob,dur,ext,
+     mime)->Promise, onError(text)} */
+  function setupVoiceRecorder(opts){
+    var micBtn = opts.micBtn, row = opts.row;
+    if (!micBtn || !row || micBtn.dataset.voiceBound) return;
+    micBtn.dataset.voiceBound = '1';
+    micBtn.textContent = '';
+    micBtn.appendChild(svgIcon('mic'));
+    micBtn.setAttribute('aria-label', at('recordVoice'));
+    micBtn.title = at('recordVoice');
+    var recorder = null, stream = null, chunks = [];
+    var startedAt = 0, timer = null, previewUrl = '';
+    function stopStream(){
+      if (stream){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        stream = null;
+      }
+    }
+    function reset(){
+      if (timer){ clearInterval(timer); timer = null; }
+      stopStream();
+      recorder = null;
+      micBtn.classList.remove('recording');
+      row.hidden = true;
+      row.textContent = '';
+      if (previewUrl){
+        try { URL.revokeObjectURL(previewUrl); } catch (e) {}
+        previewUrl = '';
+      }
+    }
+    function showPreview(blob, dur, ext, mime){
+      row.textContent = '';
+      row.hidden = false;
+      previewUrl = URL.createObjectURL(blob);
+      var audio = document.createElement('audio');
+      audio.controls = true;
+      audio.src = previewUrl;
+      row.appendChild(audio);
+      row.appendChild(el('span', 'voice-rec-time', fmtDur(dur)));
+      var sendBtn = el('button', 'primary-btn', at('sendVoice'));
+      sendBtn.type = 'button';
+      var cancelBtn = el('button', 'ghost-btn', at('cancelRecord'));
+      cancelBtn.type = 'button';
+      cancelBtn.addEventListener('click', reset);
+      sendBtn.addEventListener('click', function(){
+        sendBtn.disabled = true;
+        cancelBtn.disabled = true;
+        Promise.resolve(opts.onSend(blob, dur, ext, mime))
+          .then(reset)
+          .catch(function(err){
+            sendBtn.disabled = false;
+            cancelBtn.disabled = false;
+            if (opts.onError) opts.onError(friendlyError(err));
+          });
+      });
+      row.appendChild(sendBtn);
+      row.appendChild(cancelBtn);
+    }
+    micBtn.addEventListener('click', function(){
+      if (recorder && recorder.state === 'recording'){
+        recorder.stop();
+        return;
+      }
+      if (!voiceSupported()){
+        if (opts.onError) opts.onError(at('voiceUnsupported'));
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(s){
+          stream = s;
+          var mime = pickVoiceMime();
+          try {
+            recorder = mime
+              ? new window.MediaRecorder(s, { mimeType: mime })
+              : new window.MediaRecorder(s);
+          } catch (e) {
+            recorder = new window.MediaRecorder(s);
+            mime = recorder.mimeType || '';
+          }
+          chunks = [];
+          startedAt = Date.now();
+          recorder.addEventListener('dataavailable', function(ev){
+            if (ev.data && ev.data.size) chunks.push(ev.data);
+          });
+          recorder.addEventListener('stop', function(){
+            var dur = Math.min(120,
+              (Date.now() - startedAt) / 1000);
+            var type = (recorder && recorder.mimeType) || mime ||
+              'audio/webm';
+            var blob = new Blob(chunks, { type: type });
+            var ext = type.indexOf('mp4') !== -1 ? 'm4a'
+              : type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+            if (timer){ clearInterval(timer); timer = null; }
+            stopStream();
+            recorder = null;
+            micBtn.classList.remove('recording');
+            if (!blob.size){ reset(); return; }
+            showPreview(blob, dur, ext, type);
+          });
+          recorder.start(250);
+          micBtn.classList.add('recording');
+          micBtn.setAttribute('aria-label', at('stopRecord'));
+          row.textContent = '';
+          row.hidden = false;
+          row.appendChild(el('span', 'voice-rec-dot'));
+          row.appendChild(el('span', '', at('recording')));
+          var timeEl = el('span', 'voice-rec-time', fmtDur(0));
+          row.appendChild(timeEl);
+          var stopBtn = el('button', 'primary-btn', at('stopRecord'));
+          stopBtn.type = 'button';
+          stopBtn.addEventListener('click', function(){
+            if (recorder && recorder.state === 'recording')
+              recorder.stop();
+          });
+          var cancelBtn = el('button', 'ghost-btn',
+            at('cancelRecord'));
+          cancelBtn.type = 'button';
+          cancelBtn.addEventListener('click', function(){
+            chunks = [];
+            if (recorder && recorder.state === 'recording'){
+              recorder.addEventListener('stop', function(){}, { once: true });
+              try { recorder.stop(); } catch (e) {}
+            }
+            reset();
+          });
+          row.appendChild(stopBtn);
+          row.appendChild(cancelBtn);
+          timer = setInterval(function(){
+            var sec = (Date.now() - startedAt) / 1000;
+            timeEl.textContent = fmtDur(sec);
+            if (sec >= 120){
+              if (opts.onError) opts.onError(at('voiceTooLong'));
+              if (recorder && recorder.state === 'recording')
+                recorder.stop();
+            }
+          }, 250);
+        })
+        .catch(function(){
+          if (opts.onError) opts.onError(at('micDenied'));
+        });
+    });
+  }
+  function uploadVoice(blob, dur, ext, mime){
+    return new Promise(function(resolve, reject){
+      if (!sb || !currentUser){ reject(new Error('login')); return; }
+      var path = currentUser.id + '/voice-' + Date.now() + '-' +
+        Math.random().toString(36).slice(2, 9) + '.' + ext;
+      var file = blob;
+      try {
+        file = new File([blob], 'voice.' + ext,
+          { type: mime || blob.type || 'audio/webm' });
+      } catch (e) {}
+      uploadMessageImage(file, path, function(err, stored){
+        if (err){ reject(err); return; }
+        resolve('voice:' + stored + '|' +
+          Math.round(dur * 10) / 10);
+      });
+    });
+  }
+  /* ——— message reactions ——— */
+  var REACTION_EMOJIS = ['❤️', '😂', '😮', '😢', '👍', '🙏'];
+  var reactionCache = {};
+  var reactionsAvailable = true;
+  function reactionKey(kind, id){ return kind + ':' + id; }
+  function fetchReactions(items){
+    if (!sb || !items || !items.length) return Promise.resolve();
+    var msgIds = [], replyIds = [];
+    items.forEach(function(item){
+      if (!item.id) return;
+      if (item.kind === 'reply') replyIds.push(item.id);
+      else msgIds.push(item.id);
+    });
+    var jobs = [];
+    function collect(rows){
+      (rows || []).forEach(function(r){
+        var key = reactionKey(r.target_type, r.target_id);
+        if (!reactionCache[key]) reactionCache[key] = [];
+        reactionCache[key].push(r);
+      });
+    }
+    msgIds.concat(replyIds).forEach(function(id){
+      reactionCache[reactionKey(
+        msgIds.indexOf(id) !== -1 ? 'message' : 'reply', id)] = [];
+    });
+    if (msgIds.length)
+      jobs.push(sb.from('message_reactions').select('*')
+        .eq('target_type', 'message').in('target_id', msgIds));
+    if (replyIds.length)
+      jobs.push(sb.from('message_reactions').select('*')
+        .eq('target_type', 'reply').in('target_id', replyIds));
+    if (!jobs.length) return Promise.resolve();
+    return Promise.all(jobs).then(function(results){
+      var failed = results.some(function(r){ return r.error; });
+      reactionsAvailable = !failed;
+      results.forEach(function(r){ if (!r.error) collect(r.data); });
+      var uids = [];
+      Object.keys(reactionCache).forEach(function(k){
+        reactionCache[k].forEach(function(r){
+          if (uids.indexOf(r.user_id) === -1) uids.push(r.user_id);
+        });
+      });
+      return fetchPublicProfiles(uids);
+    }).catch(function(){ reactionsAvailable = false; });
+  }
+  function refreshOpenThreads(){
+    if (!document.getElementById('messageModal').hidden)
+      renderChatThread(false);
+    window.dispatchEvent(new Event('ms-realtime-message'));
+  }
+  function toggleReaction(item, emoji){
+    if (!sb || !currentUser || !item.id) return;
+    if (!reactionsAvailable){
+      showToast(at('reactionsUnavailable'));
+      return;
+    }
+    var key = reactionKey(item.kind, item.id);
+    var mine = (reactionCache[key] || []).filter(function(r){
+      return r.user_id === currentUser.id;
+    })[0];
+    var op;
+    if (mine && mine.emoji === emoji){
+      op = sb.from('message_reactions').delete().eq('id', mine.id);
+    } else if (mine){
+      op = sb.from('message_reactions')
+        .update({ emoji: emoji }).eq('id', mine.id);
+    } else {
+      op = sb.from('message_reactions').insert({
+        target_type: item.kind, target_id: item.id,
+        user_id: currentUser.id, emoji: emoji
+      });
+    }
+    op.then(function(res){
+      if (res.error){
+        if (/message_reactions|relation|does not exist|schema cache/i
+            .test(String(res.error.message || ''))){
+          reactionsAvailable = false;
+          showToast(at('reactionsUnavailable'));
+        } else showToast(friendlyError(res.error));
+        return;
+      }
+      refreshOpenThreads();
+    }).catch(function(err){ showToast(friendlyError(err)); });
+  }
+  function reactionRowNode(item){
+    var row = el('div', 'chat-react-row');
+    var rows = reactionCache[reactionKey(item.kind, item.id)] || [];
+    var byEmoji = {};
+    rows.forEach(function(r){
+      if (!byEmoji[r.emoji]) byEmoji[r.emoji] = [];
+      byEmoji[r.emoji].push(r);
+    });
+    REACTION_EMOJIS.forEach(function(emoji){
+      var list = byEmoji[emoji];
+      if (!list || !list.length) return;
+      var mine = currentUser && list.some(function(r){
+        return r.user_id === currentUser.id;
+      });
+      var chip = el('button', 'react-chip' + (mine ? ' mine' : ''),
+        emoji + ' ' + formatNumber(list.length));
+      chip.type = 'button';
+      chip.title = list.map(function(r){
+        var pub = publicProfileOf(r.user_id);
+        return (pub && pub.display_name) || '';
+      }).filter(Boolean).join(', ');
+      chip.addEventListener('click', function(){
+        toggleReaction(item, emoji);
+      });
+      row.appendChild(chip);
+    });
+    var btn = el('button', 'react-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', at('react'));
+    btn.title = at('react');
+    btn.appendChild(svgIcon('smile'));
+    btn.addEventListener('click', function(event){
+      event.stopPropagation();
+      var old = row.querySelector('.react-picker');
+      if (old){ old.remove(); return; }
+      document.querySelectorAll('.react-picker').forEach(function(n){
+        n.remove();
+      });
+      var picker = el('div', 'react-picker');
+      REACTION_EMOJIS.forEach(function(emoji){
+        var b = el('button', '', emoji);
+        b.type = 'button';
+        b.setAttribute('aria-label', at('react') + ' ' + emoji);
+        b.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          picker.remove();
+          toggleReaction(item, emoji);
+        });
+        picker.appendChild(b);
+      });
+      row.appendChild(picker);
+      setTimeout(function(){
+        document.addEventListener('click', function closePicker(){
+          picker.remove();
+          document.removeEventListener('click', closePicker);
+        });
+      }, 0);
+    });
+    row.appendChild(btn);
+    return row;
+  }
   function chatBubble(item, opts){
     opts = opts || {};
     var wrap = el('div', 'chat-row ' + (item.own ? 'own' : 'other') +
@@ -3960,6 +4429,7 @@ function startSite(){
       chatText.setAttribute('dir', 'auto');
       bubble.appendChild(chatText);
     }
+    if (item.voice) bubble.appendChild(voicePlayerNode(item.voice));
     var link = safeHttpUrl(item.link);
     if (link){
       var a = el('a', 'chat-link-chip');
@@ -4004,6 +4474,8 @@ function startSite(){
       }
       bubble.appendChild(time);
     }
+    if (item.id && currentUser)
+      bubble.appendChild(reactionRowNode(item));
     wrap.appendChild(bubble);
     if (item.own && opts.groupEnd){
       var ownSlot = el('span', 'chat-avatar-slot');
@@ -4032,8 +4504,11 @@ function startSite(){
           (currentUser && m.user_id === currentUser.id
             ? ownAvatarUrl() : ''),
         userId: m.user_id, isAdmin: profileIsAdmin(pub),
-        body: m.body || '', link: m.link_url, image: m.image_url,
-        at: m.created_at, isRead: !!m.is_read, kind: 'message' });
+        body: m.body || '', link: m.link_url,
+        image: parseVoice(m.image_url) ? '' : m.image_url,
+        voice: parseVoice(m.image_url),
+        at: m.created_at, isRead: !!m.is_read, kind: 'message',
+        id: m.id });
     });
     (replies || []).forEach(function(r){
       var rpub = publicProfileOf(r.admin_id);
@@ -4041,7 +4516,9 @@ function startSite(){
         name: (rpub && rpub.display_name) || 'Morsalin Sihab',
         avatarUrl: (rpub && rpub.avatar_url) || '',
         userId: r.admin_id, isAdmin: true,
-        body: r.body || '', at: r.created_at, kind: 'reply' });
+        body: parseVoice(r.body) ? '' : (r.body || ''),
+        voice: parseVoice(r.body),
+        at: r.created_at, kind: 'reply', id: r.id });
     });
     items.sort(function(a, b){
       return Date.parse(a.at) - Date.parse(b.at);
@@ -4185,8 +4662,11 @@ function startSite(){
             return fetchPublicProfiles([uid].concat(
               (replies || []).map(function(r){ return r.admin_id; })))
               .then(function(){
+            if (!currentUser || currentUser.id !== uid) return null;
+            var mergedItems = mergeThread(messages, replies, true);
+            return fetchReactions(mergedItems).then(function(){
             if (!currentUser || currentUser.id !== uid) return;
-            paintThread(box, mergeThread(messages, replies, true),
+            paintThread(box, mergedItems,
               at('noMyMessages'), at('chatEmptyHint'));
             if (messages.length >= chatLimit){
               var olderBtn = el('button', 'ghost-btn load-older-btn',
@@ -4208,6 +4688,7 @@ function startSite(){
                 ? new Date(latest).toISOString() : undefined);
               renderAuthBar();
             }
+            });
             });
           });
       }).catch(function(err){
@@ -4545,6 +5026,9 @@ function startSite(){
       currentAuthTab === 'newpass' ? at('newPassword') : at('login');
     var installBtn = document.getElementById('installBtn');
     if (installBtn) installBtn.textContent = at('installApp');
+    if (typeof paintInstallBanner === 'function' &&
+        !document.getElementById('installBanner').hidden)
+      paintInstallBanner();
   }
 
   /* ——— PWA: installable app ——— */
@@ -4554,35 +5038,109 @@ function startSite(){
       window.matchMedia('(display-mode: standalone)').matches) ||
       window.navigator.standalone === true;
   }
+  function isIosDevice(){
+    return /iphone|ipad|ipod/i.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function installDismissedRecently(){
+    try {
+      var atMs = Number(window.localStorage.getItem(
+        'ms-install-dismissed') || 0);
+      return atMs && Date.now() - atMs < 7 * 24 * 3600 * 1000;
+    } catch (e) { return false; }
+  }
+  function paintInstallBanner(){
+    var banner = document.getElementById('installBanner');
+    if (!banner) return;
+    document.getElementById('installBannerTitle').textContent =
+      at('installTitle');
+    var ios = isIosDevice() && !deferredInstallPrompt;
+    document.getElementById('installBannerText').textContent =
+      ios ? at('installIos') : at('installText');
+    var mainBtn = document.getElementById('installBannerBtn');
+    mainBtn.textContent = at('installNow');
+    mainBtn.hidden = ios;
+    document.getElementById('installBannerLater').textContent =
+      at('installLater');
+  }
+  function maybeShowInstallBanner(){
+    var banner = document.getElementById('installBanner');
+    if (!banner || isInstalledApp() || installDismissedRecently())
+      return;
+    if (!deferredInstallPrompt && !isIosDevice()) return;
+    paintInstallBanner();
+    banner.hidden = false;
+  }
+  function hideInstallBanner(remember){
+    var banner = document.getElementById('installBanner');
+    if (banner) banner.hidden = true;
+    if (remember){
+      try {
+        window.localStorage.setItem('ms-install-dismissed',
+          String(Date.now()));
+      } catch (e) {}
+    }
+  }
+  function afterAppInstalled(){
+    hideInstallBanner(false);
+    /* Installed: ask for notification permission right away and
+       subscribe if granted. The browser still shows its own
+       permission prompt — it cannot be granted silently. */
+    if (typeof enablePush === 'function' && pushSupported() &&
+        Notification.permission !== 'denied'){
+      enablePush().then(function(){
+        showToast(at('pushSaved'));
+      }).catch(function(){ /* panel explains next time */ });
+    }
+  }
   function initPwa(){
     if ('serviceWorker' in navigator){
-      window.addEventListener('load', function(){
-        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function(){});
-      });
+      navigator.serviceWorker.register('sw.js',
+        { updateViaCache: 'none' }).catch(function(){});
     }
     var btn = document.getElementById('installBtn');
-    if (!btn) return;
-    if (isInstalledApp()){ btn.hidden = true; return; }
-    window.addEventListener('beforeinstallprompt', function(event){
-      event.preventDefault();
-      deferredInstallPrompt = event;
-      if (!isInstalledApp()) btn.hidden = false;
+    var bannerBtn = document.getElementById('installBannerBtn');
+    var laterBtn = document.getElementById('installBannerLater');
+    if (laterBtn) laterBtn.addEventListener('click', function(){
+      hideInstallBanner(true);
     });
-    window.addEventListener('appinstalled', function(){
-      deferredInstallPrompt = null;
-      btn.hidden = true;
-    });
-    btn.addEventListener('click', function(){
-      if (!deferredInstallPrompt) return;
+    function promptInstall(){
+      if (!deferredInstallPrompt){ maybeShowInstallBanner(); return; }
       var promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
+      hideInstallBanner(false);
+      if (btn) btn.hidden = true;
       promptEvent.prompt();
       if (promptEvent.userChoice){
         promptEvent.userChoice.then(function(choice){
-          if (choice && choice.outcome === 'accepted') btn.hidden = true;
+          if (choice && choice.outcome === 'accepted')
+            afterAppInstalled();
         }).catch(function(){});
       }
+    }
+    if (bannerBtn) bannerBtn.addEventListener('click', promptInstall);
+    if (btn) btn.addEventListener('click', promptInstall);
+    if (isInstalledApp()){
+      if (btn) btn.hidden = true;
+      return;
+    }
+    window.addEventListener('beforeinstallprompt', function(event){
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (!isInstalledApp()){
+        if (btn) btn.hidden = false;
+        /* Suggestion on entry, shortly after load so it does not
+           fight first paint; dismissal remembered for 7 days. */
+        setTimeout(maybeShowInstallBanner, 1200);
+      }
     });
+    window.addEventListener('appinstalled', function(){
+      deferredInstallPrompt = null;
+      if (btn) btn.hidden = true;
+      afterAppInstalled();
+    });
+    if (isIosDevice())
+      setTimeout(maybeShowInstallBanner, 2500);
   }
   function openAuth(tab){
     applyAuthTexts();
@@ -4650,6 +5208,11 @@ function startSite(){
     area.setAttribute('aria-label', at('typeMessage'));
     document.getElementById('chatAttachBtn')
       .setAttribute('aria-label', at('attach'));
+    var micBtnEl = document.getElementById('chatMicBtn');
+    if (micBtnEl){
+      micBtnEl.setAttribute('aria-label', at('recordVoice'));
+      micBtnEl.title = at('recordVoice');
+    }
     document.getElementById('chatHeadAvatar').src = morsalinPhoto();
     document.getElementById('chatImgChipRemove')
       .setAttribute('aria-label', at('removeAttach'));
@@ -4689,6 +5252,27 @@ function startSite(){
       });
     });
     document.getElementById('messageClose').addEventListener('click', closeMessage);
+    setupVoiceRecorder({
+      micBtn: document.getElementById('chatMicBtn'),
+      row: document.getElementById('voiceRecRow'),
+      onError: function(text){ showMsg('messageMsg', text, true); },
+      onSend: function(blob, dur, ext, mime){
+        if (!sb || !currentUser)
+          return Promise.reject(new Error('login'));
+        return uploadVoice(blob, dur, ext, mime)
+          .then(function(marker){
+            return sb.from('messages').insert({
+              user_id: currentUser.id,
+              display_name: displayNameOf(currentUser, currentProfile),
+              body: null, link_url: null, image_url: marker
+            }).then(function(res){
+              if (res.error) throw res.error;
+              showMsg('messageMsg', '');
+              renderChatThread(false);
+            });
+          });
+      }
+    });
     document.getElementById('msgFab').addEventListener('click', openMessagesFromFab);
     document.getElementById('chatAttachBtn').addEventListener('click', function(event){
       event.stopPropagation();
@@ -7116,7 +7700,8 @@ function startSite(){
           var preview = convo.last
             ? ((convo.last.own ? '↩ ' : '') +
                (convo.last.body || convo.last.link ||
-                (convo.last.image ? at('photoMsg') : '')))
+                (convo.last.voice ? '🎙 ' + at('voiceMsg')
+                  : convo.last.image ? at('photoMsg') : '')))
             : '';
           main.appendChild(el('span', 'convo-preview', preview));
           item.appendChild(main);
@@ -7192,6 +7777,9 @@ function startSite(){
       wrap.appendChild(typingRow);
       typingChannelFor(convo.userId);
       var form = el('form', 'chat-composer');
+      var voiceRow = el('div', 'voice-rec-row');
+      voiceRow.hidden = true;
+      form.appendChild(voiceRow);
       var row = el('div', 'chat-input-row');
       var area = document.createElement('textarea');
       area.maxLength = 4000;
@@ -7199,6 +7787,9 @@ function startSite(){
       area.placeholder = at('replyPh');
       area.setAttribute('aria-label', at('replyPh'));
       row.appendChild(area);
+      var micBtn = el('button', 'chat-mic-btn');
+      micBtn.type = 'button';
+      row.appendChild(micBtn);
       var sendBtn = el('button', 'chat-send');
       sendBtn.type = 'submit';
       sendBtn.disabled = true;
@@ -7258,6 +7849,32 @@ function startSite(){
       });
       wrap.appendChild(form);
       container.appendChild(wrap);
+      setupVoiceRecorder({
+        micBtn: micBtn,
+        row: voiceRow,
+        onError: function(text){
+          note.textContent = text;
+          note.className = 'form-msg error';
+          note.hidden = false;
+        },
+        onSend: function(blob, dur, ext, mime){
+          var lastMessage = convo.messages[convo.messages.length - 1];
+          if (!lastMessage || !sb || !currentUser)
+            return Promise.reject(new Error('login'));
+          return uploadVoice(blob, dur, ext, mime)
+            .then(function(marker){
+              return sb.from('message_replies').insert({
+                message_id: lastMessage.id,
+                admin_id: currentUser.id, body: marker
+              }).then(function(res){
+                if (res.error) throw res.error;
+                note.hidden = true;
+                showToast(at('replySent'));
+                load(true);
+              });
+            });
+        }
+      });
       scrollThreadBottom(thread, false);
     }
     function load(keepThread){
@@ -7281,6 +7898,9 @@ function startSite(){
               return fetchPublicProfiles(cache.replies.map(function(r){
                 return r.admin_id;
               })).then(function(){
+              var allItems = mergeThread(cache.messages,
+                cache.replies, false);
+              return fetchReactions(allItems).then(function(){
               if (inboxState.openUserId){
                 var convo = conversations().filter(function(c){
                   return c.userId === inboxState.openUserId;
@@ -7295,6 +7915,7 @@ function startSite(){
                 inboxState.openUserId = null;
               }
               renderList();
+              });
               });
             });
           });
@@ -7934,6 +8555,86 @@ function startSite(){
     return 'serviceWorker' in navigator && 'PushManager' in window &&
       'Notification' in window;
   }
+  /* Root cause of "Notifications could not be enabled"
+     (2026-12-30): saving used upsert(onConflict endpoint).
+     PostgREST upsert is INSERT ... ON CONFLICT DO UPDATE, which
+     needs UPDATE (and effectively SELECT) RLS policies that
+     push_subscriptions deliberately does not have — so the save
+     was rejected even though permission + subscribe succeeded.
+     Fix: plain INSERT, duplicate endpoint (23505) = already
+     saved = success; permission requested first inside the
+     click gesture; specific localized reasons per failure. */
+  function savePushSubscription(sub){
+    var payload = {
+      endpoint: sub.endpoint,
+      subscription: sub.toJSON ? sub.toJSON() : sub,
+      user_id: currentUser ? currentUser.id : null
+    };
+    if (!sb) return Promise.reject(new Error('no-backend'));
+    return sb.from('push_subscriptions').insert(payload)
+      .then(function(res){
+        if (!res.error) return true;
+        var code = String(res.error.code || '');
+        var msg = String(res.error.message || '');
+        if (code === '23505' || /duplicate|unique/i.test(msg)){
+          /* Row exists (maybe from before login): try to claim it
+             for the logged-in user; failure here is not fatal. */
+          if (currentUser){
+            return sb.from('push_subscriptions')
+              .update({ user_id: currentUser.id,
+                subscription: payload.subscription })
+              .eq('endpoint', sub.endpoint)
+              .then(function(){ return true; })
+              .catch(function(){ return true; });
+          }
+          return true;
+        }
+        var err = new Error('push-save');
+        err.cause = res.error;
+        throw err;
+      });
+  }
+  function enablePush(){
+    if (!pushSupported()){
+      var e1 = new Error(isIosDevice() && !isInstalledApp()
+        ? 'ios-install' : 'unsupported');
+      return Promise.reject(e1);
+    }
+    /* Permission first, synchronously in the user gesture. */
+    var permPromise;
+    try {
+      permPromise = Notification.requestPermission();
+    } catch (e) { permPromise = Promise.resolve(Notification.permission); }
+    return Promise.resolve(permPromise).then(function(perm){
+      if (perm !== 'granted'){
+        var e2 = new Error('denied');
+        throw e2;
+      }
+      return navigator.serviceWorker.ready;
+    }).then(function(reg){
+      return reg.pushManager.getSubscription().then(function(existing){
+        if (existing) return existing;
+        return reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      });
+    }).then(function(sub){
+      return savePushSubscription(sub).then(function(){ return sub; });
+    });
+  }
+  function pushErrorText(err){
+    var m = err && err.message;
+    if (m === 'denied') return at('pushDeniedHow');
+    if (m === 'ios-install') return at('pushIosInstall');
+    if (m === 'unsupported') return at('pushUnsupported');
+    if (m === 'push-save' || m === 'no-backend')
+      return at('pushSaveFailed');
+    if (err && /denied|not allowed|permission/i.test(
+        String(err.name || '') + ' ' + String(m || '')))
+      return at('pushDeniedHow');
+    return at('pushFailed');
+  }
   function pushBox(){
     var box = el('div', 'push-box');
     box.appendChild(el('b', '', at('pushTitle')));
@@ -7946,17 +8647,15 @@ function startSite(){
     box.appendChild(note);
     if (!pushSupported()){
       btn.disabled = true;
-      note.textContent = at('pushUnsupported');
-      return box;
-    }
-    if (Notification.permission === 'denied'){
-      btn.disabled = true;
-      note.textContent = at('pushDenied');
+      note.textContent = (isIosDevice() && !isInstalledApp())
+        ? at('pushIosInstall') : at('pushUnsupported');
       return box;
     }
     function paint(sub){
       btn.textContent = sub ? at('pushDisable') : at('pushEnable');
-      note.textContent = sub ? at('pushEnabled') : '';
+      note.textContent = sub ? at('pushEnabled')
+        : (Notification.permission === 'denied'
+            ? at('pushDeniedHow') : '');
       btn.dataset.subscribed = sub ? '1' : '';
     }
     navigator.serviceWorker.ready.then(function(reg){
@@ -7964,51 +8663,31 @@ function startSite(){
     }).then(paint).catch(function(){ paint(null); });
     btn.addEventListener('click', function(){
       btn.disabled = true;
+      note.textContent = '';
       navigator.serviceWorker.ready.then(function(reg){
-        return reg.pushManager.getSubscription().then(function(sub){
-          if (sub){
-            var endpoint = sub.endpoint;
-            /* Browser unsubscribe ALWAYS happens; the DB delete is
-               best-effort (Stage 2 policy only lets the owning
-               logged-in user delete, anon rows are cleaned by the
-               edge function on 410). */
-            return sub.unsubscribe().catch(function(){}).then(function(){
-              paint(null);
-              if (sb){
-                sb.from('push_subscriptions').delete()
-                  .eq('endpoint', endpoint)
-                  .then(function(){}).catch(function(){});
-              }
-            });
-          }
-          return Notification.requestPermission().then(function(perm){
-            if (perm !== 'granted') throw new Error('denied');
-            return reg.pushManager.subscribe({
-              userVisibleOnly: true,
-              applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-            });
-          }).then(function(sub){
-            var payload = {
-              endpoint: sub.endpoint,
-              subscription: sub.toJSON ? sub.toJSON() : sub,
-              user_id: currentUser ? currentUser.id : null
-            };
-            if (!sb) throw new Error('no backend');
-            return sb.from('push_subscriptions')
-              .upsert(payload, { onConflict: 'endpoint' })
-              .then(function(res){
-                if (res.error){
-                  return sub.unsubscribe().catch(function(){})
-                    .then(function(){ throw res.error; });
-                }
-                paint(sub);
-                showToast(at('pushSaved'));
-              });
+        return reg.pushManager.getSubscription();
+      }).then(function(sub){
+        if (sub){
+          var endpoint = sub.endpoint;
+          return sub.unsubscribe().catch(function(){}).then(function(){
+            paint(null);
+            if (sb){
+              sb.from('push_subscriptions').delete()
+                .eq('endpoint', endpoint)
+                .then(function(){}).catch(function(){});
+            }
           });
+        }
+        return enablePush().then(function(newSub){
+          paint(newSub);
+          showToast(at('pushSaved'));
         });
       }).catch(function(err){
-        note.textContent = (err && err.message === 'denied')
-          ? at('pushDenied') : at('pushFailed');
+        if (typeof console !== 'undefined' && console.error)
+          console.error('push enable failed', err);
+        note.textContent = pushErrorText(err);
+        paint(null);
+        note.textContent = pushErrorText(err);
       }).then(function(){ btn.disabled = false; });
     });
     return box;
@@ -8128,12 +8807,19 @@ function startSite(){
     if (!sb || !sb.channel || realtimeChannel) return;
     try {
       realtimeChannel = sb.channel('site-realtime');
-      ['messages', 'message_replies', 'comments', 'posts'].forEach(
+      ['messages', 'message_replies', 'message_reactions',
+       'comments', 'posts'].forEach(
         function(table){
           realtimeChannel.on('postgres_changes',
             { event: '*', schema: 'public', table: table },
             function(){
               refreshNotifications();
+              if (table === 'message_reactions'){
+                if (!document.getElementById('messageModal').hidden)
+                  renderChatThread(false);
+                window.dispatchEvent(
+                  new Event('ms-realtime-message'));
+              }
               if (table === 'messages' || table === 'message_replies'){
                 refreshAdminBadge();
                 if (currentUser) refreshUnreadReplies();
