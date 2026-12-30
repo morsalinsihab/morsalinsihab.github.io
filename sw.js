@@ -1,9 +1,15 @@
 /* Morsalin Sihab — service worker
-   - Navigation: network-first (fresh page when online, cache when offline)
-   - Same-origin static files: cache-first
-   - Supabase API/auth and every cross-origin request: never cached,
-     always straight to the network. */
-var CACHE = 'morsalin-sihab-v1';
+   - Navigation: network-first with HTTP cache bypass (GitHub Pages
+     sends Cache-Control max-age=600, so a plain fetch can serve a
+     10-minute-old index.html — 'no-cache' forces revalidation),
+     cache only when offline.
+   - Same-origin static files: stale-while-revalidate.
+   - Supabase API/auth/storage and every cross-origin request:
+     never cached, always straight to the network.
+   IMPORTANT: bump CACHE version on EVERY publish that changes
+   index.html or other precached files, so installed apps purge
+   the old cache and pick up the new version. */
+var CACHE = 'morsalin-sihab-v2';
 var PRECACHE = [
   './',
   './index.html',
@@ -43,32 +49,36 @@ self.addEventListener('fetch', function (event) {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then(function (response) {
-        var copy = response.clone();
-        caches.open(CACHE).then(function (cache) {
-          cache.put('./index.html', copy);
-        });
-        return response;
-      }).catch(function () {
-        return caches.match('./index.html')
-          .then(function (cached) { return cached || caches.match('./'); });
-      })
+      fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+        .then(function (response) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put('./index.html', copy);
+          });
+          return response;
+        }).catch(function () {
+          return caches.match('./index.html')
+            .then(function (cached) { return cached || caches.match('./'); });
+        })
     );
     return;
   }
 
+  /* Stale-while-revalidate: serve cache instantly, refresh it in
+     the background so the next open gets the newest file. */
   event.respondWith(
     caches.match(request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(request).then(function (response) {
-        if (response && response.ok) {
-          var copy = response.clone();
-          caches.open(CACHE).then(function (cache) {
-            cache.put(request, copy);
-          });
-        }
-        return response;
-      });
+      var network = fetch(request, { cache: 'no-cache' })
+        .then(function (response) {
+          if (response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE).then(function (cache) {
+              cache.put(request, copy);
+            });
+          }
+          return response;
+        }).catch(function () { return cached; });
+      return cached || network;
     })
   );
 });
