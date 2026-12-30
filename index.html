@@ -442,6 +442,12 @@
   .newsletter-note{margin:14px auto 0 !important;font-size:14px !important}
   .newsletter-msg{margin:12px auto 0 !important;font-size:15px !important;font-weight:600;color:var(--soft-ink) !important}
   .newsletter-msg[hidden]{display:none}
+  .updates-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .updates-actions .primary-btn,.updates-actions .ghost-btn{min-height:48px;padding:10px 28px;font-size:16px}
+  .newsletter-box .push-box{border-top:0;margin-top:0;padding-top:0;text-align:center}
+  .newsletter-box .push-box b{display:none}
+  .newsletter-box .push-box p{font-size:14px;margin:12px auto 0}
+  .newsletter-box .push-box .mini-btn{min-height:48px;padding:10px 28px;font-size:16px;font-weight:700;border:0;background:var(--accent);color:var(--accent-ink)}
 
   /* ——— footer ——— */
   footer{margin-top:56px;border-top:1px solid var(--line)}
@@ -1502,19 +1508,10 @@
   </div>
 
 
-  <!-- newsletter: subscribers table-এ email জমা হয় -->
-  <section class="wrap newsletter" aria-label="নতুন লেখা পেতে সাবস্ক্রাইব করুন" data-i18n-aria="newsletterTitle">
-    <div class="newsletter-box">
-      <h2 data-i18n="newsletterTitle">নতুন লেখা পেতে সাবস্ক্রাইব করুন</h2>
-      <p data-i18n="newsletterText">আপনার email ঠিকানাটি তালিকায় সংরক্ষিত থাকবে। Email পাঠানোর সেবা এখনো চালু হয়নি; চালু হলে এই তালিকাতেই নতুন লেখার খবর পাঠানো হবে।</p>
-      <form class="newsletter-form" id="newsletterForm">
-        <input type="email" id="newsletterEmail" dir="ltr" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" data-i18n-aria="email" autocomplete="email" />
-        <button type="submit" data-i18n="subscribe">সাবস্ক্রাইব</button>
-        <div class="turnstile-box" id="newsletterTurnstile"></div>
-      </form>
-      <p class="newsletter-note" data-i18n="newsletterNote">এখন শুধু email তালিকায় জমা হয়; email পাঠানো এখনো শুরু হয়নি।</p>
-      <p class="newsletter-msg" id="newsletterMsg" role="status" hidden></p>
-    </div>
+  <!-- updates: login/account + push notification (email subscribe
+       box removed 2026-12-30 at his request; subscribers data kept) -->
+  <section class="wrap newsletter" aria-label="নতুন লেখার আপডেট পেতে লগইন করুন" data-i18n-aria="newsletterTitle">
+    <div class="newsletter-box" id="updatesBox"></div>
   </section>
 </main>
 
@@ -1709,10 +1706,12 @@ function startSite(){
       resultsFor:'“{q}”-এর ফলাফল', taggedWith:'ট্যাগ: {tag}', close:'বন্ধ করুন',
       back:'ফিরে যান', share:'শেয়ার', shareBtn:'শেয়ার করুন', copyBtn:'লেখা কপি করুন',
       copied:'কপি হয়েছে', writtenBy:'লিখেছেন', openOriginal:'মূল লিংক খুলুন',
-      newsletterTitle:'নতুন লেখা পেতে সাবস্ক্রাইব করুন',
-      newsletterText:'আপনার email ঠিকানাটি তালিকায় সংরক্ষিত থাকবে। Email পাঠানোর সেবা এখনো চালু হয়নি; চালু হলে এই তালিকাতেই নতুন লেখার খবর পাঠানো হবে।',
+      newsletterTitle:'নতুন লেখার আপডেট পেতে লগইন করুন',
+      newsletterText:'অ্যাকাউন্ট থাকলে নতুন লেখা প্রকাশিত হলে notification পাবেন। আলাদা করে email দিয়ে সাবস্ক্রাইব করতে হবে না।',
+      updatesOnTitle:'নতুন লেখার notification',
+      updatesOnText:'আপনি লগইন আছেন। এই device-এ notification চালু থাকলে নতুন লেখা প্রকাশিত হলেই জানতে পারবেন।',
       emailPlaceholder:'আপনার email', subscribe:'সাবস্ক্রাইব',
-      newsletterNote:'এখন শুধু email তালিকায় জমা হয়; email পাঠানো এখনো শুরু হয়নি।',
+      newsletterNote:'লগইন করার পর এই device-এ notification চালু করে নিন।',
       newsletterSoon:'ধন্যবাদ! আপনার email তালিকায় সংরক্ষিত হয়েছে।',
       rights:'সর্বস্বত্ব সংরক্ষিত', backToTop:'উপরে যান', notifications:'বিজ্ঞপ্তি',
       footerNav:'ফুটার নেভিগেশন', email:'Email',
@@ -1732,10 +1731,12 @@ function startSite(){
       resultsFor:'Results for “{q}”', taggedWith:'Tag: {tag}', close:'Close',
       back:'Back', share:'Share', shareBtn:'Share', copyBtn:'Copy text',
       copied:'Copied', writtenBy:'Written by', openOriginal:'Open original link',
-      newsletterTitle:'Subscribe for new writings',
-      newsletterText:'Your email address will be stored in the list. Email sending is not active yet; when it starts, new-writing updates will be sent to this list.',
+      newsletterTitle:'Log in to get new-writing updates',
+      newsletterText:'With an account, you will get a notification when a new writing is published. No separate email subscription is needed.',
+      updatesOnTitle:'New-writing notifications',
+      updatesOnText:'You are logged in. With notifications enabled on this device, you will know as soon as a new writing is published.',
       emailPlaceholder:'Your email', subscribe:'Subscribe',
-      newsletterNote:'For now your email is only stored; sending has not started yet.',
+      newsletterNote:'After logging in, enable notifications on this device.',
       newsletterSoon:'Thank you! Your email has been saved to the list.',
       rights:'All rights reserved', backToTop:'Back to top', notifications:'Notifications',
       footerNav:'Footer navigation', email:'Email',
@@ -1755,10 +1756,12 @@ function startSite(){
       resultsFor:'“{q}” کے نتائج', taggedWith:'ٹیگ: {tag}', close:'بند کریں',
       back:'واپس جائیں', share:'شیئر', shareBtn:'شیئر کریں', copyBtn:'متن کاپی کریں',
       copied:'کاپی ہو گیا', writtenBy:'مصنف', openOriginal:'اصل لنک کھولیں',
-      newsletterTitle:'نئی تحریروں کے لیے سبسکرائب کریں',
-      newsletterText:'آپ کا ای میل فہرست میں محفوظ رہے گا۔ ای میل بھیجنے کی سہولت ابھی شروع نہیں ہوئی؛ شروع ہونے پر اسی فہرست پر نئی تحریروں کی اطلاع بھیجی جائے گی۔',
+      newsletterTitle:'نئی تحریر کی اطلاع کے لیے لاگ ان کریں',
+      newsletterText:'اکاؤنٹ ہو تو نئی تحریر شائع ہونے پر اطلاع ملے گی۔ الگ سے ای میل سبسکرائب کرنے کی ضرورت نہیں۔',
+      updatesOnTitle:'نئی تحریر کی اطلاعات',
+      updatesOnText:'آپ لاگ ان ہیں۔ اس device پر اطلاعات فعال ہوں تو نئی تحریر شائع ہوتے ہی معلوم ہو جائے گا۔',
       emailPlaceholder:'آپ کا ای میل', subscribe:'سبسکرائب کریں',
-      newsletterNote:'ابھی صرف ای میل فہرست میں جمع ہوتا ہے؛ ای میل بھیجنا ابھی شروع نہیں ہوا۔',
+      newsletterNote:'لاگ ان کے بعد اس device پر اطلاعات فعال کر لیں۔',
       newsletterSoon:'شکریہ! آپ کا ای میل فہرست میں محفوظ ہو گیا۔',
       rights:'جملہ حقوق محفوظ ہیں', backToTop:'اوپر جائیں', notifications:'اطلاعات',
       footerNav:'فوٹر نیویگیشن', email:'ای میل',
@@ -1778,10 +1781,12 @@ function startSite(){
       resultsFor:'نتائج “{q}”', taggedWith:'الوسم: {tag}', close:'إغلاق',
       back:'رجوع', share:'مشاركة', shareBtn:'شارك', copyBtn:'انسخ النص',
       copied:'تم النسخ', writtenBy:'بقلم', openOriginal:'افتح الرابط الأصلي',
-      newsletterTitle:'اشترك لتصلك الكتابات الجديدة',
-      newsletterText:'سيُحفظ بريدك الإلكتروني في القائمة. خدمة إرسال البريد لم تبدأ بعد؛ وعند بدئها ستُرسل أخبار الكتابات الجديدة إلى هذه القائمة.',
+      newsletterTitle:'سجّل الدخول لتصلك تحديثات الكتابات الجديدة',
+      newsletterText:'إذا كان لديك حساب فسيصلك إشعار عند نشر كتابة جديدة. لا حاجة إلى اشتراك منفصل بالبريد الإلكتروني.',
+      updatesOnTitle:'إشعارات الكتابات الجديدة',
+      updatesOnText:'أنت مسجّل الدخول. إذا فعّلت الإشعارات على هذا الجهاز فستعرف فور نشر كتابة جديدة.',
       emailPlaceholder:'بريدك الإلكتروني', subscribe:'اشترك',
-      newsletterNote:'حاليًا يُحفظ البريد في القائمة فقط؛ الإرسال لم يبدأ بعد.',
+      newsletterNote:'بعد تسجيل الدخول فعّل الإشعارات على هذا الجهاز.',
       newsletterSoon:'شكرًا! حُفظ بريدك في القائمة.',
       rights:'جميع الحقوق محفوظة', backToTop:'العودة إلى الأعلى', notifications:'الإشعارات',
       footerNav:'تنقل التذييل', email:'البريد الإلكتروني',
@@ -2985,70 +2990,6 @@ function startSite(){
     if (event.target.closest && event.target.closest('a')) clearSearch();
   });
 
-  /* ——— newsletter: subscribers table-এ email জমা হয় ——— */
-  (function(){
-    var section = document.querySelector('.newsletter');
-    var emailInput = document.getElementById('newsletterEmail');
-    if (emailInput) emailInput.addEventListener('focus', function(){
-      ensureTurnstile('newsletter');
-    });
-    if (section && 'IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if (entry.isIntersecting){
-            ensureTurnstile('newsletter');
-            io.disconnect();
-          }
-        });
-      }, { rootMargin: '200px' });
-      io.observe(section);
-    }
-  })();
-  document.getElementById('newsletterForm').addEventListener('submit', function(event){
-    event.preventDefault();
-    var msg = document.getElementById('newsletterMsg');
-    var input = document.getElementById('newsletterEmail');
-    var email = input.value.trim().toLowerCase();
-    function show(text){
-      msg.textContent = text;
-      msg.hidden = false;
-    }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-      show(at('invalidEmail')); return;
-    }
-    if (typeof sb === 'undefined' || !sb){ show(at('genericError')); return; }
-    if (!captchaTokenOrWarn('newsletter', show)) return;
-    var btn = event.target.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    sb.from('subscribers').insert({ email: email }).then(function(res){
-      if (btn) btn.disabled = false;
-      resetTurnstile('newsletter');
-      if (!res.error || res.error.code === '23505'){
-        if (NEWSLETTER_FORM_ACTION){
-          var fd = new FormData();
-          fd.append('email_address', email);
-          fetch(NEWSLETTER_FORM_ACTION,
-            { method: 'POST', body: fd, mode: 'no-cors' })
-            .catch(function(){});
-        }
-      }
-      if (!res.error){
-        show(t('newsletterSoon'));
-        input.value = '';
-      } else if (res.error.code === '23505' ||
-          /duplicate|unique/i.test((res.error && res.error.message) || '')){
-        show(at('alreadySub'));
-        input.value = '';
-      } else {
-        show(friendlyError(res.error));
-      }
-    }).catch(function(err){
-      if (btn) btn.disabled = false;
-      resetTurnstile('newsletter');
-      show(friendlyError(err));
-    });
-  });
-
   /* ——— SEO: ভাষা অনুযায়ী title/description/OG ——— */
   function applySeo(){
     document.title = t('seoTitle');
@@ -3149,6 +3090,7 @@ function startSite(){
     if (typeof renderNow === 'function') renderNow();
     renderSearch();
     if (typeof renderAuthBar === 'function') renderAuthBar();
+    if (typeof renderUpdatesBox === 'function') renderUpdatesBox();
     if (typeof applyAuthTexts === 'function') applyAuthTexts();
     if (typeof renderNotifBadge === 'function') renderNotifBadge();
     var np = document.getElementById('notifPanel');
@@ -3309,11 +3251,10 @@ function startSite(){
      is_root()), অন্য admin-দের power profiles.permissions-এ। */
   var SUPABASE_URL = 'https://ioirzcbuttxjdmvzgunx.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QoN6fw5WZrXg7V3Zz289eA_ya-THF0y';
-  /* Newsletter provider (Kit) — EMPTY until account+form created and a
-     test send verified. When set to the form action from Kit embed HTML
-     (https://app.kit.com/forms/<id>/subscriptions), subscribe ALSO posts
-     email_address there; Supabase subscribers row stays the local record.
-     Do not change newsletter wording to promise email until then. */
+  /* Newsletter provider (Kit) — DORMANT since 2026-12-30: visible
+     email subscribe box replaced by login + push notification box
+     at his request. Constant kept for possible future use; nothing
+     posts to it and subscribers data is kept untouched. */
   var NEWSLETTER_FORM_ACTION = 'https://app.kit.com/forms/10406437/subscriptions';
   var SITE_URL = 'https://morsalinsihab.github.io/';
   var ROOT_EMAIL = 'morsalinsihab@gmail.com';
@@ -5486,8 +5427,7 @@ function startSite(){
   /* ——— Cloudflare Turnstile captcha (login/signup/forgot +
      newsletter). Site key is public by design; secret stays in
      Supabase Auth settings (server-side verification there).
-     Newsletter token is client-presence only: subscribers insert
-     has no server captcha check; DB rate limits still apply.
+     (Newsletter captcha removed with the email box 2026-12-30.)
      Script loads lazily; Google login never needs captcha. ——— */
   var TURNSTILE_SITE_KEY = '0x4AAAAAAHJkjILFSusymcRr';
   var turnstileState = turnstileState || {
@@ -5531,7 +5471,7 @@ function startSite(){
   function renderTurnstile(which){
     var st = turnstileState[which];
     var box = document.getElementById(
-      which === 'auth' ? 'authTurnstile' : 'newsletterTurnstile');
+      'authTurnstile');
     if (!box || !window.turnstile || !window.turnstile.render) return;
     if (st.widgetId !== null) return;
     try {
@@ -5573,7 +5513,7 @@ function startSite(){
     if (!turnstileState) return;
     /* language/theme changed: rebuild rendered widgets so the
        captcha matches; any old token is discarded. */
-    ['auth', 'newsletter'].forEach(function(which){
+    ['auth'].forEach(function(which){
       var st = turnstileState[which];
       if (st.widgetId === null) return;
       if (window.turnstile && window.turnstile.remove){
@@ -5582,7 +5522,7 @@ function startSite(){
       st.widgetId = null;
       st.token = '';
       var box = document.getElementById(
-        which === 'auth' ? 'authTurnstile' : 'newsletterTurnstile');
+        'authTurnstile');
       if (box) while (box.firstChild) box.removeChild(box.firstChild);
       renderTurnstile(which);
     });
@@ -9253,6 +9193,38 @@ function startSite(){
       return at('pushDeniedHow');
     return at('pushFailed');
   }
+  /* Updates box (replaces email subscribe, 2026-12-30): logged out
+     = login/create-account prompt; logged in = push enable/state
+     via the existing pushBox flow. */
+  function renderUpdatesBox(){
+    var box = document.getElementById('updatesBox');
+    if (!box) return;
+    box.textContent = '';
+    var loggedIn = (typeof currentUser !== 'undefined' && !!currentUser);
+    box.appendChild(el('h2', '',
+      t(loggedIn ? 'updatesOnTitle' : 'newsletterTitle')));
+    box.appendChild(el('p', '',
+      t(loggedIn ? 'updatesOnText' : 'newsletterText')));
+    if (!loggedIn){
+      var actions = el('div', 'updates-actions');
+      var loginBtn = el('button', 'primary-btn', at('login'));
+      loginBtn.type = 'button';
+      loginBtn.addEventListener('click', function(){
+        openAuth('signin');
+      });
+      var signupBtn = el('button', 'ghost-btn', at('signup'));
+      signupBtn.type = 'button';
+      signupBtn.addEventListener('click', function(){
+        openAuth('signup');
+      });
+      actions.appendChild(loginBtn);
+      actions.appendChild(signupBtn);
+      box.appendChild(actions);
+      box.appendChild(el('p', 'newsletter-note', t('newsletterNote')));
+      return;
+    }
+    box.appendChild(pushBox());
+  }
   function pushBox(){
     var box = el('div', 'push-box');
     box.appendChild(el('b', '', at('pushTitle')));
@@ -9471,6 +9443,7 @@ function startSite(){
     unreadAdminCount = 0;
     myLikes = {};
     renderAuthBar();
+    renderUpdatesBox();
     fetchCounts();
     initRealtime();
     if (currentUser){
