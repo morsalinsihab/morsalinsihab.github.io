@@ -389,7 +389,7 @@
   }
   .author-card .a-tag{margin:0;color:var(--muted);font-size:14.5px}
 
-  /* ——— newsletter (UI only, not live) ——— */
+  /* ——— newsletter ——— */
   .newsletter{margin-top:64px}
   .newsletter-box{
     background:var(--band);border:1px solid var(--line);border-radius:18px;
@@ -516,6 +516,52 @@
     .view:not([hidden]){animation:none}
     #toTop,#progress{transition:none}
   }
+  /* ——— login / comments / message / admin ——— */
+  .auth-bar{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap}
+  .auth-btn{border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);color:#cfe5fc;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;line-height:1.5}
+  .auth-btn:hover{color:#fff;background:rgba(143,193,242,.22)}
+  .auth-name{color:#fff;font-size:13.5px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(1,8,19,.62);display:grid;place-items:center;padding:18px}
+  .modal-overlay[hidden]{display:none}
+  .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(2,12,30,.35)}
+  .modal h2{font-size:23px;margin:0 0 14px}
+  .modal .modal-close{float:inline-end;border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:4px}
+  .auth-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .auth-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:600}
+  .auth-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .field{display:block;margin:0 0 13px;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px}
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--soft-ink)}
+  .primary-btn{border:0;border-radius:999px;padding:10px 26px;font-size:16px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+  .primary-btn:disabled{opacity:.55;cursor:wait}
+  .ghost-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 18px;font-size:14.5px;font-weight:600}
+  .ghost-btn:hover{border-color:var(--soft-line);background:var(--soft);color:var(--soft-ink)}
+  .form-msg{margin:13px 0 0;font-size:15px;font-weight:600;color:var(--soft-ink)}
+  .form-msg.error{color:#c0392b}
+  .form-msg[hidden]{display:none}
+  .comments{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+  .comments h2{font-size:22px;margin:0 0 14px}
+  .comment{padding:13px 0;border-bottom:1px solid var(--line)}
+  .comment-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .comment-name{font-weight:700;font-size:15.5px}
+  .comment-time{color:var(--muted);font-size:13px}
+  .comment-body{margin:3px 0 0;font-size:16px;white-space:pre-wrap;word-break:break-word}
+  .comment-del{border:0;background:transparent;color:#c0392b;font-size:13.5px;font-weight:600;padding:2px 4px}
+  .comments-empty,.admin-empty{color:var(--muted);font-size:15px}
+  .comment-form{margin-top:18px}
+  .admin-sec{margin:0 0 40px}
+  .admin-sec>h3{font-size:21px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .admin-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:0 0 12px}
+  .admin-card.unread{border-inline-start:4px solid var(--soft-ink)}
+  .admin-meta{color:var(--muted);font-size:13.5px;margin:0 0 5px}
+  .admin-body{margin:0;white-space:pre-wrap;word-break:break-word;font-size:16px}
+  .admin-card img.msg-img{display:block;max-width:280px;width:100%;height:auto;border-radius:10px;margin-top:10px}
+  .admin-card .row-actions{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap;align-items:center}
+  .perm-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:9px}
+  .perm-row label{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;font-weight:500}
+  .perm-email{color:var(--muted);font-size:14px}
+  @media (max-width:640px){.auth-bar{order:4}.modal{padding:22px 18px}}
 </style>
 </head>
 <body>
@@ -547,6 +593,7 @@
         <button type="button" data-lang="ur" lang="ur" aria-pressed="false" aria-label="اردو">اردو</button>
       </div>
     </div>
+    <div class="auth-bar" id="authBar"></div>
   </div>
 </header>
 
@@ -624,8 +671,15 @@
   <div class="view" id="view-article" hidden>
     <article class="article-page" id="articlePage"></article>
   </div>
+  <div class="view" id="view-admin" hidden>
+    <section class="wrap page">
+      <h2 id="adminTitle">Admin</h2>
+      <div id="adminContent"></div>
+    </section>
+  </div>
 
-  <!-- newsletter: শুধু UI, এখনো চালু নয় — কোনো email সংগ্রহ হয় না -->
+
+  <!-- newsletter: subscribers table-এ email জমা হয় -->
   <section class="wrap newsletter" aria-label="Newsletter">
     <div class="newsletter-box">
       <h2 data-i18n="newsletterTitle">নতুন লেখা পেতে সাবস্ক্রাইব করুন</h2>
@@ -634,11 +688,57 @@
         <input type="email" id="newsletterEmail" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" autocomplete="email" />
         <button type="submit" data-i18n="subscribe">সাবস্ক্রাইব</button>
       </form>
-      <p class="newsletter-note" data-i18n="newsletterNote">সাবস্ক্রিপশন এখনো চালু হয়নি — সাইট প্রকাশিত হলে এটি সক্রিয় হবে।</p>
+      <p class="newsletter-note" data-i18n="newsletterNote">নতুন লেখা প্রকাশিত হলেই email-এ জানানো হবে।</p>
       <p class="newsletter-msg" id="newsletterMsg" role="status" hidden></p>
     </div>
   </section>
 </main>
+
+<div class="modal-overlay" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <h2 id="authTitle">Login</h2>
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" data-auth-tab="signin" aria-pressed="true"></button>
+      <button type="button" data-auth-tab="signup" aria-pressed="false"></button>
+      <button type="button" data-auth-tab="forgot" aria-pressed="false"></button>
+    </div>
+    <form id="signinForm">
+      <label class="field"><span data-at="email"></span><input type="email" id="signinEmail" autocomplete="email" required></label>
+      <label class="field"><span data-at="password"></span><input type="password" id="signinPassword" autocomplete="current-password" required></label>
+      <button type="submit" class="primary-btn" data-at="login"></button>
+    </form>
+    <form id="signupForm" hidden>
+      <label class="field"><span data-at="name"></span><input type="text" id="signupName" autocomplete="name" required maxlength="80"></label>
+      <label class="field"><span data-at="email"></span><input type="email" id="signupEmail" autocomplete="email" required></label>
+      <label class="field"><span data-at="password8"></span><input type="password" id="signupPassword" autocomplete="new-password" required minlength="8"></label>
+      <button type="submit" class="primary-btn" data-at="signup"></button>
+    </form>
+    <form id="forgotForm" hidden>
+      <label class="field"><span data-at="email"></span><input type="email" id="forgotEmail" autocomplete="email" required></label>
+      <button type="submit" class="primary-btn" data-at="sendReset"></button>
+    </form>
+    <form id="newPassForm" hidden>
+      <label class="field"><span data-at="newPassword"></span><input type="password" id="newPassword" autocomplete="new-password" required minlength="8"></label>
+      <button type="submit" class="primary-btn" data-at="savePassword"></button>
+    </form>
+    <p class="form-msg" id="authMsg" role="status" hidden></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="messageModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+    <button type="button" class="modal-close" id="messageClose" aria-label="Close">✕</button>
+    <h2 id="messageTitle">Message Morsalin Sihab</h2>
+    <form id="messageForm">
+      <label class="field"><span data-at="message"></span><textarea id="messageBody" maxlength="4000"></textarea></label>
+      <label class="field"><span data-at="linkOptional"></span><input type="url" id="messageLink" placeholder="https://…"></label>
+      <label class="field"><span data-at="imageOptional"></span><input type="file" id="messageImage" accept="image/*"></label>
+      <button type="submit" class="primary-btn" data-at="send"></button>
+    </form>
+    <p class="form-msg" id="messageMsg" role="status" hidden></p>
+  </div>
+</div>
 
 <footer>
   <div class="wrap foot-in">
@@ -661,6 +761,7 @@
 
 <button type="button" id="toTop" aria-label="উপরে যান" data-i18n-aria="backToTop">↑</button>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -746,8 +847,8 @@
       newsletterTitle:'নতুন লেখা পেতে সাবস্ক্রাইব করুন',
       newsletterText:'নতুন লেখা ও রিভিউ প্রকাশিত হলে email-এ জানতে পারবেন।',
       emailPlaceholder:'আপনার email', subscribe:'সাবস্ক্রাইব',
-      newsletterNote:'সাবস্ক্রিপশন এখনো চালু হয়নি — সাইট প্রকাশিত হলে এটি সক্রিয় হবে।',
-      newsletterSoon:'ধন্যবাদ! সাবস্ক্রিপশন এখনো চালু হয়নি, তাই emailটি সংরক্ষণ করা হয়নি।',
+      newsletterNote:'নতুন লেখা প্রকাশিত হলেই email-এ জানানো হবে।',
+      newsletterSoon:'ধন্যবাদ! সাবস্ক্রিপশন সম্পন্ন হয়েছে।',
       rights:'সর্বস্বত্ব সংরক্ষিত', backToTop:'উপরে যান',
       seoTitle:'Morsalin Sihab | মোরসালিন সিহাব',
       seoDesc:'Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি। লেখা · চিন্তা · জ্ঞানচর্চা।' },
@@ -766,8 +867,8 @@
       newsletterTitle:'Subscribe for new writings',
       newsletterText:'Get new writings and reviews in your email when they are published.',
       emailPlaceholder:'Your email', subscribe:'Subscribe',
-      newsletterNote:'Subscriptions are not live yet — this will activate when the site is published.',
-      newsletterSoon:'Thank you! Subscriptions are not live yet, so your email was not saved.',
+      newsletterNote:'You will be emailed when new writings are published.',
+      newsletterSoon:'Thank you! You are subscribed.',
       rights:'All rights reserved', backToTop:'Back to top',
       seoTitle:'Morsalin Sihab — Writing, Thought & Knowledge',
       seoDesc:'Morsalin Sihab — feed, writings, work, book reviews and about. Writing · Thought · Knowledge.' },
@@ -786,8 +887,8 @@
       newsletterTitle:'نئی تحریروں کے لیے سبسکرائب کریں',
       newsletterText:'نئی تحریریں اور جائزے شائع ہوتے ہی ای میل پر پائیں۔',
       emailPlaceholder:'آپ کا ای میل', subscribe:'سبسکرائب کریں',
-      newsletterNote:'سبسکرپشن ابھی فعال نہیں — سائٹ شائع ہونے پر فعال ہوگی۔',
-      newsletterSoon:'شکریہ! سبسکرپشن ابھی فعال نہیں، اس لیے آپ کا ای میل محفوظ نہیں کیا گیا۔',
+      newsletterNote:'نئی تحریر شائع ہوتے ہی ای میل پر اطلاع ملے گی۔',
+      newsletterSoon:'شکریہ! آپ کی سبسکرپشن مکمل ہو گئی۔',
       rights:'جملہ حقوق محفوظ ہیں', backToTop:'اوپر جائیں',
       seoTitle:'Morsalin Sihab — تحریر، فکر اور علم',
       seoDesc:'Morsalin Sihab — فیڈ، تحریریں، کام، کتابوں کے جائزے اور تعارف۔ تحریر · فکر · علم۔' },
@@ -806,8 +907,8 @@
       newsletterTitle:'اشترك لتصلك الكتابات الجديدة',
       newsletterText:'تصلك الكتابات والمراجعات الجديدة عبر البريد عند نشرها.',
       emailPlaceholder:'بريدك الإلكتروني', subscribe:'اشترك',
-      newsletterNote:'الاشتراك غير مفعّل بعد — سيُفعّل عند نشر الموقع.',
-      newsletterSoon:'شكرًا! الاشتراك غير مفعّل بعد، لذلك لم يُحفظ بريدك.',
+      newsletterNote:'سيصلك بريد عند نشر كتابات جديدة.',
+      newsletterSoon:'شكرًا! تم اشتراكك.',
       rights:'جميع الحقوق محفوظة', backToTop:'العودة إلى الأعلى',
       seoTitle:'Morsalin Sihab — الكتابة والفكر والمعرفة',
       seoDesc:'Morsalin Sihab — الخلاصة والكتابات والأعمال ومراجعات الكتب ونبذة. الكتابة · الفكر · المعرفة.' }
@@ -1585,6 +1686,8 @@
     authorCard.appendChild(aText);
     page.appendChild(authorCard);
 
+    appendComments(page, entry);
+
     var seoTitle = localized(entry.title, item.originalLang);
     document.title = seoTitle + ' | Morsalin Sihab';
     var seoDesc = localized(entry.text, item.originalLang) || t('seoDesc');
@@ -1718,13 +1821,33 @@
     if (event.target.closest && event.target.closest('a')) clearSearch();
   });
 
-  /* ——— newsletter: শুধু UI, email কোথাও যায়/থাকে না ——— */
+  /* ——— newsletter: subscribers table-এ email জমা হয় ——— */
   document.getElementById('newsletterForm').addEventListener('submit', function(event){
     event.preventDefault();
     var msg = document.getElementById('newsletterMsg');
-    msg.textContent = t('newsletterSoon');
-    msg.hidden = false;
-    document.getElementById('newsletterEmail').value = '';
+    var input = document.getElementById('newsletterEmail');
+    var email = input.value.trim().toLowerCase();
+    function show(text){
+      msg.textContent = text;
+      msg.hidden = false;
+    }
+    if (!email) return;
+    if (typeof sb === 'undefined' || !sb){ show(t('newsletterSoon')); return; }
+    var btn = event.target.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    sb.from('subscribers').insert({ email: email }).then(function(res){
+      if (btn) btn.disabled = false;
+      if (!res.error){
+        show(t('newsletterSoon'));
+        input.value = '';
+      } else if (res.error.code === '23505' ||
+          /duplicate|unique/i.test(res.error.message || '')){
+        show(at('alreadySub'));
+        input.value = '';
+      } else {
+        show(res.error.message);
+      }
+    });
   });
 
   /* ——— SEO: ভাষা অনুযায়ী title/description/OG ——— */
@@ -1770,6 +1893,10 @@
     renderProjects();
     renderReviews();
     renderSearch();
+    if (typeof renderAuthBar === 'function') renderAuthBar();
+    if (typeof applyAuthTexts === 'function') applyAuthTexts();
+    if (!document.getElementById('view-admin').hidden &&
+        typeof renderAdmin === 'function') renderAdmin();
     if (currentArticle && !document.getElementById('view-article').hidden){
       var fresh = findEntry(currentArticle.kind, currentArticle.index);
       if (fresh) renderArticle(fresh);
@@ -1806,7 +1933,8 @@
     work: document.getElementById('view-work'),
     reviews: document.getElementById('view-reviews'),
     about: document.getElementById('view-about'),
-    article: document.getElementById('view-article')
+    article: document.getElementById('view-article'),
+    admin: document.getElementById('view-admin')
   };
   var navLinks = document.querySelectorAll('nav.main a');
   var progress = document.getElementById('progress');
@@ -1834,6 +1962,7 @@
       if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    if (active === 'admin' && typeof renderAdmin === 'function') renderAdmin();
     progress.hidden = active !== 'article';
     if (active !== 'article') applySeo();
     if (scroll) window.scrollTo(0, 0);
@@ -1856,8 +1985,877 @@
     window.scrollTo({ top:0, behavior:'smooth' });
   });
 
+  /* ——— login / comments / message / admin (Supabase) ———
+     Publishable key-টি public-এর জন্যই; আসল সুরক্ষা database-এর
+     RLS policy-তে। Root admin = morsalinsihab@gmail.com (DB-তে
+     is_root()), অন্য admin-দের power profiles.permissions-এ। */
+  var SUPABASE_URL = 'https://ioirzcbuttxjdmvzgunx.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_QoN6fw5WZrXg7V3Zz289eA_ya-THF0y';
+  var SITE_URL = 'https://morsalinsihab.github.io/';
+  var ROOT_EMAIL = 'morsalinsihab@gmail.com';
+  var PERMS = ['publish', 'moderate_comments', 'read_messages', 'manage_admins'];
+  var sb = (window.supabase && window.supabase.createClient)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  var currentUser = null, currentProfile = null;
+
+  var AUTH_STRINGS = {
+    bn:{login:'লগইন',logout:'লগআউট',admin:'Admin',signup:'অ্যাকাউন্ট খুলুন',forgot:'পাসওয়ার্ড ভুলে গেছেন?',
+      email:'Email',password:'পাসওয়ার্ড',password8:'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)',name:'নাম',
+      sendReset:'Reset link পাঠান',newPassword:'নতুন পাসওয়ার্ড',savePassword:'পাসওয়ার্ড সংরক্ষণ করুন',
+      message:'বার্তা',linkOptional:'Link (ঐচ্ছিক)',imageOptional:'ছবি (ঐচ্ছিক, সর্বোচ্চ 5MB)',send:'পাঠান',
+      comments:'মন্তব্য',commentPh:'আপনার মন্তব্য লিখুন… (link দেওয়া যাবে না)',commentBtn:'মন্তব্য করুন',
+      loginToComment:'মন্তব্য করতে আগে লগইন করুন।',noComments:'এখনো কোনো মন্তব্য নেই।',
+      noLinks:'মন্তব্যে link দেওয়া যাবে না।',delete:'মুছুন',confirmDelete:'সত্যিই মুছতে চান?',
+      checkEmail:'অ্যাকাউন্ট তৈরি হয়েছে। Email-এ পাঠানো link-এ click করে নিশ্চিত করুন, তারপর লগইন করুন।',
+      resetSent:'Reset link আপনার email-এ পাঠানো হয়েছে।',passSaved:'নতুন পাসওয়ার্ড সংরক্ষিত হয়েছে।',
+      msgSent:'বার্তা পাঠানো হয়েছে। ধন্যবাদ!',msgEmpty:'বার্তা, link বা ছবির যেকোনো একটি দিন।',
+      badLink:'সঠিক http/https link দিন।',badImage:'শুধু ছবি (সর্বোচ্চ 5MB) দেওয়া যাবে।',
+      inbox:'বার্তা (Inbox)',publish:'নতুন লেখা প্রকাশ',manageAdmins:'Admin power ব্যবস্থাপনা',
+      modComments:'মন্তব্য তদারকি',markRead:'পড়া হয়েছে',unread:'নতুন',noMessages:'কোনো বার্তা নেই।',
+      type:'ধরন',category:'বিভাগ',title:'শিরোনাম',excerpt:'সারাংশ',body:'মূল লেখা',
+      coverUrl:'Cover ছবির URL (ঐচ্ছিক)',tags:'ট্যাগ (কমা দিয়ে আলাদা)',author:'লেখক (বুক রিভিউতে)',
+      ratingF:'রেটিং (বুক রিভিউতে, ০–৫)',publishBtn:'প্রকাশ করুন',published:'প্রকাশিত হয়েছে!',
+      save:'সংরক্ষণ',saved:'সংরক্ষিত হয়েছে।',rootAdmin:'মূল Admin',noAccess:'এই পাতায় প্রবেশের অনুমতি নেই।',
+      perm_publish:'লেখা প্রকাশ',perm_moderate_comments:'মন্তব্য তদারকি',
+      perm_read_messages:'বার্তা পড়া',perm_manage_admins:'Admin ব্যবস্থাপনা',loading:'লোড হচ্ছে…',
+      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ'},
+    en:{login:'Login',logout:'Logout',admin:'Admin',signup:'Sign up',forgot:'Forgot password?',
+      email:'Email',password:'Password',password8:'Password (at least 8 characters)',name:'Name',
+      sendReset:'Send reset link',newPassword:'New password',savePassword:'Save password',
+      message:'Message',linkOptional:'Link (optional)',imageOptional:'Image (optional, max 5MB)',send:'Send',
+      comments:'Comments',commentPh:'Write your comment… (no links)',commentBtn:'Comment',
+      loginToComment:'Please log in to comment.',noComments:'No comments yet.',
+      noLinks:'Links are not allowed in comments.',delete:'Delete',confirmDelete:'Really delete?',
+      checkEmail:'Account created. Click the link sent to your email to confirm, then log in.',
+      resetSent:'A reset link has been sent to your email.',passSaved:'New password saved.',
+      msgSent:'Message sent. Thank you!',msgEmpty:'Please add a message, a link, or an image.',
+      badLink:'Please enter a valid http/https link.',badImage:'Only images up to 5MB are allowed.',
+      inbox:'Messages (Inbox)',publish:'Publish new writing',manageAdmins:'Manage admin powers',
+      modComments:'Moderate comments',markRead:'Mark read',unread:'New',noMessages:'No messages.',
+      type:'Type',category:'Category',title:'Title',excerpt:'Excerpt',body:'Body',
+      coverUrl:'Cover image URL (optional)',tags:'Tags (comma separated)',author:'Author (for book review)',
+      ratingF:'Rating (for book review, 0–5)',publishBtn:'Publish',published:'Published!',
+      save:'Save',saved:'Saved.',rootAdmin:'Main Admin',noAccess:'You do not have access to this page.',
+      perm_publish:'Publish writings',perm_moderate_comments:'Moderate comments',
+      perm_read_messages:'Read messages',perm_manage_admins:'Manage admins',loading:'Loading…',
+      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review'},
+    ur:{login:'لاگ ان',logout:'لاگ آؤٹ',admin:'Admin',signup:'اکاؤنٹ بنائیں',forgot:'پاس ورڈ بھول گئے؟',
+      email:'ای میل',password:'پاس ورڈ',password8:'پاس ورڈ (کم از کم 8 حروف)',name:'نام',
+      sendReset:'ری سیٹ لنک بھیجیں',newPassword:'نیا پاس ورڈ',savePassword:'پاس ورڈ محفوظ کریں',
+      message:'پیغام',linkOptional:'لنک (اختیاری)',imageOptional:'تصویر (اختیاری، زیادہ سے زیادہ 5MB)',send:'بھیجیں',
+      comments:'تبصرے',commentPh:'اپنا تبصرہ لکھیں… (لنک نہیں دیا جا سکتا)',commentBtn:'تبصرہ کریں',
+      loginToComment:'تبصرے کے لیے پہلے لاگ ان کریں۔',noComments:'ابھی کوئی تبصرہ نہیں۔',
+      noLinks:'تبصروں میں لنک کی اجازت نہیں۔',delete:'حذف کریں',confirmDelete:'واقعی حذف کریں؟',
+      checkEmail:'اکاؤنٹ بن گیا۔ ای میل میں بھیجے گئے لنک پر کلک کر کے تصدیق کریں، پھر لاگ ان کریں۔',
+      resetSent:'ری سیٹ لنک آپ کے ای میل پر بھیج دیا گیا ہے۔',passSaved:'نیا پاس ورڈ محفوظ ہو گیا۔',
+      msgSent:'پیغام بھیج دیا گیا۔ شکریہ!',msgEmpty:'پیغام، لنک یا تصویر میں سے کچھ دیں۔',
+      badLink:'درست http/https لنک دیں۔',badImage:'صرف 5MB تک کی تصاویر کی اجازت ہے۔',
+      inbox:'پیغامات (Inbox)',publish:'نئی تحریر شائع کریں',manageAdmins:'ایڈمن اختیارات کی ترتیب',
+      modComments:'تبصروں کی نگرانی',markRead:'پڑھا ہوا نشان لگائیں',unread:'نیا',noMessages:'کوئی پیغام نہیں۔',
+      type:'قسم',category:'زمرہ',title:'عنوان',excerpt:'خلاصہ',body:'اصل تحریر',
+      coverUrl:'سرورق تصویر کا URL (اختیاری)',tags:'ٹیگز (کوما سے الگ)',author:'مصنف (کتاب کے جائزے کے لیے)',
+      ratingF:'درجہ بندی (کتاب کے جائزے کے لیے، 0–5)',publishBtn:'شائع کریں',published:'شائع ہو گیا!',
+      save:'محفوظ کریں',saved:'محفوظ ہو گیا۔',rootAdmin:'مرکزی Admin',noAccess:'اس صفحے تک رسائی کی اجازت نہیں۔',
+      perm_publish:'تحریریں شائع کرنا',perm_moderate_comments:'تبصروں کی نگرانی',
+      perm_read_messages:'پیغامات پڑھنا',perm_manage_admins:'ایڈمن کی ترتیب',loading:'لوڈ ہو رہا ہے…',
+      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ'},
+    ar:{login:'تسجيل الدخول',logout:'تسجيل الخروج',admin:'Admin',signup:'إنشاء حساب',forgot:'نسيت كلمة المرور؟',
+      email:'البريد الإلكتروني',password:'كلمة المرور',password8:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم',
+      sendReset:'أرسل رابط إعادة التعيين',newPassword:'كلمة مرور جديدة',savePassword:'احفظ كلمة المرور',
+      message:'الرسالة',linkOptional:'رابط (اختياري)',imageOptional:'صورة (اختياري، حتى 5MB)',send:'أرسل',
+      comments:'التعليقات',commentPh:'اكتب تعليقك… (لا روابط)',commentBtn:'علّق',
+      loginToComment:'سجّل الدخول للتعليق.',noComments:'لا تعليقات بعد.',
+      noLinks:'الروابط غير مسموحة في التعليقات.',delete:'احذف',confirmDelete:'حذف فعلًا؟',
+      checkEmail:'تم إنشاء الحساب. انقر الرابط المرسل إلى بريدك للتأكيد، ثم سجّل الدخول.',
+      resetSent:'تم إرسال رابط إعادة التعيين إلى بريدك.',passSaved:'تم حفظ كلمة المرور الجديدة.',
+      msgSent:'تم إرسال الرسالة. شكرًا!',msgEmpty:'أضف رسالة أو رابطًا أو صورة.',
+      badLink:'أدخل رابط http/https صحيحًا.',badImage:'يُسمح بالصور حتى 5MB فقط.',
+      inbox:'الرسائل (Inbox)',publish:'نشر كتابة جديدة',manageAdmins:'إدارة صلاحيات المشرفين',
+      modComments:'الإشراف على التعليقات',markRead:'وضع علامة مقروء',unread:'جديد',noMessages:'لا رسائل.',
+      type:'النوع',category:'الفئة',title:'العنوان',excerpt:'الملخص',body:'النص',
+      coverUrl:'رابط صورة الغلاف (اختياري)',tags:'الوسوم (مفصولة بفواصل)',author:'المؤلف (لمراجعة كتاب)',
+      ratingF:'التقييم (لمراجعة كتاب، 0–5)',publishBtn:'انشر',published:'تم النشر!',
+      save:'احفظ',saved:'تم الحفظ.',rootAdmin:'المشرف الرئيسي',noAccess:'ليس لديك صلاحية لهذه الصفحة.',
+      perm_publish:'نشر الكتابات',perm_moderate_comments:'الإشراف على التعليقات',
+      perm_read_messages:'قراءة الرسائل',perm_manage_admins:'إدارة المشرفين',loading:'جارٍ التحميل…',
+      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب'}
+  };
+  function at(key){
+    return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
+      AUTH_STRINGS.en[key] || key;
+  }
+  function el(tag, className, text){
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function isRoot(){ return !!(currentUser && currentUser.email === ROOT_EMAIL); }
+  function hasPerm(p){
+    if (isRoot()) return true;
+    return !!(currentProfile && currentProfile.permissions &&
+      currentProfile.permissions[p] === true);
+  }
+  function anyPerm(){ return PERMS.some(function(p){ return hasPerm(p); }); }
+  function displayNameOf(user, profile){
+    if (profile && profile.display_name) return profile.display_name;
+    if (user && user.user_metadata && user.user_metadata.full_name)
+      return user.user_metadata.full_name;
+    return user && user.email ? user.email.split('@')[0] : '';
+  }
+  function safeHttpUrl(value){
+    if (!value) return '';
+    try {
+      var u = new URL(String(value).trim());
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
+    } catch (e) { return ''; }
+  }
+  function fmtTime(iso){
+    try {
+      return new Intl.DateTimeFormat(LOCALES[currentLang],
+        { day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' })
+        .format(new Date(iso));
+    } catch (e) { return iso || ''; }
+  }
+  function showMsg(id, text, isError){
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'form-msg' + (isError ? ' error' : '');
+    m.hidden = !text;
+  }
+
+  /* ——— header auth bar ——— */
+  function renderAuthBar(){
+    var bar = document.getElementById('authBar');
+    if (!bar) return;
+    bar.textContent = '';
+    if (!currentUser){
+      var loginBtn = el('button', 'auth-btn', at('login'));
+      loginBtn.type = 'button';
+      loginBtn.addEventListener('click', function(){ openAuth('signin'); });
+      bar.appendChild(loginBtn);
+      return;
+    }
+    var name = el('span', 'auth-name', displayNameOf(currentUser, currentProfile));
+    name.title = currentUser.email || '';
+    bar.appendChild(name);
+    var msgBtn = el('button', 'auth-btn', 'Message Morsalin Sihab');
+    msgBtn.type = 'button';
+    msgBtn.addEventListener('click', openMessage);
+    bar.appendChild(msgBtn);
+    if (anyPerm()){
+      var adminBtn = el('button', 'auth-btn', at('admin'));
+      adminBtn.type = 'button';
+      adminBtn.addEventListener('click', function(){ location.hash = '#admin'; });
+      bar.appendChild(adminBtn);
+    }
+    var outBtn = el('button', 'auth-btn', at('logout'));
+    outBtn.type = 'button';
+    outBtn.addEventListener('click', function(){
+      if (sb) sb.auth.signOut();
+    });
+    bar.appendChild(outBtn);
+  }
+
+  /* ——— login panel ——— */
+  function applyAuthTexts(){
+    document.querySelectorAll('[data-at]').forEach(function(node){
+      node.textContent = at(node.getAttribute('data-at'));
+    });
+    document.querySelectorAll('#authTabs button').forEach(function(btn){
+      btn.textContent = at(btn.getAttribute('data-auth-tab') === 'signin'
+        ? 'login' : btn.getAttribute('data-auth-tab'));
+    });
+    document.getElementById('adminTitle').textContent = at('admin');
+  }
+  function openAuth(tab){
+    applyAuthTexts();
+    showMsg('authMsg', '');
+    setAuthTab(tab || 'signin');
+    document.getElementById('authModal').hidden = false;
+  }
+  function closeAuth(){ document.getElementById('authModal').hidden = true; }
+  function setAuthTab(tab){
+    document.querySelectorAll('#authTabs button').forEach(function(btn){
+      btn.setAttribute('aria-pressed',
+        btn.getAttribute('data-auth-tab') === tab ? 'true' : 'false');
+    });
+    document.getElementById('authTabs').hidden = tab === 'newpass';
+    document.getElementById('signinForm').hidden = tab !== 'signin';
+    document.getElementById('signupForm').hidden = tab !== 'signup';
+    document.getElementById('forgotForm').hidden = tab !== 'forgot';
+    document.getElementById('newPassForm').hidden = tab !== 'newpass';
+    document.getElementById('authTitle').textContent =
+      tab === 'signup' ? at('signup') :
+      tab === 'forgot' ? at('forgot') :
+      tab === 'newpass' ? at('newPassword') : at('login');
+  }
+  function openMessage(){
+    applyAuthTexts();
+    showMsg('messageMsg', '');
+    document.getElementById('messageModal').hidden = false;
+  }
+  function busy(form, on){
+    form.querySelectorAll('button[type="submit"]').forEach(function(b){ b.disabled = on; });
+  }
+
+  function bindAuthForms(){
+    document.querySelectorAll('#authTabs button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        showMsg('authMsg', '');
+        setAuthTab(btn.getAttribute('data-auth-tab'));
+      });
+    });
+    document.getElementById('authClose').addEventListener('click', closeAuth);
+    document.getElementById('messageClose').addEventListener('click', function(){
+      document.getElementById('messageModal').hidden = true;
+    });
+    ['authModal', 'messageModal'].forEach(function(id){
+      var overlay = document.getElementById(id);
+      overlay.addEventListener('click', function(event){
+        if (event.target === overlay) overlay.hidden = true;
+      });
+    });
+    document.addEventListener('keydown', function(event){
+      if (event.key === 'Escape'){
+        document.getElementById('authModal').hidden = true;
+        document.getElementById('messageModal').hidden = true;
+      }
+    });
+
+    document.getElementById('signinForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!sb) return;
+      var form = event.target; busy(form, true);
+      sb.auth.signInWithPassword({
+        email: document.getElementById('signinEmail').value.trim(),
+        password: document.getElementById('signinPassword').value
+      }).then(function(res){
+        busy(form, false);
+        if (res.error) showMsg('authMsg', res.error.message, true);
+        else closeAuth();
+      });
+    });
+    document.getElementById('signupForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!sb) return;
+      var form = event.target; busy(form, true);
+      sb.auth.signUp({
+        email: document.getElementById('signupEmail').value.trim(),
+        password: document.getElementById('signupPassword').value,
+        options: {
+          data: { full_name: document.getElementById('signupName').value.trim() },
+          emailRedirectTo: SITE_URL
+        }
+      }).then(function(res){
+        busy(form, false);
+        if (res.error) showMsg('authMsg', res.error.message, true);
+        else if (res.data && res.data.session) closeAuth();
+        else showMsg('authMsg', at('checkEmail'));
+      });
+    });
+    document.getElementById('forgotForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!sb) return;
+      var form = event.target; busy(form, true);
+      sb.auth.resetPasswordForEmail(
+        document.getElementById('forgotEmail').value.trim(),
+        { redirectTo: SITE_URL }
+      ).then(function(res){
+        busy(form, false);
+        if (res.error) showMsg('authMsg', res.error.message, true);
+        else showMsg('authMsg', at('resetSent'));
+      });
+    });
+    document.getElementById('newPassForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!sb) return;
+      var form = event.target; busy(form, true);
+      sb.auth.updateUser({
+        password: document.getElementById('newPassword').value
+      }).then(function(res){
+        busy(form, false);
+        if (res.error) showMsg('authMsg', res.error.message, true);
+        else {
+          showMsg('authMsg', at('passSaved'));
+          history.replaceState(null, '', location.pathname + location.search);
+          setTimeout(closeAuth, 1200);
+        }
+      });
+    });
+
+    document.getElementById('messageForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!sb || !currentUser) return;
+      var form = event.target;
+      var body = document.getElementById('messageBody').value.trim();
+      var linkRaw = document.getElementById('messageLink').value.trim();
+      var fileInput = document.getElementById('messageImage');
+      var file = fileInput.files && fileInput.files[0];
+      var link = linkRaw ? safeHttpUrl(linkRaw) : '';
+      if (linkRaw && !link){ showMsg('messageMsg', at('badLink'), true); return; }
+      if (file && (!/^image\//.test(file.type) || file.size > 5 * 1024 * 1024)){
+        showMsg('messageMsg', at('badImage'), true); return;
+      }
+      if (!body && !link && !file){ showMsg('messageMsg', at('msgEmpty'), true); return; }
+      busy(form, true);
+      function insert(imageUrl){
+        sb.from('messages').insert({
+          user_id: currentUser.id,
+          display_name: displayNameOf(currentUser, currentProfile),
+          body: body || null, link_url: link || null, image_url: imageUrl || null
+        }).then(function(res){
+          busy(form, false);
+          if (res.error) showMsg('messageMsg', res.error.message, true);
+          else {
+            showMsg('messageMsg', at('msgSent'));
+            form.reset();
+            setTimeout(function(){
+              document.getElementById('messageModal').hidden = true;
+            }, 1400);
+          }
+        });
+      }
+      if (!file){ insert(''); return; }
+      var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      var path = currentUser.id + '/' + Date.now() + '-' +
+        Math.random().toString(36).slice(2, 9) + '.' + ext;
+      sb.storage.from('message-images').upload(path, file, { contentType: file.type })
+        .then(function(res){
+          if (res.error){ busy(form, false); showMsg('messageMsg', res.error.message, true); return; }
+          var pub = sb.storage.from('message-images').getPublicUrl(path);
+          insert(pub && pub.data ? pub.data.publicUrl : '');
+        });
+    });
+  }
+
+  /* ——— comments (text only, no links) ——— */
+  function commentPostId(entry){
+    return entry.item.dbId ? String(entry.item.dbId)
+      : entry.kind + '-' + entry.index;
+  }
+  function appendComments(page, entry){
+    var section = el('section', 'comments');
+    section.appendChild(el('h2', '', at('comments')));
+    var list = el('div', 'comments-list');
+    list.appendChild(el('p', 'comments-empty', at('loading')));
+    section.appendChild(list);
+    var postId = commentPostId(entry);
+
+    if (currentUser){
+      var form = el('form', 'comment-form');
+      var label = el('label', 'field');
+      var area = document.createElement('textarea');
+      area.maxLength = 2000;
+      area.placeholder = at('commentPh');
+      area.required = true;
+      label.appendChild(area);
+      form.appendChild(label);
+      var btn = el('button', 'primary-btn', at('commentBtn'));
+      btn.type = 'submit';
+      form.appendChild(btn);
+      var msg = el('p', 'form-msg');
+      msg.setAttribute('role', 'status');
+      msg.hidden = true;
+      form.appendChild(msg);
+      form.addEventListener('submit', function(event){
+        event.preventDefault();
+        var text = area.value.trim();
+        if (/(https?:\/\/|www\.)/i.test(text)){
+          msg.textContent = at('noLinks');
+          msg.className = 'form-msg error';
+          msg.hidden = false;
+          return;
+        }
+        if (!sb || !text) return;
+        btn.disabled = true;
+        sb.from('comments').insert({
+          post_id: postId, user_id: currentUser.id,
+          display_name: displayNameOf(currentUser, currentProfile), body: text
+        }).then(function(res){
+          btn.disabled = false;
+          if (res.error){
+            msg.textContent = res.error.message;
+            msg.className = 'form-msg error';
+            msg.hidden = false;
+          } else {
+            area.value = '';
+            msg.hidden = true;
+            loadComments(list, postId);
+          }
+        });
+      });
+      section.appendChild(form);
+    } else {
+      var prompt = el('p', 'comments-empty', at('loginToComment') + ' ');
+      var loginBtn = el('button', 'ghost-btn', at('login'));
+      loginBtn.type = 'button';
+      loginBtn.addEventListener('click', function(){ openAuth('signin'); });
+      prompt.appendChild(loginBtn);
+      section.appendChild(prompt);
+    }
+    page.appendChild(section);
+    loadComments(list, postId);
+  }
+  function commentNode(comment, reload){
+    var node = el('div', 'comment');
+    var head = el('div', 'comment-head');
+    head.appendChild(el('span', 'comment-name', comment.display_name || ''));
+    head.appendChild(el('span', 'comment-time', fmtTime(comment.created_at)));
+    var canDelete = currentUser &&
+      (comment.user_id === currentUser.id || hasPerm('moderate_comments'));
+    if (canDelete){
+      var del = el('button', 'comment-del', at('delete'));
+      del.type = 'button';
+      del.addEventListener('click', function(){
+        if (!window.confirm(at('confirmDelete'))) return;
+        sb.from('comments').delete().eq('id', comment.id).then(function(res){
+          if (!res.error && reload) reload();
+        });
+      });
+      head.appendChild(del);
+    }
+    node.appendChild(head);
+    node.appendChild(el('p', 'comment-body', comment.body || ''));
+    return node;
+  }
+  function loadComments(list, postId){
+    if (!sb){ list.textContent = ''; return; }
+    sb.from('comments').select('*').eq('post_id', postId)
+      .order('created_at', { ascending: true })
+      .then(function(res){
+        list.textContent = '';
+        if (res.error || !res.data || !res.data.length){
+          list.appendChild(el('p', 'comments-empty', at('noComments')));
+          return;
+        }
+        res.data.forEach(function(comment){
+          list.appendChild(commentNode(comment, function(){
+            loadComments(list, postId);
+          }));
+        });
+      });
+  }
+
+  /* ——— admin panel ——— */
+  function adminSection(title){
+    var sec = el('section', 'admin-sec');
+    sec.appendChild(el('h3', '', title));
+    return sec;
+  }
+  function field(labelText, input){
+    var label = el('label', 'field');
+    label.appendChild(el('span', '', labelText));
+    label.appendChild(input);
+    return label;
+  }
+  function textInput(type){
+    var input = document.createElement('input');
+    input.type = type || 'text';
+    return input;
+  }
+  function renderAdmin(){
+    applyAuthTexts();
+    var box = document.getElementById('adminContent');
+    if (!box) return;
+    box.textContent = '';
+    if (!currentUser || !anyPerm()){
+      box.appendChild(el('p', 'admin-empty', at('noAccess')));
+      if (!currentUser){
+        var loginBtn = el('button', 'primary-btn', at('login'));
+        loginBtn.type = 'button';
+        loginBtn.addEventListener('click', function(){ openAuth('signin'); });
+        box.appendChild(loginBtn);
+      }
+      return;
+    }
+    if (hasPerm('read_messages')) box.appendChild(inboxSection());
+    if (hasPerm('read_messages')) box.appendChild(subscribersSection());
+    if (hasPerm('publish')) box.appendChild(publishSection());
+    if (isRoot()) box.appendChild(manageAdminsSection());
+    if (hasPerm('moderate_comments')) box.appendChild(modCommentsSection());
+  }
+  function inboxSection(){
+    var sec = adminSection(at('inbox'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    function load(){
+      sb.from('messages').select('*')
+        .order('created_at', { ascending: false }).limit(100)
+        .then(function(res){
+          list.textContent = '';
+          if (res.error){
+            list.appendChild(el('p', 'admin-empty', res.error.message));
+            return;
+          }
+          if (!res.data || !res.data.length){
+            list.appendChild(el('p', 'admin-empty', at('noMessages')));
+            return;
+          }
+          res.data.forEach(function(m){
+            var card = el('div', 'admin-card' + (m.is_read ? '' : ' unread'));
+            card.appendChild(el('p', 'admin-meta',
+              (m.display_name || '') + ' · ' + fmtTime(m.created_at) +
+              (m.is_read ? '' : ' · ' + at('unread'))));
+            if (m.body) card.appendChild(el('p', 'admin-body', m.body));
+            var link = safeHttpUrl(m.link_url);
+            if (link){
+              var p = el('p', '');
+              var a = el('a', '', link);
+              a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+              p.appendChild(a);
+              card.appendChild(p);
+            }
+            var imgUrl = safeHttpUrl(m.image_url);
+            if (imgUrl){
+              var img = document.createElement('img');
+              img.className = 'msg-img';
+              img.src = imgUrl;
+              img.alt = '';
+              img.loading = 'lazy';
+              card.appendChild(img);
+            }
+            if (!m.is_read){
+              var actions = el('div', 'row-actions');
+              var btn = el('button', 'ghost-btn', at('markRead'));
+              btn.type = 'button';
+              btn.addEventListener('click', function(){
+                sb.from('messages').update({ is_read: true }).eq('id', m.id)
+                  .then(function(r){ if (!r.error) load(); });
+              });
+              actions.appendChild(btn);
+              card.appendChild(actions);
+            }
+            list.appendChild(card);
+          });
+        });
+    }
+    load();
+    return sec;
+  }
+
+  function subscribersSection(){
+    var sec = adminSection(at('subscribers'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    function load(){
+      sb.from('subscribers').select('*')
+        .order('created_at', { ascending: false }).limit(500)
+        .then(function(res){
+          list.textContent = '';
+          if (res.error){
+            list.appendChild(el('p', 'admin-empty', res.error.message));
+            return;
+          }
+          if (!res.data || !res.data.length){
+            list.appendChild(el('p', 'admin-empty', at('noSubscribers')));
+            return;
+          }
+          list.appendChild(el('p', 'admin-meta',
+            at('subCount').replace('{n}', formatNumber(res.data.length))));
+          res.data.forEach(function(sub){
+            var card = el('div', 'admin-card');
+            card.appendChild(el('p', 'admin-body', sub.email || ''));
+            card.appendChild(el('p', 'admin-meta', fmtTime(sub.created_at)));
+            if (isRoot()){
+              var actions = el('div', 'row-actions');
+              var del = el('button', 'ghost-btn', at('delete'));
+              del.type = 'button';
+              del.addEventListener('click', function(){
+                if (!window.confirm(at('confirmDelete'))) return;
+                sb.from('subscribers').delete().eq('id', sub.id)
+                  .then(function(r){ if (!r.error) load(); });
+              });
+              actions.appendChild(del);
+              card.appendChild(actions);
+            }
+            list.appendChild(card);
+          });
+        });
+    }
+    load();
+    return sec;
+  }
+  function publishSection(){
+    var sec = adminSection(at('publish'));
+    var form = el('form', '');
+    var typeSel = document.createElement('select');
+    ['article', 'post', 'project', 'review'].forEach(function(type){
+      var opt = el('option', '', at('t_' + type));
+      opt.value = type;
+      typeSel.appendChild(opt);
+    });
+    form.appendChild(field(at('type'), typeSel));
+    var catSel = document.createElement('select');
+    ['', 'চিন্তা ও সমাজ', 'দ্বীন ও দাওয়াহ', 'বিজ্ঞান', 'বই ও পাঠ'].forEach(function(cat){
+      var opt = el('option', '', cat ? categoryLabel(cat) : '—');
+      opt.value = cat;
+      catSel.appendChild(opt);
+    });
+    form.appendChild(field(at('category'), catSel));
+    var titleIn = textInput(); titleIn.required = true; titleIn.maxLength = 300;
+    form.appendChild(field(at('title'), titleIn));
+    var excerptIn = document.createElement('textarea'); excerptIn.maxLength = 1000;
+    form.appendChild(field(at('excerpt'), excerptIn));
+    var bodyIn = document.createElement('textarea'); bodyIn.required = true;
+    bodyIn.style.minHeight = '220px';
+    form.appendChild(field(at('body'), bodyIn));
+    var coverIn = textInput('url');
+    form.appendChild(field(at('coverUrl'), coverIn));
+    var tagsIn = textInput();
+    form.appendChild(field(at('tags'), tagsIn));
+    var authorIn = textInput(); authorIn.maxLength = 200;
+    form.appendChild(field(at('author'), authorIn));
+    var ratingIn = textInput('number');
+    ratingIn.min = '0'; ratingIn.max = '5'; ratingIn.step = '0.5';
+    form.appendChild(field(at('ratingF'), ratingIn));
+    var btn = el('button', 'primary-btn', at('publishBtn'));
+    btn.type = 'submit';
+    form.appendChild(btn);
+    var msg = el('p', 'form-msg');
+    msg.setAttribute('role', 'status');
+    msg.hidden = true;
+    form.appendChild(msg);
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      var cover = coverIn.value.trim() ? safeHttpUrl(coverIn.value) : '';
+      if (coverIn.value.trim() && !cover){
+        msg.textContent = at('badLink');
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+        return;
+      }
+      var tags = tagsIn.value.split(',').map(function(s){ return s.trim(); })
+        .filter(Boolean);
+      var extra = {};
+      if (authorIn.value.trim()) extra.author = authorIn.value.trim();
+      if (ratingIn.value !== '') extra.rating = Number(ratingIn.value);
+      btn.disabled = true;
+      sb.from('posts').insert({
+        type: typeSel.value,
+        category: catSel.value || null,
+        title: { bn: titleIn.value.trim() },
+        excerpt: { bn: excerptIn.value.trim() },
+        body: { bn: bodyIn.value.trim() },
+        cover_url: cover || null,
+        tags: Object.keys(extra).length
+          ? { list: tags, author: extra.author || null,
+              rating: extra.rating != null ? extra.rating : null }
+          : tags,
+        author_id: currentUser.id
+      }).then(function(res){
+        btn.disabled = false;
+        if (res.error){
+          msg.textContent = res.error.message;
+          msg.className = 'form-msg error';
+          msg.hidden = false;
+        } else {
+          msg.textContent = at('published');
+          msg.className = 'form-msg';
+          msg.hidden = false;
+          form.reset();
+          loadDbPosts();
+        }
+      });
+    });
+    sec.appendChild(form);
+    return sec;
+  }
+  function manageAdminsSection(){
+    var sec = adminSection(at('manageAdmins'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    sb.from('profiles').select('*').order('created_at', { ascending: true })
+      .then(function(res){
+        list.textContent = '';
+        if (res.error){
+          list.appendChild(el('p', 'admin-empty', res.error.message));
+          return;
+        }
+        (res.data || []).forEach(function(profile){
+          var card = el('div', 'admin-card');
+          var head = el('p', 'admin-body', profile.display_name || '');
+          card.appendChild(head);
+          card.appendChild(el('p', 'perm-email', profile.email || ''));
+          var rootRow = profile.email === ROOT_EMAIL;
+          if (rootRow) card.appendChild(el('p', 'perm-email', at('rootAdmin')));
+          var row = el('div', 'perm-row');
+          var boxes = {};
+          PERMS.forEach(function(perm){
+            var label = el('label', '');
+            var boxInput = document.createElement('input');
+            boxInput.type = 'checkbox';
+            boxInput.checked = rootRow ||
+              !!(profile.permissions && profile.permissions[perm] === true);
+            boxInput.disabled = rootRow;
+            boxes[perm] = boxInput;
+            label.appendChild(boxInput);
+            label.appendChild(document.createTextNode(at('perm_' + perm)));
+            row.appendChild(label);
+          });
+          if (!rootRow){
+            var saveBtn = el('button', 'ghost-btn', at('save'));
+            saveBtn.type = 'button';
+            var note = el('span', 'perm-email', '');
+            saveBtn.addEventListener('click', function(){
+              var permissions = {};
+              PERMS.forEach(function(perm){ permissions[perm] = boxes[perm].checked; });
+              saveBtn.disabled = true;
+              sb.from('profiles').update({ permissions: permissions })
+                .eq('id', profile.id)
+                .then(function(r){
+                  saveBtn.disabled = false;
+                  note.textContent = r.error ? r.error.message : at('saved');
+                });
+            });
+            row.appendChild(saveBtn);
+            row.appendChild(note);
+          }
+          card.appendChild(row);
+          list.appendChild(card);
+        });
+      });
+    return sec;
+  }
+  function modCommentsSection(){
+    var sec = adminSection(at('modComments'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    function load(){
+      sb.from('comments').select('*')
+        .order('created_at', { ascending: false }).limit(50)
+        .then(function(res){
+          list.textContent = '';
+          if (res.error){
+            list.appendChild(el('p', 'admin-empty', res.error.message));
+            return;
+          }
+          if (!res.data || !res.data.length){
+            list.appendChild(el('p', 'admin-empty', at('noComments')));
+            return;
+          }
+          res.data.forEach(function(comment){
+            var card = el('div', 'admin-card');
+            card.appendChild(commentNode(comment, load));
+            list.appendChild(card);
+          });
+        });
+    }
+    load();
+    return sec;
+  }
+
+  /* ——— database-এর লেখা সাইটে আনা ———
+     posts.type অনুযায়ী FEED_POSTS/ARTICLES/PROJECTS/REVIEWS-এ
+     মেশে; title/excerpt/body {bn:…} আকারেই থাকে, বাকি ভাষায়
+     মূল বাংলাই দেখায় (অনুবাদ যোগ হলে jsonb-তে বসালেই হবে)।
+     review-এর author/rating tags jsonb-র ভেতরে রাখা হয়। */
+  function dbPostToItem(row){
+    var tagsRaw = row.tags;
+    var tagList = [], author = null, rating = null;
+    if (Array.isArray(tagsRaw)) tagList = tagsRaw;
+    else if (tagsRaw && typeof tagsRaw === 'object'){
+      tagList = Array.isArray(tagsRaw.list) ? tagsRaw.list : [];
+      author = tagsRaw.author || null;
+      rating = tagsRaw.rating != null ? tagsRaw.rating : null;
+    }
+    var date = (row.created_at || '').slice(0, 10);
+    var titleObj = (row.title && typeof row.title === 'object') ? row.title : { bn: String(row.title || '') };
+    var orig = ['bn', 'en', 'ar', 'ur'].filter(function(l){ return titleObj[l]; })[0] || 'bn';
+    var item = {
+      dbId: row.id, _db: true, originalLang: orig,
+      date: date, sortDate: date,
+      title: titleObj,
+      excerpt: (row.excerpt && typeof row.excerpt === 'object') ? row.excerpt : { bn: String(row.excerpt || '') },
+      body: (row.body && typeof row.body === 'object') ? row.body : { bn: String(row.body || '') },
+      category: row.category || '',
+      tags: tagList.map(function(tag){ return String(tag); })
+    };
+    var cover = safeHttpUrl(row.cover_url);
+    if (cover) item.cover = cover;
+    if (row.type === 'review'){
+      item.book = titleObj;
+      if (author) item.author = { bn: String(author) };
+      if (rating != null) item.rating = rating;
+    }
+    if (row.type === 'project' && row.category) item.tag = { bn: row.category };
+    return item;
+  }
+  function loadDbPosts(){
+    if (!sb) return;
+    sb.from('posts').select('*')
+      .order('created_at', { ascending: false }).limit(200)
+      .then(function(res){
+        if (res.error || !res.data) return;
+        [FEED_POSTS, ARTICLES, PROJECTS, REVIEWS].forEach(function(arr){
+          for (var i = arr.length - 1; i >= 0; i--){
+            if (arr[i]._db) arr.splice(i, 1);
+          }
+        });
+        var buckets = { post: [], article: [], project: [], review: [] };
+        res.data.forEach(function(row){
+          if (buckets[row.type]) buckets[row.type].push(dbPostToItem(row));
+        });
+        Array.prototype.unshift.apply(FEED_POSTS, buckets.post);
+        Array.prototype.unshift.apply(ARTICLES, buckets.article);
+        Array.prototype.unshift.apply(PROJECTS, buckets.project);
+        Array.prototype.unshift.apply(REVIEWS, buckets.review);
+        renderFeed();
+        renderArticles(activeCategory);
+        renderProjects();
+        renderReviews();
+        renderSearch();
+        if (!document.getElementById('view-article').hidden) route(false);
+      });
+  }
+
+  /* ——— session ——— */
+  function refreshSession(user){
+    currentUser = user || null;
+    currentProfile = null;
+    renderAuthBar();
+    if (!currentUser || !sb){
+      if (!document.getElementById('view-admin').hidden) renderAdmin();
+      return;
+    }
+    sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle()
+      .then(function(res){
+        currentProfile = res.data || null;
+        renderAuthBar();
+        if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (currentArticle &&
+            !document.getElementById('view-article').hidden) route(false);
+      });
+  }
+  function initAuth(){
+    applyAuthTexts();
+    bindAuthForms();
+    renderAuthBar();
+    loadDbPosts();
+    if (!sb) return;
+    sb.auth.getSession().then(function(res){
+      refreshSession(res.data && res.data.session
+        ? res.data.session.user : null);
+    });
+    sb.auth.onAuthStateChange(function(event, session){
+      if (event === 'PASSWORD_RECOVERY'){
+        refreshSession(session ? session.user : null);
+        openAuth('newpass');
+        return;
+      }
+      refreshSession(session ? session.user : null);
+    });
+    if (/type=recovery/.test(location.hash)) openAuth('newpass');
+  }
+
   applyLang('bn');
   route(false);
+  initAuth();
 })();
 </script>
 </body>
