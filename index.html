@@ -2899,7 +2899,7 @@
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
+      bio:'مرسلن سحاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
   };
 
   var NEW_STRINGS = {
@@ -4849,7 +4849,15 @@
      লেখা, cover_url=ছবি। Row না থাকলে আগের default-ই দেখায়।
      Admin view + publish power থাকলেই এডিট বোতাম আসে। */
   var ABOUT_DEFAULT_NAME = { bn:'মোরসালিন সিহাব', en:'Morsalin Sihab',
-    ar:'مورسالين شهاب', ur:'مورسالین شہاب' };
+    ar:'مرسلن سحاب', ur:'مورسالین شہاب' };
+  /* তাঁর Arabic নামের বানান ঠিক مرسلن سحاب (2026-12-30 তাঁর নির্দেশ)।
+     DB-র পুরনো পরিচিতি row-তে আগের বানান থাকলেও display-তে
+     ঠিকটাই দেখাবে; editor-এ খুললে ঠিক বানান prefill হবে। */
+  function fixArabicName(text){
+    return String(text || '').split(
+      '\u0645\u0648\u0631\u0633\u0627\u0644\u064a\u0646 ' +
+      '\u0634\u0647\u0627\u0628').join('مرسلن سحاب');
+  }
   function aboutPhotoSrc(row){
     var raw = row && row.cover_url ? String(row.cover_url).trim() : '';
     if (!raw || raw === 'profile.jpg' || raw === './profile.jpg')
@@ -4877,11 +4885,11 @@
     var nameEntry = row ? localizedEntry(row.title, 'bn')
       : { text:'', lang:currentLang };
     if (nameEntry.text){
-      nameEl.textContent = nameEntry.text;
+      nameEl.textContent = fixArabicName(nameEntry.text);
       nameEl.setAttribute('lang', nameEntry.lang);
       nameEl.setAttribute('dir', langDir(nameEntry.lang));
       nameEl.hidden = false;
-      photo.alt = nameEntry.text;
+      photo.alt = fixArabicName(nameEntry.text);
     } else {
       nameEl.textContent = '';
       nameEl.hidden = true;
@@ -4890,7 +4898,7 @@
     var bioEntry = row ? localizedEntry(row.excerpt, 'bn')
       : { text:'', lang:currentLang };
     if (bioEntry.text){
-      bioEl.textContent = bioEntry.text;
+      bioEl.textContent = fixArabicName(bioEntry.text);
       bioEl.setAttribute('lang', bioEntry.lang);
       bioEl.setAttribute('dir', langDir(bioEntry.lang));
     } else {
@@ -5025,12 +5033,12 @@
       var nameIn = textInput();
       nameIn.required = true;
       nameIn.maxLength = 120;
-      nameIn.value = row ? (jsonbText(row.title) ||
+      nameIn.value = row ? fixArabicName(jsonbText(row.title) ||
         ABOUT_DEFAULT_NAME[currentLang]) : ABOUT_DEFAULT_NAME[currentLang];
       form.appendChild(field(at('aboutName'), nameIn));
       var bioIn = document.createElement('textarea');
       bioIn.maxLength = 1000;
-      bioIn.value = row ? (jsonbText(row.excerpt) || at('bio')) : at('bio');
+      bioIn.value = row ? fixArabicName(jsonbText(row.excerpt) || at('bio')) : at('bio');
       form.appendChild(field(at('aboutBio'), bioIn));
       var bodyIn = document.createElement('textarea');
       bodyIn.style.minHeight = '220px';
