@@ -656,7 +656,6 @@
   .chat-row.grouped.other .chat-bubble{border-start-start-radius:8px}
   .chat-row.group-mid.own .chat-bubble{border-end-end-radius:8px}
   .chat-row.group-mid.other .chat-bubble{border-end-start-radius:8px}
-  .chat-name{font-size:12.5px;font-weight:700;color:var(--soft-ink);margin-bottom:2px}
   .chat-text{margin:0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
   .chat-link-chip{display:flex;align-items:center;gap:10px;margin-top:7px;padding:9px 13px;border-radius:14px;background:var(--soft);border:1px solid var(--soft-line);color:var(--ink);text-decoration:none;max-width:320px}
   .chat-link-chip:hover{border-color:var(--soft-ink)}
@@ -3875,13 +3874,7 @@ function startSite(){
       (!currentUser || reply.admin_id !== currentUser.id);
     var node = el('div', 'reply' + (isNew ? ' reply-new' : ''));
     var head = el('div', 'reply-head');
-    var replyPub = publicProfileOf(reply.admin_id);
-    var replyName = (replyPub && replyPub.display_name) ||
-      ABOUT_DEFAULT_NAME[currentLang];
-    var replyNameEl = el('span', 'reply-name', replyName);
-    replyNameEl.setAttribute('dir', 'auto');
-    head.appendChild(replyNameEl);
-    head.appendChild(adminChip());
+    /* No name/admin header in messages (2026-12-30) — time only. */
     head.appendChild(el('span', 'reply-time', fmtTime(reply.created_at)));
     if (isNew) head.appendChild(el('span', 'reply-new-label', at('newReply')));
     node.appendChild(head);
@@ -4789,7 +4782,12 @@ function startSite(){
     if (!item.own){
       var slot = el('span', 'chat-avatar-slot');
       if (opts.groupEnd){
-        if (item.name === 'Morsalin Sihab' && !item.avatarUrl){
+        /* Morsalin's replies: always the About (পরিচিতি) photo,
+           never the account/logo avatar (his instruction
+           2026-12-30). morsalinPhoto() reads PROFILE_ROW, so it
+           stays in sync when the About photo changes. */
+        if (item.kind === 'reply' ||
+            item.name === 'Morsalin Sihab'){
           var av = document.createElement('img');
           av.className = 'chat-avatar';
           av.src = morsalinPhoto();
@@ -4805,16 +4803,9 @@ function startSite(){
     }
     var bubbleWrap = el('div', 'chat-bubble-wrap');
     var bubble = el('div', 'chat-bubble');
-    if (!item.own && item.name && opts.showName){
-      var chatName = el('div', 'chat-name',
-        item.name === 'Morsalin Sihab'
-          ? ABOUT_DEFAULT_NAME[currentLang] : item.name);
-      chatName.setAttribute('dir', 'auto');
-      if (item.isAdmin) chatName.appendChild(
-        document.createTextNode(' '));
-      if (item.isAdmin) chatName.appendChild(adminChip());
-      bubble.appendChild(chatName);
-    }
+    /* Messages show no name/admin header inside the bubble
+       (his instruction 2026-12-30) — content only, like Messenger.
+       Identity is in the chat header + avatar. */
     if (item.body){
       var chatText = el('p', 'chat-text', item.body);
       chatText.setAttribute('dir', 'auto');
