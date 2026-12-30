@@ -15,7 +15,7 @@
 <meta name="description" id="metaDesc" content="মোরসালিন সিহাব — জ্ঞানের ছাত্র।" />
 <link rel="canonical" id="canonicalLink" href="https://morsalinsihab.github.io/" />
 <link rel="alternate" type="application/rss+xml" title="Morsalin Sihab — RSS" href="https://morsalinsihab.github.io/feed.xml" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://app.kit.com https://ioirzcbuttxjdmvzgunx.supabase.co wss://ioirzcbuttxjdmvzgunx.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://app.kit.com https://ioirzcbuttxjdmvzgunx.supabase.co wss://ioirzcbuttxjdmvzgunx.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="author" content="Morsalin Sihab" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" id="ogType" content="website" />
@@ -573,6 +573,9 @@
   .auth-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
   .auth-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:600}
   .auth-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .turnstile-box{display:flex;justify-content:center;margin:14px 0 4px;min-height:65px}
+  .turnstile-box:empty{min-height:0;margin:0}
+  .newsletter-form .turnstile-box{flex-basis:100%;margin:6px 0 0}
   .field{display:block;margin:0 0 13px;font-size:14.5px;font-weight:600;color:var(--muted)}
   .field input,.field textarea,.field select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px}
   .field textarea{min-height:110px;resize:vertical}
@@ -1390,6 +1393,7 @@
       <form class="newsletter-form" id="newsletterForm">
         <input type="email" id="newsletterEmail" dir="ltr" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" data-i18n-aria="email" autocomplete="email" />
         <button type="submit" data-i18n="subscribe">সাবস্ক্রাইব</button>
+        <div class="turnstile-box" id="newsletterTurnstile"></div>
       </form>
       <p class="newsletter-note" data-i18n="newsletterNote">এখন শুধু email তালিকায় জমা হয়; email পাঠানো এখনো শুরু হয়নি।</p>
       <p class="newsletter-msg" id="newsletterMsg" role="status" hidden></p>
@@ -1407,6 +1411,7 @@
       <button type="button" data-auth-tab="forgot" aria-pressed="false"></button>
     </div>
     <button type="button" class="google-btn" id="googleBtn" data-at="googleLogin"></button>
+    <div class="turnstile-box" id="authTurnstile"></div>
     <form id="signinForm">
       <label class="field"><span data-at="email"></span><input type="email" dir="ltr" id="signinEmail" autocomplete="email" required></label>
       <label class="field"><span data-at="password"></span><input type="password" id="signinPassword" autocomplete="current-password" required></label>
@@ -1513,6 +1518,7 @@ function startSite(){
     var next = dark ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { window.localStorage.setItem('ms-theme', next); } catch (e) {}
+    if (typeof rerenderTurnstile === 'function') rerenderTurnstile();
   });
 
   /* সব আসল content এখানে যোগ হবে। প্রতিটি content যোগের সময়ই
@@ -2862,6 +2868,24 @@ function startSite(){
   });
 
   /* ——— newsletter: subscribers table-এ email জমা হয় ——— */
+  (function(){
+    var section = document.querySelector('.newsletter');
+    var emailInput = document.getElementById('newsletterEmail');
+    if (emailInput) emailInput.addEventListener('focus', function(){
+      ensureTurnstile('newsletter');
+    });
+    if (section && 'IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            ensureTurnstile('newsletter');
+            io.disconnect();
+          }
+        });
+      }, { rootMargin: '200px' });
+      io.observe(section);
+    }
+  })();
   document.getElementById('newsletterForm').addEventListener('submit', function(event){
     event.preventDefault();
     var msg = document.getElementById('newsletterMsg');
@@ -2875,10 +2899,12 @@ function startSite(){
       show(at('invalidEmail')); return;
     }
     if (typeof sb === 'undefined' || !sb){ show(at('genericError')); return; }
+    if (!captchaTokenOrWarn('newsletter', show)) return;
     var btn = event.target.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;
     sb.from('subscribers').insert({ email: email }).then(function(res){
       if (btn) btn.disabled = false;
+      resetTurnstile('newsletter');
       if (!res.error || res.error.code === '23505'){
         if (NEWSLETTER_FORM_ACTION){
           var fd = new FormData();
@@ -2900,6 +2926,7 @@ function startSite(){
       }
     }).catch(function(err){
       if (btn) btn.disabled = false;
+      resetTurnstile('newsletter');
       show(friendlyError(err));
     });
   });
@@ -3019,6 +3046,7 @@ function startSite(){
       renderChatThread(false);
     }
     if (typeof refreshOpenModal === 'function') refreshOpenModal();
+    if (typeof rerenderTurnstile === 'function') rerenderTurnstile();
     if (!document.getElementById('view-admin').hidden &&
         typeof renderAdmin === 'function') renderAdmin();
     if (currentArticle && !document.getElementById('view-article').hidden){
@@ -3236,7 +3264,7 @@ function startSite(){
       save:'সংরক্ষণ',saved:'সংরক্ষিত হয়েছে।',rootAdmin:'মূল অ্যাডমিন',noAccess:'এই পাতায় প্রবেশের অনুমতি নেই।',
       perm_publish:'লেখা প্রকাশ',perm_moderate_comments:'মন্তব্য তদারকি',
       perm_read_messages:'বার্তা পড়া',perm_manage_admins:'অ্যাডমিন ব্যবস্থাপনা',loading:'লোড হচ্ছে…',
-      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ',like:'পছন্দ',views:'বার পড়া হয়েছে',related:'সম্পর্কিত লেখা',dailyHadith:'আজকের হাদিস',googleLogin:'Google দিয়ে লগইন করুন',googleUnavailable:'Google login এখনো চালু হয়নি। Email দিয়ে লগইন করুন।',loginToLike:'পছন্দ করতে আগে লগইন করুন।',unreadMessages:'অপঠিত বার্তা'},
+      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ',like:'পছন্দ',views:'বার পড়া হয়েছে',related:'সম্পর্কিত লেখা',dailyHadith:'আজকের হাদিস',googleLogin:'Google দিয়ে লগইন করুন',googleUnavailable:'Google login এখনো চালু হয়নি। Email দিয়ে লগইন করুন।',loginToLike:'পছন্দ করতে আগে লগইন করুন।',unreadMessages:'অপঠিত বার্তা',captchaRequired:'আগে উপরের যাচাই (captcha) সম্পন্ন করুন।',captchaFailed:'যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।',captchaRetry:'যাচাই লোড হয়নি। আবার চেষ্টা করুন, অথবা Google দিয়ে লগইন করুন।'},
     en:{login:'Login',logout:'Logout',admin:'Admin',signup:'Sign up',forgot:'Forgot password?',
       email:'Email',password:'Password',password8:'Password (at least 8 characters)',name:'Name',
       sendReset:'Send reset link',newPassword:'New password',savePassword:'Save password',
@@ -3256,7 +3284,7 @@ function startSite(){
       save:'Save',saved:'Saved.',rootAdmin:'Main Admin',noAccess:'You do not have access to this page.',
       perm_publish:'Publish writings',perm_moderate_comments:'Moderate comments',
       perm_read_messages:'Read messages',perm_manage_admins:'Manage admins',loading:'Loading…',
-      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review',like:'Like',views:'views',related:'Related writings',dailyHadith:'Hadith of the day',googleLogin:'Log in with Google',googleUnavailable:'Google login is not enabled yet. Please log in with email.',loginToLike:'Please log in to like.',unreadMessages:'Unread messages'},
+      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review',like:'Like',views:'views',related:'Related writings',dailyHadith:'Hadith of the day',googleLogin:'Log in with Google',googleUnavailable:'Google login is not enabled yet. Please log in with email.',loginToLike:'Please log in to like.',unreadMessages:'Unread messages',captchaRequired:'Please complete the captcha verification above first.',captchaFailed:'Verification failed. Please try again.',captchaRetry:'Captcha could not load. Please try again, or log in with Google.'},
     ur:{login:'لاگ ان',logout:'لاگ آؤٹ',admin:'ایڈمن',signup:'اکاؤنٹ بنائیں',forgot:'پاس ورڈ بھول گئے؟',
       email:'ای میل',password:'پاس ورڈ',password8:'پاس ورڈ (کم از کم 8 حروف)',name:'نام',
       sendReset:'ری سیٹ لنک بھیجیں',newPassword:'نیا پاس ورڈ',savePassword:'پاس ورڈ محفوظ کریں',
@@ -3276,7 +3304,7 @@ function startSite(){
       save:'محفوظ کریں',saved:'محفوظ ہو گیا۔',rootAdmin:'مرکزی ایڈمن',noAccess:'اس صفحے تک رسائی کی اجازت نہیں۔',
       perm_publish:'تحریریں شائع کرنا',perm_moderate_comments:'تبصروں کی نگرانی',
       perm_read_messages:'پیغامات پڑھنا',perm_manage_admins:'ایڈمنز کا انتظام',loading:'لوڈ ہو رہا ہے…',
-      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ',like:'پسند',views:'مشاہدات',related:'متعلقہ تحریریں',dailyHadith:'آج کی حدیث',googleLogin:'Google سے لاگ ان کریں',googleUnavailable:'Google لاگ ان ابھی فعال نہیں۔ ای میل سے لاگ ان کریں۔',loginToLike:'پسند کرنے کے لیے پہلے لاگ ان کریں۔',unreadMessages:'ناخواندہ پیغامات'},
+      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ',like:'پسند',views:'مشاہدات',related:'متعلقہ تحریریں',dailyHadith:'آج کی حدیث',googleLogin:'Google سے لاگ ان کریں',googleUnavailable:'Google لاگ ان ابھی فعال نہیں۔ ای میل سے لاگ ان کریں۔',loginToLike:'پسند کرنے کے لیے پہلے لاگ ان کریں۔',unreadMessages:'ناخواندہ پیغامات',captchaRequired:'پہلے اوپر دی گئی تصدیق (captcha) مکمل کریں۔',captchaFailed:'تصدیق ناکام ہو گئی۔ دوبارہ کوشش کریں۔',captchaRetry:'تصدیق لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں، یا Google سے لاگ ان کریں۔'},
     ar:{login:'تسجيل الدخول',logout:'تسجيل الخروج',admin:'المشرف',signup:'إنشاء حساب',forgot:'نسيت كلمة المرور؟',
       email:'البريد الإلكتروني',password:'كلمة المرور',password8:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم',
       sendReset:'أرسل رابط إعادة التعيين',newPassword:'كلمة مرور جديدة',savePassword:'احفظ كلمة المرور',
@@ -3296,7 +3324,7 @@ function startSite(){
       save:'احفظ',saved:'تم الحفظ.',rootAdmin:'المشرف الرئيسي',noAccess:'ليس لديك صلاحية لهذه الصفحة.',
       perm_publish:'نشر الكتابات',perm_moderate_comments:'الإشراف على التعليقات',
       perm_read_messages:'قراءة الرسائل',perm_manage_admins:'إدارة المشرفين',loading:'جارٍ التحميل…',
-      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدات',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة'}
+      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدات',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة',captchaRequired:'يرجى إكمال التحقق (captcha) أعلاه أولًا.',captchaFailed:'فشل التحقق. يرجى المحاولة مرة أخرى.',captchaRetry:'تعذّر تحميل التحقق. يرجى المحاولة مرة أخرى، أو تسجيل الدخول عبر Google.'}
   };
 
   var EXTRA_STRINGS = {
@@ -3390,6 +3418,7 @@ function startSite(){
     var code = String((err && err.code) || '');
     if (/failed to fetch|network|load failed|fetcherror|timeout|offline/.test(msg))
       return at('networkError');
+    if (/captcha/.test(msg)) return at('captchaFailed');
     if (/invalid login credentials|invalid credentials|wrong password/.test(msg))
       return at('invalidCredentials');
     if (/email not confirmed|not confirmed|confirm your email/.test(msg))
@@ -5024,6 +5053,128 @@ function startSite(){
     renderMsgFab();
   }
 
+
+  /* ——— Cloudflare Turnstile captcha (login/signup/forgot +
+     newsletter). Site key is public by design; secret stays in
+     Supabase Auth settings (server-side verification there).
+     Newsletter token is client-presence only: subscribers insert
+     has no server captcha check; DB rate limits still apply.
+     Script loads lazily; Google login never needs captcha. ——— */
+  var TURNSTILE_SITE_KEY = '0x4AAAAAAAHJkjILFSusymcRr';
+  var turnstileState = turnstileState || {
+    auth: { widgetId: null, token: '' },
+    newsletter: { widgetId: null, token: '' }
+  };
+  var turnstileLoading = turnstileLoading || false;
+  var turnstileLoadFailed = turnstileLoadFailed || false;
+  var turnstileQueue = turnstileQueue || [];
+  function turnstileTheme(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia &&
+       window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return dark ? 'dark' : 'light';
+  }
+  function loadTurnstile(done){
+    if (window.turnstile && window.turnstile.render){ done(true); return; }
+    turnstileQueue.push(done);
+    if (turnstileLoading) return;
+    turnstileLoading = true;
+    turnstileLoadFailed = false;
+    var script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.onload = function(){
+      turnstileLoading = false;
+      var q = turnstileQueue; turnstileQueue = [];
+      q.forEach(function(cb){ cb(!!(window.turnstile &&
+        window.turnstile.render)); });
+    };
+    script.onerror = function(){
+      turnstileLoading = false;
+      turnstileLoadFailed = true;
+      if (script.parentNode) script.parentNode.removeChild(script);
+      var q = turnstileQueue; turnstileQueue = [];
+      q.forEach(function(cb){ cb(false); });
+    };
+    document.head.appendChild(script);
+  }
+  function renderTurnstile(which){
+    var st = turnstileState[which];
+    var box = document.getElementById(
+      which === 'auth' ? 'authTurnstile' : 'newsletterTurnstile');
+    if (!box || !window.turnstile || !window.turnstile.render) return;
+    if (st.widgetId !== null) return;
+    try {
+      st.widgetId = window.turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: turnstileTheme(),
+        language: currentLang,
+        callback: function(token){ st.token = token || ''; },
+        'expired-callback': function(){
+          st.token = '';
+          resetTurnstile(which);
+        },
+        'error-callback': function(){ st.token = ''; },
+        'timeout-callback': function(){
+          st.token = '';
+          resetTurnstile(which);
+        }
+      });
+    } catch (e) { st.widgetId = null; }
+  }
+  function ensureTurnstile(which){
+    if (!turnstileState) turnstileState = {
+      auth: { widgetId: null, token: '' },
+      newsletter: { widgetId: null, token: '' }
+    };
+    if (!turnstileQueue) turnstileQueue = [];
+    loadTurnstile(function(ok){ if (ok) renderTurnstile(which); });
+  }
+  function resetTurnstile(which){
+    if (!turnstileState) return;
+    var st = turnstileState[which];
+    st.token = '';
+    if (window.turnstile && window.turnstile.reset &&
+        st.widgetId !== null){
+      try { window.turnstile.reset(st.widgetId); } catch (e) {}
+    }
+  }
+  function rerenderTurnstile(){
+    if (!turnstileState) return;
+    /* language/theme changed: rebuild rendered widgets so the
+       captcha matches; any old token is discarded. */
+    ['auth', 'newsletter'].forEach(function(which){
+      var st = turnstileState[which];
+      if (st.widgetId === null) return;
+      if (window.turnstile && window.turnstile.remove){
+        try { window.turnstile.remove(st.widgetId); } catch (e) {}
+      }
+      st.widgetId = null;
+      st.token = '';
+      var box = document.getElementById(
+        which === 'auth' ? 'authTurnstile' : 'newsletterTurnstile');
+      if (box) while (box.firstChild) box.removeChild(box.firstChild);
+      renderTurnstile(which);
+    });
+  }
+  /* Returns token, or '' after showing why via show(text).
+     Script-load failure shows retry text and re-attempts load;
+     it never silently lets email auth/subscribe through. */
+  function captchaTokenOrWarn(which, show){
+    if (!turnstileState) ensureTurnstile(which);
+    var st = turnstileState[which];
+    if (st.token) return st.token;
+    if (turnstileLoadFailed){
+      show(at('captchaRetry'));
+      ensureTurnstile(which);
+      return '';
+    }
+    ensureTurnstile(which);
+    show(at('captchaRequired'));
+    return '';
+  }
+
   /* ——— login panel ——— */
   var currentAuthTab = 'signin';
   function applyAuthTexts(){
@@ -5162,6 +5313,7 @@ function startSite(){
     showMsg('authMsg', '');
     setAuthTab(tab || 'signin');
     document.getElementById('authModal').hidden = false;
+    if (currentAuthTab !== 'newpass') ensureTurnstile('auth');
     var firstAuth = document.querySelector(
       '#authModal form:not([hidden]) input');
     if (firstAuth) setTimeout(function(){ firstAuth.focus(); }, 60);
@@ -5179,6 +5331,8 @@ function startSite(){
     document.getElementById('forgotForm').hidden = tab !== 'forgot';
     document.getElementById('newPassForm').hidden = tab !== 'newpass';
     document.getElementById('googleBtn').hidden = tab === 'newpass';
+    document.getElementById('authTurnstile').hidden = tab === 'newpass';
+    if (tab !== 'newpass') ensureTurnstile('auth');
     document.getElementById('authTitle').textContent =
       tab === 'signup' ? at('signup') :
       tab === 'forgot' ? at('forgot') :
@@ -5425,16 +5579,23 @@ function startSite(){
     document.getElementById('signinForm').addEventListener('submit', function(event){
       event.preventDefault();
       if (!sb){ showMsg('authMsg', at('genericError'), true); return; }
+      var captchaToken = captchaTokenOrWarn('auth', function(text){
+        showMsg('authMsg', text, true);
+      });
+      if (!captchaToken) return;
       var form = event.target; busy(form, true);
       sb.auth.signInWithPassword({
         email: document.getElementById('signinEmail').value.trim(),
-        password: document.getElementById('signinPassword').value
+        password: document.getElementById('signinPassword').value,
+        options: { captchaToken: captchaToken }
       }).then(function(res){
         busy(form, false);
+        resetTurnstile('auth');
         if (res.error) showMsg('authMsg', friendlyError(res.error), true);
         else closeAuth();
       }).catch(function(err){
         busy(form, false);
+        resetTurnstile('auth');
         showMsg('authMsg', friendlyError(err), true);
       });
     });
@@ -5444,37 +5605,50 @@ function startSite(){
         showMsg('authMsg', at('reservedName'), true); return;
       }
       if (!sb){ showMsg('authMsg', at('genericError'), true); return; }
+      var captchaToken = captchaTokenOrWarn('auth', function(text){
+        showMsg('authMsg', text, true);
+      });
+      if (!captchaToken) return;
       var form = event.target; busy(form, true);
       sb.auth.signUp({
         email: document.getElementById('signupEmail').value.trim(),
         password: document.getElementById('signupPassword').value,
         options: {
           data: { full_name: document.getElementById('signupName').value.trim() },
-          emailRedirectTo: SITE_URL
+          emailRedirectTo: SITE_URL,
+          captchaToken: captchaToken
         }
       }).then(function(res){
         busy(form, false);
+        resetTurnstile('auth');
         if (res.error) showMsg('authMsg', friendlyError(res.error), true);
         else if (res.data && res.data.session) closeAuth();
         else showMsg('authMsg', at('checkEmail'));
       }).catch(function(err){
         busy(form, false);
+        resetTurnstile('auth');
         showMsg('authMsg', friendlyError(err), true);
       });
     });
     document.getElementById('forgotForm').addEventListener('submit', function(event){
       event.preventDefault();
       if (!sb){ showMsg('authMsg', at('genericError'), true); return; }
+      var captchaToken = captchaTokenOrWarn('auth', function(text){
+        showMsg('authMsg', text, true);
+      });
+      if (!captchaToken) return;
       var form = event.target; busy(form, true);
       sb.auth.resetPasswordForEmail(
         document.getElementById('forgotEmail').value.trim(),
-        { redirectTo: SITE_URL }
+        { redirectTo: SITE_URL, captchaToken: captchaToken }
       ).then(function(res){
         busy(form, false);
+        resetTurnstile('auth');
         if (res.error) showMsg('authMsg', friendlyError(res.error), true);
         else showMsg('authMsg', at('resetSent'));
       }).catch(function(err){
         busy(form, false);
+        resetTurnstile('auth');
         showMsg('authMsg', friendlyError(err), true);
       });
     });
