@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" id="metaDesc" content="Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি।" />
+<meta name="author" content="Morsalin Sihab" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" id="ogType" content="website" />
+<meta property="og:site_name" content="Morsalin Sihab" />
+<meta property="og:title" id="ogTitle" content="Morsalin Sihab | মোরসালিন সিহাব" />
+<meta property="og:description" id="ogDesc" content="Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি।" />
+<meta property="og:locale" id="ogLocale" content="bn_BD" />
+<meta name="twitter:card" id="twCard" content="summary" />
+<meta name="twitter:title" id="twTitle" content="Morsalin Sihab | মোরসালিন সিহাব" />
+<meta name="twitter:description" id="twDesc" content="Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি।" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23020c1e'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%238fc1f2' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23cfe5fc' text-anchor='middle' letter-spacing='1'%3EMS%3C/text%3E%3C/svg%3E" />
+<title>Morsalin Sihab | মোরসালিন সিহাব</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f8fd; --surface:#ffffff;
+    --ink:#06162e; --muted:#4d688a; --line:#d7e5f4;
+    --header-bg:#020c1e; --header-ink:#ffffff; --header-muted:#b9d2ee;
+    --accent:#020c1e; --accent-ink:#ffffff;
+    --soft:#dcebfb; --soft-ink:#1d5fa8; --soft-line:#a9c8ec;
+    --band:#e8f1fc;
+    --reading:680px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#010813; --surface:#041226;
+      --ink:#eaf2fd; --muted:#a9c2de; --line:#142c4d;
+      --header-bg:#01040d; --header-ink:#ffffff; --header-muted:#b9d2ee;
+      --accent:#8fc1f2; --accent-ink:#010813;
+      --soft:#0a2144; --soft-ink:#a9cff6; --soft-line:#24497c;
+      --band:#03101f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#010813; --surface:#041226;
+    --ink:#eaf2fd; --muted:#a9c2de; --line:#142c4d;
+    --header-bg:#01040d; --header-ink:#ffffff; --header-muted:#b9d2ee;
+    --accent:#8fc1f2; --accent-ink:#010813;
+    --soft:#0a2144; --soft-ink:#a9cff6; --soft-line:#24497c;
+    --band:#03101f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    font-size:17.5px; line-height:1.8;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.35}
+  a{color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  button{font-family:inherit;cursor:pointer}
+  .view[hidden]{display:none}
+  :focus-visible{outline:2px solid var(--soft-ink);outline-offset:2px;border-radius:4px}
+
+  /* subtle section-switch animation */
+  @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .view:not([hidden]){animation:viewIn .35s ease both}
+
+  /* reading progress (article view) */
+  #progress{
+    position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:90;
+    background:var(--soft-ink);transition:width .1s linear;
+  }
+  #progress[hidden]{display:none}
+
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:var(--header-bg);
+    color:var(--header-ink);
+    border-bottom:1px solid var(--header-bg);
+  }
+  .top-in{display:flex;align-items:center;gap:14px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--header-ink);flex:none;padding:8px 0}
+  .brand .mono{
+    width:36px;height:36px;border-radius:50%;flex:none;
+    border:1.5px solid rgba(143,193,242,.75);
+    display:grid;place-items:center;
+    font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.04em;color:#cfe5fc;
+    background:rgba(143,193,242,.14);
+  }
+  .brand b{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:700;white-space:nowrap}
+  nav.main{display:flex;gap:2px;margin-inline-start:auto}
+  nav.main a{
+    color:var(--header-muted);text-decoration:none;font-size:15.5px;font-weight:500;
+    padding:10px 11px;white-space:nowrap;border-bottom:2px solid transparent;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  nav.main a:hover{color:#ffffff;border-bottom-color:#8fc1f2}
+  nav.main a[aria-current="page"]{color:#ffffff;border-bottom-color:#8fc1f2}
+  .icon-btn{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);
+    color:#cfe5fc;font-size:16px;display:grid;place-items:center;
+  }
+  .icon-btn:hover{color:#fff}
+  .icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+  /* ——— search: header-এর নিচে সবসময় দেখা যায় এমন লম্বা full-width bar ——— */
+  .search-panel{
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:20px 0 22px;
+  }
+  .search-row{position:relative}
+  .search-row .search-icon{
+    position:absolute;inset-inline-start:19px;top:50%;transform:translateY(-50%);
+    width:19px;height:19px;color:var(--muted);pointer-events:none;
+    fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
+  }
+  .search-row input{
+    width:100%;min-width:0;font:inherit;font-size:17px;color:var(--ink);
+    background:var(--bg);border:1.5px solid var(--line);border-radius:999px;
+    min-height:54px;padding:12px 52px;padding-inline-start:50px;
+  }
+  .search-row input:focus{outline:none;border-color:var(--soft-ink)}
+  .search-row input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{
+    position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;
+    border:0;background:transparent;color:var(--muted);font-size:16px;
+  }
+  .search-clear:hover{color:var(--soft-ink);background:var(--soft)}
+  .search-clear[hidden]{display:none}
+  .search-hint[hidden]{display:none}
+  .search-tagchip{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:var(--soft);color:var(--soft-ink);border-radius:999px;
+    padding:3px 8px 3px 14px;font-size:14.5px;font-weight:600;
+  }
+  [dir="rtl"] .search-tagchip{padding:3px 14px 3px 8px}
+  .search-tagchip[hidden]{display:none}
+  .search-tagchip button{
+    border:0;background:var(--surface);color:var(--soft-ink);
+    width:22px;height:22px;border-radius:50%;font-size:12px;line-height:1;
+  }
+  .search-results{list-style:none;margin:14px 0 0;padding:0}
+  .search-results li{padding:13px 0;border-bottom:1px solid var(--line)}
+  .search-results li:last-child{border-bottom:0}
+  .search-results .sr-type{font-size:13px;font-weight:700;color:var(--soft-ink)}
+  .search-results h3{font-size:19px;margin:2px 0 2px}
+  .search-results h3 a{text-decoration:none}
+  .search-results h3 a:hover{color:var(--soft-ink)}
+  .search-results p{margin:0;color:var(--muted);font-size:15px}
+  .search-hint{margin:14px 0 0;color:var(--muted);font-size:15px}
+
+  section h2{font-size:26px;font-weight:700;margin:0 0 18px}
+  .page{padding:48px 20px 4px}
+
+  /* ——— ফিড ——— */
+  .feed-band{
+    background:var(--band);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:36px 0 40px;
+  }
+  .feed-band h2{display:flex;align-items:center;gap:12px}
+  .feed-band h2::before{
+    content:"";width:13px;height:13px;border-radius:50%;flex:none;
+    background:var(--soft-ink);
+    box-shadow:0 0 0 5px var(--soft);
+  }
+  .feed-list{position:relative;margin:6px 0 0;padding:0;padding-inline-start:30px;list-style:none}
+  .feed-list::before{
+    content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;
+    width:2px;border-radius:2px;background:var(--soft-line);
+  }
+  .feed-list:empty{min-height:110px}
+  .feed-item{position:relative;padding:0 0 24px}
+  .feed-item:last-child{padding-bottom:2px}
+  .feed-item::before{
+    content:"";position:absolute;inset-inline-start:-29px;top:7px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--band);border:2.5px solid var(--soft-ink);
+  }
+  .feed-date{font-size:13.5px;font-weight:700;color:var(--soft-ink);letter-spacing:.02em}
+  .feed-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;margin-top:6px;
+  }
+  .feed-type{
+    display:inline-block;font-size:12.5px;font-weight:700;line-height:1.5;
+    color:var(--soft-ink);background:var(--soft);
+    padding:1px 11px;border-radius:999px;margin-bottom:8px;
+  }
+  .feed-card h3{font-size:19px;font-weight:700;margin:0 0 4px}
+  .feed-card h3 a{text-decoration:none}
+  .feed-card h3 a:hover{color:var(--soft-ink)}
+  .feed-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .feed-card .more,.articles .more,.work-card .more,.reviews .more{
+    display:inline-block;margin-top:8px;font-size:15px;font-weight:600;
+    color:var(--soft-ink);text-decoration:none;
+  }
+  .feed-card .more:hover,.articles .more:hover,.work-card .more:hover,.reviews .more:hover{text-decoration:underline}
+
+  /* ——— ছবি ও সংযুক্তি: cover, ভেতরের ছবি, embed ——— */
+  figure{margin:0}
+  .cover-link{display:block}
+  .cover-link img,.cover-figure img,.inline-figure img{
+    display:block;width:100%;height:auto;object-fit:cover;background:var(--soft);
+  }
+  .feed-card,.work-card{overflow:hidden}
+  .feed-card .cover-link{margin:-16px -18px 14px}
+  .feed-card .cover-link img{aspect-ratio:16/9}
+  .work-card .cover-link{margin:-20px -20px 16px}
+  .work-card .cover-link img{aspect-ratio:16/10}
+  .article-row{display:flex;gap:20px;align-items:flex-start}
+  .article-row .row-text{flex:1;min-width:0}
+  .article-row .cover-link{flex:none;width:172px}
+  .article-row .cover-link img{aspect-ratio:4/3;border-radius:12px}
+  .review-row{display:flex;gap:20px;align-items:flex-start}
+  .review-row .row-text{flex:1;min-width:0}
+  .review-row .cover-link{flex:none;width:104px}
+  .review-row .cover-link img{
+    aspect-ratio:2/3;border-radius:6px;
+    box-shadow:0 6px 18px rgba(2,12,30,.18);
+  }
+  .search-results li{display:flex;gap:14px;align-items:flex-start}
+  .search-results .row-text{flex:1;min-width:0}
+  .search-results .cover-link{flex:none;width:76px}
+  .search-results .cover-link img{aspect-ratio:4/3;border-radius:10px}
+  .cover-figure{margin:24px 0 6px}
+  .cover-figure img{aspect-ratio:16/9;border-radius:16px}
+  .cover-figure.is-book img{
+    aspect-ratio:2/3;max-width:260px;margin:0 auto;border-radius:8px;
+    box-shadow:0 10px 28px rgba(2,12,30,.22);
+  }
+  .inline-figure{margin:1.5em 0}
+  .inline-figure img{border-radius:14px}
+  figcaption{
+    margin-top:9px;color:var(--muted);
+    font-size:14.5px;line-height:1.65;text-align:center;
+  }
+  .embed{margin:1.5em 0}
+  .embed-frame{
+    position:relative;aspect-ratio:16/9;
+    background:#000;border-radius:14px;overflow:hidden;
+  }
+  .embed-frame iframe,.embed-frame video{
+    position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  }
+  .embed-link{
+    display:block;border:1.5px solid var(--soft-line);border-radius:14px;
+    padding:16px 18px;text-decoration:none;background:var(--surface);
+  }
+  .embed-link:hover{background:var(--soft)}
+  .embed-link .embed-title{font-weight:700;font-size:17px;line-height:1.5}
+  .embed-link .embed-desc{color:var(--muted);font-size:15px;margin-top:2px}
+  .embed-link .embed-url{
+    color:var(--soft-ink);font-size:13.5px;margin-top:6px;word-break:break-all;
+  }
+  @media (max-width:640px){
+    .article-row{flex-direction:column-reverse;gap:14px}
+    .article-row .cover-link{width:100%}
+    .article-row .cover-link img{aspect-ratio:16/9}
+    .review-row{gap:16px}
+    .review-row .cover-link{width:84px}
+    .search-results .cover-link{width:64px}
+  }
+
+  /* ——— tags ——— */
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .tags:empty{display:none}
+  .tag-chip{
+    border:1px solid var(--soft-line);background:transparent;color:var(--soft-ink);
+    border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:600;line-height:1.6;
+  }
+  .tag-chip:hover{background:var(--soft)}
+  .tag-cloud{margin:0 0 6px}
+  .tag-cloud:empty{display:none}
+  .tag-cloud .tags{margin-top:0}
+
+  /* ——— লেখাসমূহ ——— */
+  .writing-sec h2{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .options{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .options button{
+    min-height:46px;padding:9px 22px;border-radius:999px;font-size:16px;font-weight:600;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  }
+  .options button:hover{border-color:var(--soft-line);background:var(--soft);color:var(--soft-ink)}
+  .options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .detail{margin-top:26px}
+  .detail h3{
+    font-size:20px;font-weight:700;margin:0 0 6px;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .detail h3 .cat{color:var(--soft-ink)}
+  .articles{margin:0;padding:0;list-style:none}
+  .articles li{padding:20px 0;border-bottom:1px solid var(--line)}
+  .articles .tag{font-size:13.5px;font-weight:700;color:var(--soft-ink)}
+  .articles h4{
+    font-family:"Noto Serif Bengali",serif;line-height:1.4;
+    margin:3px 0 4px;font-size:21px;font-weight:700;
+  }
+  .articles h4 a{text-decoration:none}
+  .articles h4 a:hover{color:var(--soft-ink)}
+  .articles .meta{margin:0 0 6px;color:var(--muted);font-size:14px}
+  .articles .excerpt{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* ——— কাজ ——— */
+  .work-sec h2{
+    display:inline-block;background:var(--soft);color:var(--ink);
+    padding:6px 20px;border-radius:999px;font-size:22px;
+  }
+  .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:4px}
+  .work-grid:empty{min-height:130px;border:1.5px dashed var(--soft-line);border-radius:16px}
+  .work-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .work-card .tag{font-size:13.5px;font-weight:700;color:var(--soft-ink)}
+  .work-card h3{font-size:19px;font-weight:700;margin:3px 0 4px}
+  .work-card h3 a{text-decoration:none}
+  .work-card h3 a:hover{color:var(--soft-ink)}
+  .work-card p{margin:0;color:var(--muted);font-size:15px}
+
+  /* ——— বুক রিভিউ ——— */
+  .reviews-sec h2{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .reviews{margin:0;padding:0;list-style:none}
+  .reviews li{padding:22px 0;border-bottom:1px solid var(--line)}
+  .reviews:empty{min-height:130px;border:1.5px dashed var(--soft-line);border-radius:16px;margin-top:18px}
+  .reviews .book{font-family:"Noto Serif Bengali",serif;line-height:1.4;margin:0 0 2px;font-size:22px;font-weight:700}
+  .reviews .book a{text-decoration:none}
+  .reviews .book a:hover{color:var(--soft-ink)}
+  .reviews .author{margin:0;color:var(--muted);font-size:15px}
+  .reviews .rating{
+    display:inline-block;margin-top:8px;font-size:14px;font-weight:700;line-height:1.5;
+    color:var(--soft-ink);background:var(--soft);padding:1px 12px;border-radius:999px;
+  }
+  .reviews .excerpt{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+  .reviews .meta{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .about h2{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .feed-card .feed-meta{margin:0 0 4px;font-size:14.5px}
+
+  /* ——— article detail page ——— */
+  .article-page{max-width:var(--reading);margin:0 auto;padding:40px 20px 8px}
+  .back-link{
+    display:inline-block;font-size:15px;font-weight:600;color:var(--soft-ink);
+    text-decoration:none;margin-bottom:26px;
+  }
+  .back-link:hover{text-decoration:underline}
+  .article-kicker{font-size:13.5px;font-weight:700;color:var(--soft-ink);margin:0 0 8px}
+  .article-title{font-size:36px;font-weight:800;line-height:1.3;margin:0 0 14px}
+  .article-meta{color:var(--muted);font-size:15px;margin:0 0 8px}
+  .article-lead{font-size:19px;line-height:1.75;color:var(--muted);margin:14px 0 0}
+  .article-body{font-size:18.5px;line-height:1.92;margin-top:26px}
+  .article-body p{margin:0 0 1.15em}
+  .article-body p:last-child{margin-bottom:0}
+  .article-ext{margin-top:26px}
+  .article-ext a{
+    display:inline-block;border:1.5px solid var(--soft-line);border-radius:999px;
+    padding:8px 20px;font-size:15.5px;font-weight:600;color:var(--soft-ink);text-decoration:none;
+  }
+  .article-ext a:hover{background:var(--soft)}
+  .share-row{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin-top:38px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .share-row .share-label{font-size:14.5px;font-weight:700;color:var(--muted)}
+  .share-btn{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:7px 18px;font-size:15px;font-weight:600;
+  }
+  .share-btn:hover{border-color:var(--soft-line);background:var(--soft);color:var(--soft-ink)}
+  .share-note{font-size:14.5px;color:var(--soft-ink);font-weight:600}
+
+  /* author card */
+  .author-card{
+    display:flex;align-items:center;gap:16px;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin-top:34px;
+  }
+  .author-card .mono{
+    width:54px;height:54px;border-radius:50%;flex:none;
+    background:var(--header-bg);border:1.5px solid var(--soft-line);
+    display:grid;place-items:center;color:#cfe5fc;
+    font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:19px;letter-spacing:.04em;
+  }
+  .author-card .a-label{font-size:13px;font-weight:700;color:var(--soft-ink);margin:0}
+  .author-card .a-name{
+    font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;margin:1px 0;
+  }
+  .author-card .a-tag{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ——— newsletter (UI only, not live) ——— */
+  .newsletter{margin-top:64px}
+  .newsletter-box{
+    background:var(--band);border:1px solid var(--line);border-radius:18px;
+    padding:34px 30px;text-align:center;
+  }
+  .newsletter-box h2{font-size:23px;margin:0 0 6px}
+  .newsletter-box p{margin:0 auto 18px;color:var(--muted);font-size:15.5px;max-width:460px}
+  .newsletter-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .newsletter-form input{
+    flex:1 1 260px;max-width:340px;min-width:0;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;
+  }
+  .newsletter-form input:focus{outline:none;border-color:var(--soft-ink)}
+  .newsletter-form button{
+    border:0;border-radius:999px;padding:10px 26px;font-size:16px;font-weight:700;
+    background:var(--accent);color:var(--accent-ink);
+  }
+  .newsletter-note{margin:14px auto 0 !important;font-size:14px !important}
+  .newsletter-msg{margin:12px auto 0 !important;font-size:15px !important;font-weight:600;color:var(--soft-ink) !important}
+  .newsletter-msg[hidden]{display:none}
+
+  /* ——— footer ——— */
+  footer{margin-top:56px;border-top:1px solid var(--line)}
+  .foot-in{padding:30px 0 26px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between}
+  .foot-brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:19px;color:var(--ink)}
+  .foot-brand span{font-family:"Noto Serif Bengali",serif;font-weight:600;font-size:15px;color:var(--muted)}
+  .foot-tag{margin:3px 0 0;color:var(--muted);font-size:14.5px}
+  nav.foot{display:flex;flex-wrap:wrap;gap:6px 20px}
+  nav.foot a{color:var(--muted);text-decoration:none;font-size:15.5px;font-weight:500}
+  nav.foot a:hover{color:var(--soft-ink)}
+  .copy{
+    margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14px;
+  }
+
+  /* back to top */
+  #toTop{
+    position:fixed;inset-inline-end:18px;z-index:80;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--soft-line);background:var(--surface);color:var(--soft-ink);
+    font-size:19px;box-shadow:0 6px 20px rgba(2,12,30,.18);
+    display:none;place-items:center;
+  }
+  #toTop.show{display:grid}
+
+  /* অনুবাদ না থাকলে মূল ভাষায় দেখানো অংশের নিজস্ব font */
+  h1[lang="bn"],h3[lang="bn"],h4[lang="bn"],.reviews .book[lang="bn"]{font-family:"Noto Serif Bengali",serif}
+  p[lang="bn"],div[lang="bn"],span[lang="bn"],figcaption[lang="bn"]{font-family:"Hind Siliguri",sans-serif}
+  h1[lang="en"],h3[lang="en"],h4[lang="en"],.reviews .book[lang="en"]{font-family:"Source Serif 4",Georgia,serif}
+  p[lang="en"],div[lang="en"],span[lang="en"],figcaption[lang="en"]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1[lang="ur"],h3[lang="ur"],h4[lang="ur"],.reviews .book[lang="ur"]{font-family:"Noto Nastaliq Urdu",serif;line-height:1.85}
+  p[lang="ur"],div[lang="ur"],span[lang="ur"],figcaption[lang="ur"]{font-family:"Noto Nastaliq Urdu",serif;line-height:2.05}
+  h1[lang="ar"],h3[lang="ar"],h4[lang="ar"],.reviews .book[lang="ar"]{font-family:"Noto Naskh Arabic",serif}
+  p[lang="ar"],div[lang="ar"],span[lang="ar"],figcaption[lang="ar"]{font-family:"Noto Naskh Arabic",serif;line-height:1.9}
+
+  /* ——— ভাষা বদল: header-এর কোণে ছোট dropdown ——— */
+  .lang-switch{position:relative;flex:none;z-index:60}
+  .lang-toggle{
+    border:1px solid rgba(143,193,242,.55);
+    background:rgba(143,193,242,.12);color:#cfe5fc;
+    border-radius:999px;padding:4px 10px;min-height:32px;
+    font-size:12.5px;font-weight:600;line-height:1.5;
+    box-shadow:0 4px 14px rgba(2,12,30,.22);
+  }
+  .lang-toggle:hover{color:#ffffff}
+  .lang-toggle .caret{font-size:10px;margin-inline-start:3px;color:#8fc1f2}
+  .lang-menu{
+    position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:70;
+    min-width:104px;display:flex;flex-direction:column;gap:1px;
+    background:var(--header-bg);
+    border:1px solid rgba(143,193,242,.55);border-radius:14px;
+    padding:4px;box-shadow:0 8px 24px rgba(2,12,30,.28);
+  }
+  .lang-menu[hidden]{display:none}
+  .lang-menu button{
+    border:0;background:transparent;color:var(--header-muted);
+    border-radius:10px;padding:6px 10px;
+    font-size:13px;font-weight:600;line-height:1.6;text-align:start;
+  }
+  .lang-menu button:hover{color:#ffffff;background:rgba(143,193,242,.14)}
+  .lang-menu button[aria-pressed="true"]{background:#8fc1f2;color:#020c1e}
+  .lang-menu button[data-lang="ur"]{font-family:"Noto Nastaliq Urdu",serif}
+  .lang-menu button[data-lang="ar"]{font-family:"Noto Naskh Arabic",serif}
+
+  /* ——— ভাষা অনুযায়ী typography ——— */
+  html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}
+  html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
+  html[lang="en"] .articles h4,html[lang="en"] .reviews .book{
+    font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.01em;
+  }
+  html[lang="en"] .article-body{line-height:1.82}
+  html[lang="ur"] body{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+  html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,
+  html[lang="ur"] .articles h4,html[lang="ur"] .reviews .book{
+    font-family:"Noto Nastaliq Urdu",serif;line-height:1.9;
+  }
+  html[lang="ur"] .article-body{line-height:2.2}
+  html[lang="ar"] body{font-family:"Noto Naskh Arabic",serif;line-height:1.95}
+  html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,
+  html[lang="ar"] .articles h4,html[lang="ar"] .reviews .book{
+    font-family:"Noto Naskh Arabic",serif;
+  }
+  html[lang="ar"] .article-body{line-height:2.05}
+
+  @media (max-width:640px){
+    .top-in{flex-wrap:wrap;gap:2px 12px;padding-top:6px}
+    nav.main{order:3;width:100%;margin-inline-start:0;justify-content:space-between;flex-wrap:wrap}
+    nav.main a{padding:9px 4px;font-size:14.5px}
+    .icon-btn{margin-inline-start:auto}
+    .page{padding-top:34px}
+    .work-grid{grid-template-columns:1fr}
+    .lang-toggle{padding:3px 9px;min-height:28px;font-size:12px}
+    .lang-menu{min-width:96px}
+    .lang-menu button{padding:6px 9px;font-size:12.5px}
+    .article-title{font-size:29px}
+    .article-page{padding-top:28px}
+    .newsletter-box{padding:28px 20px}
+    .foot-top{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .view:not([hidden]){animation:none}
+    #toTop,#progress{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress" hidden aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#about" aria-label="Morsalin Sihab — পরিচিতি" data-i18n-aria="brandAbout">
+      <span class="mono" aria-hidden="true">MS</span>
+      <b>Morsalin Sihab</b>
+    </a>
+    <nav class="main" aria-label="প্রধান নেভিগেশন" data-i18n-aria="mainNav">
+      <a href="#feed" data-nav="feed" data-i18n="feed">ফিড</a>
+      <a href="#writing" data-nav="writing" data-i18n="writing">লেখাসমূহ</a>
+      <a href="#work" data-nav="work" data-i18n="work">কাজ</a>
+      <a href="#reviews" data-nav="reviews" data-i18n="reviews">বুক রিভিউ</a>
+      <a href="#about" data-nav="about" data-i18n="about">পরিচিতি</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="থিম বদলান" data-i18n-aria="theme">◐</button>
+    <!-- ভাষা বদল: header-এর কোণে dark/light বাটনের পাশে ছোট হালকা অপশন;
+         ক্রম: English, বাংলা, العربية, اردو -->
+    <div class="lang-switch" id="langSwitch">
+      <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="ভাষা বদলান" data-i18n-aria="changeLanguage"><span id="langCurrent">বাংলা</span><span class="caret" aria-hidden="true">▾</span></button>
+      <div class="lang-menu" id="langMenu" role="group" aria-label="ভাষা বদলান" data-i18n-aria="changeLanguage" hidden>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English">English</button>
+        <button type="button" data-lang="bn" aria-pressed="true" aria-label="বাংলা">বাংলা</button>
+        <button type="button" data-lang="ar" lang="ar" aria-pressed="false" aria-label="العربية">العربية</button>
+        <button type="button" data-lang="ur" lang="ur" aria-pressed="false" aria-label="اردو">اردو</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- খোঁজ: header-এর নিচে লম্বা full-width bar, সবসময় দেখা যায়;
+     লেখা, রিভিউ, কাজ ও পোস্ট — সবখানে খোঁজে, ফলাফল bar-এর নিচে -->
+<section class="search-panel" id="searchPanel" aria-label="খুঁজুন" data-i18n-aria="search">
+  <div class="wrap">
+    <div class="search-row">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="search" id="searchInput" data-i18n-ph="searchPlaceholder" placeholder="লেখা, বই, কাজ খুঁজুন…" aria-label="খুঁজুন" data-i18n-aria="search" autocomplete="off" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="বন্ধ করুন" data-i18n-aria="close" hidden>✕</button>
+    </div>
+    <div class="search-tagchip" id="searchTagChip" hidden>
+      <span id="searchTagLabel"></span>
+      <button type="button" id="searchTagClear" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
+    </div>
+    <p class="search-hint" id="searchHint" data-i18n="searchHint" hidden>শিরোনাম, বিষয় বা ট্যাগ লিখে খুঁজুন।</p>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</section>
+
+<main>
+  <!-- ফিড: প্রথম ও default view -->
+  <div class="view" id="view-feed">
+    <section class="feed-band">
+      <div class="wrap">
+        <h2 data-i18n="feed">ফিড</h2>
+        <ol class="feed-list" id="feedList"></ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- লেখাসমূহ -->
+  <div class="view" id="view-writing" hidden>
+    <section class="wrap page writing-sec">
+      <h2 data-i18n="writing">লেখাসমূহ</h2>
+      <div class="options" role="group" aria-label="লেখার বিভাগ" data-i18n-aria="categories">
+        <button type="button" aria-pressed="false" data-category="চিন্তা ও সমাজ" data-i18n="catThought">চিন্তা ও সমাজ</button>
+        <button type="button" aria-pressed="false" data-category="দ্বীন ও দাওয়াহ" data-i18n="catDeen">দ্বীন ও দাওয়াহ</button>
+        <button type="button" aria-pressed="false" data-category="বিজ্ঞান" data-i18n="catScience">বিজ্ঞান</button>
+        <button type="button" aria-pressed="false" data-category="বই ও পাঠ" data-i18n="catBooks">বই ও পাঠ</button>
+      </div>
+      <div class="tag-cloud" id="tagCloud"></div>
+      <div class="detail" id="detail">
+        <h3><span data-i18n="details">বিস্তারিত</span><span class="cat" id="detailCat"></span></h3>
+        <ul class="articles" id="articleList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- কাজ -->
+  <div class="view" id="view-work" hidden>
+    <section class="wrap page work-sec">
+      <h2 data-i18n="workHeading">কাজ ও প্রকল্প</h2>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+  </div>
+
+  <!-- বুক রিভিউ -->
+  <div class="view" id="view-reviews" hidden>
+    <section class="wrap page reviews-sec">
+      <h2 data-i18n="reviews">বুক রিভিউ</h2>
+      <ul class="reviews" id="reviewList"></ul>
+    </section>
+  </div>
+
+  <!-- পরিচিতি -->
+  <div class="view" id="view-about" hidden>
+    <section class="wrap page about">
+      <h2 data-i18n="about">পরিচিতি</h2>
+    </section>
+  </div>
+
+  <!-- article detail page: শিরোনামে click করলে নিজের পরিষ্কার পাতায় খোলে -->
+  <div class="view" id="view-article" hidden>
+    <article class="article-page" id="articlePage"></article>
+  </div>
+
+  <!-- newsletter: শুধু UI, এখনো চালু নয় — কোনো email সংগ্রহ হয় না -->
+  <section class="wrap newsletter" aria-label="Newsletter">
+    <div class="newsletter-box">
+      <h2 data-i18n="newsletterTitle">নতুন লেখা পেতে সাবস্ক্রাইব করুন</h2>
+      <p data-i18n="newsletterText">নতুন লেখা ও রিভিউ প্রকাশিত হলে email-এ জানতে পারবেন।</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" autocomplete="email" />
+        <button type="submit" data-i18n="subscribe">সাবস্ক্রাইব</button>
+      </form>
+      <p class="newsletter-note" data-i18n="newsletterNote">সাবস্ক্রিপশন এখনো চালু হয়নি — সাইট প্রকাশিত হলে এটি সক্রিয় হবে।</p>
+      <p class="newsletter-msg" id="newsletterMsg" role="status" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">Morsalin Sihab <span>· মোরসালিন সিহাব</span></div>
+        <p class="foot-tag" data-i18n="tagline">লেখা · চিন্তা · জ্ঞানচর্চা</p>
+      </div>
+      <nav class="foot" aria-label="Footer">
+        <a href="#feed" data-i18n="feed">ফিড</a>
+        <a href="#writing" data-i18n="writing">লেখাসমূহ</a>
+        <a href="#work" data-i18n="work">কাজ</a>
+        <a href="#reviews" data-i18n="reviews">বুক রিভিউ</a>
+        <a href="#about" data-i18n="about">পরিচিতি</a>
+      </nav>
+    </div>
+    <div class="copy">© <span id="year">2026</span> Morsalin Sihab · <span data-i18n="rights">সর্বস্বত্ব সংরক্ষিত</span></div>
+  </div>
+</footer>
+
+<button type="button" id="toTop" aria-label="উপরে যান" data-i18n-aria="backToTop">↑</button>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  /* সব আসল content এখানে যোগ হবে। প্রতিটি content যোগের সময়ই
+     চার ভাষায় অনুবাদ করে রাখতে হবে — English (en), বাংলা (bn),
+     العربية (ar), اردو (ur)। title / excerpt / body (রিভিউতে
+     book / author-ও, কাজে tag-ও) ভাষা অনুযায়ী object হবে।
+     originalLang-এ মূল লেখার ভাষা থাকবে; কোনো ভাষার অনুবাদ
+     বাদ পড়লে সেই জায়গায় মূল ভাষার লেখাই দেখাবে।
+     body-তে অনুচ্ছেদ আলাদা করতে ফাঁকা লাইন (\n\n) দিতে হবে।
+     তারিখ ISO আকারে (YYYY-MM-DD)। শিরোনামে click করলে লেখাটি
+     নিজের article পাতায় খুলবে (#read/ধরন/নম্বর)।
+     tags: বিষয় অনুযায়ী ট্যাগ, চার ভাষায় —
+       tags:{en:['Physics','Society'], bn:['পদার্থবিজ্ঞান','সমাজ'],
+             ar:['الفيزياء','المجتمع'], ur:['طبیعیات','معاشرہ']}
+       (প্রতিটি ভাষায় একই ক্রমে একই সংখ্যক ট্যাগ রাখতে হবে;
+        ট্যাগে click করলে সেই বিষয়ের সব লেখা একসঙ্গে দেখাবে)
+
+     ছবি ও সংযুক্তি (সব ধরনেই — পোস্ট, লেখা, কাজ, রিভিউ):
+       cover:{ src:'assets/cover.jpg',
+               alt:{en:'…',bn:'…',ar:'…',ur:'…'},
+               caption:{en:'…',bn:'…',ar:'…',ur:'…'} }
+         — ফিড ও তালিকার কার্ডে এবং লেখার পাতার উপরে দেখাবে;
+           শেয়ার preview-র ছবি (OG image) হিসেবেও এটাই যাবে।
+           রিভিউতে এটা বইয়ের cover, কাজে কাজের ছবি।
+           ছবির ফাইল assets/ ফোল্ডারে রাখতে হবে; চাইলে
+           srcset / width / height-ও দেওয়া যায়।
+       images:[{ src:'assets/1.jpg', alt:{…}, caption:{…}, after:2 }]
+         — লেখার ভেতরের ছবি। after:2 মানে ২য় অনুচ্ছেদের পরে
+           (after:0 = একদম শুরুতে); অথবা body-তে আলাদা
+           অনুচ্ছেদে [[image:1]] লিখলে ঠিক সেখানেই বসবে।
+           কিছু না দিলে লেখার শেষে পরপর আসবে।
+       embeds:[{ type:'video', url:'https://youtu.be/…',
+                 title:{…}, caption:{…}, after:3 },
+               { type:'link', url:'https://…', title:{…} }]
+         — video: YouTube / Vimeo link বা সরাসরি .mp4/.webm ফাইল;
+           link: সুন্দর link কার্ড। [[embed:1]] marker-ও চলবে।
+       alt, caption, embed-এর title — সবই চার ভাষায় দিতে হবে।
+
+     পোস্ট:  { originalLang:'bn', date:'2026-12-30',
+               title:{en:'…',bn:'…',ar:'…',ur:'…'},
+               excerpt:{en:'…',bn:'…',ar:'…',ur:'…'},
+               body:{en:'…',bn:'…',ar:'…',ur:'…'},
+               tags:{en:[],bn:[],ar:[],ur:[]}, url:'#…' }
+     লেখা:   { originalLang:'bn', category:'বিজ্ঞান',
+               sortDate:'2026-12-30', readingMinutes:5,
+               title:{…}, excerpt:{…}, body:{…},
+               tags:{en:[],bn:[],ar:[],ur:[]}, url:'#…' }
+               (category উপরের চারটি বিভাগের একটাই হবে;
+                readingMinutes না দিলে body থেকে নিজে হিসাব হবে)
+     কাজ:    { originalLang:'bn', date:'2026-12-30',
+               tag:{…}, title:{…}, excerpt:{…}, body:{…},
+               tags:{en:[],bn:[],ar:[],ur:[]}, url:'#…' }
+     রিভিউ:  { originalLang:'bn', sortDate:'2026-12-30', rating:4.5,
+               book:{…}, author:{…}, excerpt:{…}, body:{…},
+               tags:{en:[],bn:[],ar:[],ur:[]}, url:'#…' } */
+  var FEED_POSTS = [];
+  var ARTICLES = [];
+  var PROJECTS = [];
+  var REVIEWS = [];
+
+  var STRINGS = {
+    bn: { feed:'ফিড', writing:'লেখাসমূহ', work:'কাজ', reviews:'বুক রিভিউ', about:'পরিচিতি',
+      workHeading:'কাজ ও প্রকল্প', details:'বিস্তারিত', post:'পোস্ট', writingOne:'লেখা', rating:'রেটিং',
+      catThought:'চিন্তা ও সমাজ', catDeen:'দ্বীন ও দাওয়াহ', catScience:'বিজ্ঞান', catBooks:'বই ও পাঠ',
+      tagline:'লেখা · চিন্তা · জ্ঞানচর্চা', readMinutes:'{n} মিনিটে পড়ুন',
+      theme:'থিম বদলান', mainNav:'প্রধান নেভিগেশন', categories:'লেখার বিভাগ',
+      changeLanguage:'ভাষা বদলান', brandAbout:'Morsalin Sihab — পরিচিতি',
+      search:'খুঁজুন', searchPlaceholder:'লেখা, বই, কাজ খুঁজুন…',
+      searchHint:'শিরোনাম, বিষয় বা ট্যাগ লিখে খুঁজুন।',
+      noResults:'কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।',
+      resultsFor:'“{q}”-এর ফলাফল', taggedWith:'ট্যাগ: {tag}', close:'বন্ধ করুন',
+      back:'ফিরে যান', share:'শেয়ার', shareBtn:'শেয়ার করুন', copyBtn:'লেখা কপি করুন',
+      copied:'কপি হয়েছে', writtenBy:'লিখেছেন', openOriginal:'মূল লিংক খুলুন',
+      newsletterTitle:'নতুন লেখা পেতে সাবস্ক্রাইব করুন',
+      newsletterText:'নতুন লেখা ও রিভিউ প্রকাশিত হলে email-এ জানতে পারবেন।',
+      emailPlaceholder:'আপনার email', subscribe:'সাবস্ক্রাইব',
+      newsletterNote:'সাবস্ক্রিপশন এখনো চালু হয়নি — সাইট প্রকাশিত হলে এটি সক্রিয় হবে।',
+      newsletterSoon:'ধন্যবাদ! সাবস্ক্রিপশন এখনো চালু হয়নি, তাই emailটি সংরক্ষণ করা হয়নি।',
+      rights:'সর্বস্বত্ব সংরক্ষিত', backToTop:'উপরে যান',
+      seoTitle:'Morsalin Sihab | মোরসালিন সিহাব',
+      seoDesc:'Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি। লেখা · চিন্তা · জ্ঞানচর্চা।' },
+    en: { feed:'Feed', writing:'Writings', work:'Work', reviews:'Book Reviews', about:'About',
+      workHeading:'Work & Projects', details:'Details', post:'Post', writingOne:'Writing', rating:'Rating',
+      catThought:'Thought & Society', catDeen:'Deen & Dawah', catScience:'Science', catBooks:'Books & Reading',
+      tagline:'Writing · Thought · Knowledge', readMinutes:'{n} min read',
+      theme:'Change theme', mainNav:'Main navigation', categories:'Writing categories',
+      changeLanguage:'Change language', brandAbout:'Morsalin Sihab — About',
+      search:'Search', searchPlaceholder:'Search writings, books, work…',
+      searchHint:'Search by title, topic, or tag.',
+      noResults:'Nothing found. Try another word.',
+      resultsFor:'Results for “{q}”', taggedWith:'Tag: {tag}', close:'Close',
+      back:'Back', share:'Share', shareBtn:'Share', copyBtn:'Copy text',
+      copied:'Copied', writtenBy:'Written by', openOriginal:'Open original link',
+      newsletterTitle:'Subscribe for new writings',
+      newsletterText:'Get new writings and reviews in your email when they are published.',
+      emailPlaceholder:'Your email', subscribe:'Subscribe',
+      newsletterNote:'Subscriptions are not live yet — this will activate when the site is published.',
+      newsletterSoon:'Thank you! Subscriptions are not live yet, so your email was not saved.',
+      rights:'All rights reserved', backToTop:'Back to top',
+      seoTitle:'Morsalin Sihab — Writing, Thought & Knowledge',
+      seoDesc:'Morsalin Sihab — feed, writings, work, book reviews and about. Writing · Thought · Knowledge.' },
+    ur: { feed:'فیڈ', writing:'تحریریں', work:'کام', reviews:'کتابوں کے جائزے', about:'تعارف',
+      workHeading:'کام اور منصوبے', details:'تفصیلات', post:'پوسٹ', writingOne:'تحریر', rating:'درجہ بندی',
+      catThought:'فکر اور معاشرہ', catDeen:'دین اور دعوت', catScience:'سائنس', catBooks:'کتاب اور مطالعہ',
+      tagline:'تحریر · فکر · علم', readMinutes:'{n} منٹ میں پڑھیں',
+      theme:'تھیم بدلیں', mainNav:'مرکزی نیویگیشن', categories:'تحریروں کی اقسام',
+      changeLanguage:'زبان بدلیں', brandAbout:'Morsalin Sihab — تعارف',
+      search:'تلاش کریں', searchPlaceholder:'تحریریں، کتابیں، کام تلاش کریں…',
+      searchHint:'عنوان، موضوع یا ٹیگ سے تلاش کریں۔',
+      noResults:'کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔',
+      resultsFor:'“{q}” کے نتائج', taggedWith:'ٹیگ: {tag}', close:'بند کریں',
+      back:'واپس جائیں', share:'شیئر', shareBtn:'شیئر کریں', copyBtn:'متن کاپی کریں',
+      copied:'کاپی ہو گیا', writtenBy:'تحریر', openOriginal:'اصل لنک کھولیں',
+      newsletterTitle:'نئی تحریروں کے لیے سبسکرائب کریں',
+      newsletterText:'نئی تحریریں اور جائزے شائع ہوتے ہی ای میل پر پائیں۔',
+      emailPlaceholder:'آپ کا ای میل', subscribe:'سبسکرائب کریں',
+      newsletterNote:'سبسکرپشن ابھی فعال نہیں — سائٹ شائع ہونے پر فعال ہوگی۔',
+      newsletterSoon:'شکریہ! سبسکرپشن ابھی فعال نہیں، اس لیے آپ کا ای میل محفوظ نہیں کیا گیا۔',
+      rights:'جملہ حقوق محفوظ ہیں', backToTop:'اوپر جائیں',
+      seoTitle:'Morsalin Sihab — تحریر، فکر اور علم',
+      seoDesc:'Morsalin Sihab — فیڈ، تحریریں، کام، کتابوں کے جائزے اور تعارف۔ تحریر · فکر · علم۔' },
+    ar: { feed:'الخلاصة', writing:'الكتابات', work:'الأعمال', reviews:'مراجعات الكتب', about:'نبذة',
+      workHeading:'الأعمال والمشاريع', details:'التفاصيل', post:'منشور', writingOne:'كتابة', rating:'التقييم',
+      catThought:'الفكر والمجتمع', catDeen:'الدين والدعوة', catScience:'العلم', catBooks:'الكتب والقراءة',
+      tagline:'الكتابة · الفكر · المعرفة', readMinutes:'يُقرأ في {n} دقائق',
+      theme:'تغيير المظهر', mainNav:'التنقل الرئيسي', categories:'فئات الكتابات',
+      changeLanguage:'تغيير اللغة', brandAbout:'Morsalin Sihab — نبذة',
+      search:'ابحث', searchPlaceholder:'ابحث في الكتابات والكتب والأعمال…',
+      searchHint:'ابحث بالعنوان أو الموضوع أو الوسم.',
+      noResults:'لم يتم العثور على شيء. جرّب كلمة أخرى.',
+      resultsFor:'نتائج “{q}”', taggedWith:'الوسم: {tag}', close:'إغلاق',
+      back:'رجوع', share:'مشاركة', shareBtn:'شارك', copyBtn:'انسخ النص',
+      copied:'تم النسخ', writtenBy:'بقلم', openOriginal:'افتح الرابط الأصلي',
+      newsletterTitle:'اشترك لتصلك الكتابات الجديدة',
+      newsletterText:'تصلك الكتابات والمراجعات الجديدة عبر البريد عند نشرها.',
+      emailPlaceholder:'بريدك الإلكتروني', subscribe:'اشترك',
+      newsletterNote:'الاشتراك غير مفعّل بعد — سيُفعّل عند نشر الموقع.',
+      newsletterSoon:'شكرًا! الاشتراك غير مفعّل بعد، لذلك لم يُحفظ بريدك.',
+      rights:'جميع الحقوق محفوظة', backToTop:'العودة إلى الأعلى',
+      seoTitle:'Morsalin Sihab — الكتابة والفكر والمعرفة',
+      seoDesc:'Morsalin Sihab — الخلاصة والكتابات والأعمال ومراجعات الكتب ونبذة. الكتابة · الفكر · المعرفة.' }
+  };
+  var CATEGORY_KEYS = {
+    'চিন্তা ও সমাজ':'catThought', 'দ্বীন ও দাওয়াহ':'catDeen',
+    'বিজ্ঞান':'catScience', 'বই ও পাঠ':'catBooks'
+  };
+  var OG_LOCALES = { bn:'bn_BD', en:'en_US', ar:'ar_EG', ur:'ur_PK' };
+  var currentLang = 'bn';
+  var activeCategory = null;
+  function t(key){ return STRINGS[currentLang][key] || key; }
+  function isRtl(){ return currentLang === 'ur' || currentLang === 'ar'; }
+  function categoryLabel(category){
+    var key = CATEGORY_KEYS[category];
+    return key ? t(key) : (category || '');
+  }
+  function moreLabel(){ return t('details') + (isRtl() ? ' ←' : ' →'); }
+  function backLabel(){ return (isRtl() ? '→ ' : '← ') + t('back'); }
+
+  /* ——— content-এর ভাষা বাছাই ——— */
+  var LOCALES = { bn:'bn-BD', en:'en-GB', ar:'ar-EG', ur:'ur' };
+  function langDir(lang){ return (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr'; }
+  function localizedEntry(value, originalLang){
+    if (value == null) return { text:'', lang:currentLang };
+    if (typeof value === 'string' || typeof value === 'number'){
+      return { text:String(value), lang:originalLang || currentLang };
+    }
+    if (Array.isArray(value)){
+      return { text:value.join('\n\n'), lang:originalLang || currentLang };
+    }
+    var order = [currentLang, originalLang, 'bn', 'en', 'ar', 'ur'];
+    var seen = {};
+    for (var i = 0; i < order.length; i++){
+      var lang = order[i];
+      if (!lang || seen[lang]) continue;
+      seen[lang] = true;
+      var text = value[lang];
+      if (Array.isArray(text)) text = text.join('\n\n');
+      if (text != null && String(text).trim() !== ''){
+        return { text:String(text), lang:lang };
+      }
+    }
+    return { text:'', lang:currentLang };
+  }
+  function localized(value, originalLang){
+    return localizedEntry(value, originalLang).text;
+  }
+  function setLocalizedText(el, value, originalLang){
+    var entry = localizedEntry(value, originalLang);
+    el.textContent = entry.text;
+    el.setAttribute('lang', entry.lang);
+    el.setAttribute('dir', langDir(entry.lang));
+    return entry;
+  }
+  function localizedUrl(item){ return localized(item.url, item.originalLang); }
+  function formatNumber(n){
+    try { return new Intl.NumberFormat(LOCALES[currentLang]).format(n); }
+    catch (e) { return String(n); }
+  }
+  function dateEntry(item, isoDate){
+    if (item.dateLabel){
+      var entry = localizedEntry(item.dateLabel, item.originalLang);
+      if (entry.text) return entry;
+    }
+    if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)){
+      var parts = isoDate.split('-');
+      var date = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+      try {
+        return {
+          text: new Intl.DateTimeFormat(LOCALES[currentLang], {
+            day:'numeric', month:'long', year:'numeric', timeZone:'UTC'
+          }).format(date),
+          lang: currentLang
+        };
+      } catch (e) { /* ISO তারিখটাই দেখাবে */ }
+    }
+    return { text: isoDate || '', lang: currentLang };
+  }
+  function readingMinutes(item){
+    if (item.readingMinutes != null) return item.readingMinutes;
+    var body = localized(item.body, item.originalLang);
+    if (!body.trim()) return null;
+    var words = body.trim().split(/\s+/).length;
+    return Math.max(1, Math.ceil(words / 180));
+  }
+  function readingTimeLabel(item){
+    var mins = readingMinutes(item);
+    if (mins != null) return t('readMinutes').replace('{n}', formatNumber(mins));
+    return localized(item.readingTime, item.originalLang);
+  }
+  function ratingLabel(review){
+    if (review.rating == null || review.rating === '') return '';
+    if (typeof review.rating === 'number'){
+      return t('rating') + ': ' + formatNumber(review.rating) + '/' + formatNumber(5);
+    }
+    return t('rating') + ': ' + localized(review.rating, review.originalLang);
+  }
+
+  /* ——— tags ———
+     tags:{en:[…],bn:[…],ar:[…],ur:[…]} — একই ক্রমে। একটা ট্যাগের
+     সব ভাষার রূপ মিলিয়ে key হয়, যাতে যেকোনো ভাষা থেকে click
+     করলেই একই ট্যাগের সব লেখা পাওয়া যায়। */
+  function itemTags(item){
+    var tags = item.tags;
+    if (!tags) return [];
+    var langs = ['en','bn','ar','ur'];
+    var byLang = {};
+    var count = 0;
+    if (Array.isArray(tags)){
+      byLang[currentLang] = tags.map(function(x){ return localized(x, item.originalLang); });
+      count = tags.length;
+    } else {
+      langs.forEach(function(lang){
+        if (Array.isArray(tags[lang])){
+          byLang[lang] = tags[lang];
+          count = Math.max(count, tags[lang].length);
+        }
+      });
+    }
+    var result = [];
+    for (var i = 0; i < count; i++){
+      var variants = [];
+      langs.forEach(function(lang){
+        if (byLang[lang] && byLang[lang][i]) variants.push(String(byLang[lang][i]));
+      });
+      if (!variants.length) continue;
+      var label = (byLang[currentLang] && byLang[currentLang][i]) ||
+        (byLang[item.originalLang] && byLang[item.originalLang][i]) || variants[0];
+      result.push({
+        label: String(label),
+        key: variants.map(function(v){ return v.toLowerCase(); }).join('|'),
+        variants: variants
+      });
+    }
+    return result;
+  }
+  function appendTags(parent, item){
+    var tags = itemTags(item);
+    if (!tags.length) return;
+    var row = document.createElement('div');
+    row.className = 'tags';
+    tags.forEach(function(tag){
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'tag-chip';
+      chip.textContent = '#' + tag.label;
+      chip.addEventListener('click', function(){ openTagBrowse(tag); });
+      row.appendChild(chip);
+    });
+    parent.appendChild(row);
+  }
+
+  /* ——— ছবি ও সংযুক্তি: cover, ভেতরের ছবি, video/link embed ——— */
+  function coverOf(item){ return item.cover || item.image || null; }
+  function mediaSrc(media){
+    if (!media) return '';
+    if (typeof media === 'string') return media;
+    return media.src || media.url || '';
+  }
+  function mediaAlt(media, item, fallback){
+    if (media && typeof media === 'object'){
+      var alt = localized(media.alt, item.originalLang);
+      if (alt) return alt;
+      var caption = localized(media.caption, item.originalLang);
+      if (caption) return caption;
+    }
+    return localized(fallback, item.originalLang) || '';
+  }
+  function makeImg(media, item, fallbackAlt){
+    var img = document.createElement('img');
+    img.src = mediaSrc(media);
+    img.alt = mediaAlt(media, item, fallbackAlt);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (media && typeof media === 'object'){
+      if (media.srcset) img.srcset = media.srcset;
+      if (media.sizes) img.sizes = media.sizes;
+      if (media.width) img.width = media.width;
+      if (media.height) img.height = media.height;
+    }
+    img.addEventListener('error', function(){
+      var box = img.closest ? img.closest('figure,.cover-link') : null;
+      if (box) box.style.display = 'none';
+    });
+    return img;
+  }
+  function coverLink(entry){
+    var cover = coverOf(entry.item);
+    if (!mediaSrc(cover)) return null;
+    var a = document.createElement('a');
+    a.className = 'cover-link';
+    a.href = readHash(entry);
+    var label = localized(entry.title, entry.item.originalLang);
+    if (label) a.setAttribute('aria-label', label);
+    a.appendChild(makeImg(cover, entry.item, entry.title));
+    return a;
+  }
+  function captionEl(media, item){
+    if (!media || typeof media !== 'object') return null;
+    var entry = localizedEntry(media.caption, item.originalLang);
+    if (!entry.text) return null;
+    var cap = document.createElement('figcaption');
+    cap.textContent = entry.text;
+    cap.setAttribute('lang', entry.lang);
+    cap.setAttribute('dir', langDir(entry.lang));
+    return cap;
+  }
+  function mediaFigure(media, item, fallbackAlt, className){
+    if (!mediaSrc(media)) return null;
+    var figure = document.createElement('figure');
+    figure.className = className;
+    figure.appendChild(makeImg(media, item, fallbackAlt));
+    var cap = captionEl(media, item);
+    if (cap) figure.appendChild(cap);
+    return figure;
+  }
+  function embedFrameSrc(url){
+    var m = String(url).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+    if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+    m = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return 'https://player.vimeo.com/video/' + m[1];
+    return '';
+  }
+  function embedElement(embed, item){
+    if (!embed) return null;
+    var url = typeof embed === 'string' ? embed : (embed.url || embed.src || '');
+    if (!url) return null;
+    var title = (typeof embed === 'object')
+      ? localized(embed.title, item.originalLang) : '';
+    var type = (typeof embed === 'object' && embed.type) ? embed.type : '';
+    var frameSrc = embedFrameSrc(url);
+    var isFile = /\.(mp4|webm|mov)(\?|#|$)/i.test(url);
+    var wrap = document.createElement('figure');
+    wrap.className = 'embed';
+    if (type === 'video' || frameSrc || isFile){
+      var frame = document.createElement('div');
+      frame.className = 'embed-frame';
+      if (frameSrc){
+        var iframe = document.createElement('iframe');
+        iframe.src = frameSrc;
+        iframe.title = title || 'Video';
+        iframe.loading = 'lazy';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; ' +
+          'encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.appendChild(iframe);
+      } else {
+        var video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.preload = 'none';
+        video.playsInline = true;
+        if (typeof embed === 'object' && embed.poster) video.poster = embed.poster;
+        if (title) video.setAttribute('aria-label', title);
+        frame.appendChild(video);
+      }
+      wrap.appendChild(frame);
+      var cap = captionEl(embed, item);
+      if (cap) wrap.appendChild(cap);
+    } else {
+      var a = document.createElement('a');
+      a.className = 'embed-link';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      var titleEl = document.createElement('div');
+      titleEl.className = 'embed-title';
+      if (typeof embed === 'object' && embed.title){
+        setLocalizedText(titleEl, embed.title, item.originalLang);
+      } else {
+        titleEl.textContent = url;
+      }
+      a.appendChild(titleEl);
+      if (typeof embed === 'object' &&
+          localized(embed.caption, item.originalLang)){
+        var desc = document.createElement('div');
+        desc.className = 'embed-desc';
+        setLocalizedText(desc, embed.caption, item.originalLang);
+        a.appendChild(desc);
+      }
+      var urlEl = document.createElement('div');
+      urlEl.className = 'embed-url';
+      urlEl.textContent = url;
+      a.appendChild(urlEl);
+      wrap.appendChild(a);
+    }
+    return wrap;
+  }
+  /* body-র অনুচ্ছেদের মাঝে ছবি/embed: [[image:1]] / [[embed:1]]
+     marker অথবা after:N দিয়ে জায়গা ঠিক করা যায়; বাকিগুলো শেষে। */
+  function appendBody(page, entry){
+    var item = entry.item;
+    var images = Array.isArray(item.images) ? item.images : [];
+    var embeds = Array.isArray(item.embeds) ? item.embeds : [];
+    var bodyEntry = localizedEntry(item.body, item.originalLang);
+    var paragraphs = bodyEntry.text.trim()
+      ? bodyEntry.text.split(/\n\s*\n/).filter(function(p){ return p.trim(); })
+      : [];
+    if (!paragraphs.length && !images.length && !embeds.length) return;
+    var body = document.createElement('div');
+    body.className = 'article-body';
+    body.setAttribute('lang', bodyEntry.lang);
+    body.setAttribute('dir', langDir(bodyEntry.lang));
+    var usedImages = {}, usedEmbeds = {};
+    function addImage(i){
+      if (usedImages[i] || !images[i]) return;
+      usedImages[i] = true;
+      var figure = mediaFigure(images[i], item, entry.title, 'inline-figure');
+      if (figure) body.appendChild(figure);
+    }
+    function addEmbed(i){
+      if (usedEmbeds[i] || !embeds[i]) return;
+      usedEmbeds[i] = true;
+      var el = embedElement(embeds[i], item);
+      if (el) body.appendChild(el);
+    }
+    function addAfter(n){
+      images.forEach(function(img, i){
+        if (img && typeof img === 'object' && img.after === n) addImage(i);
+      });
+      embeds.forEach(function(embed, i){
+        if (embed && typeof embed === 'object' && embed.after === n) addEmbed(i);
+      });
+    }
+    addAfter(0);
+    var paragraphNumber = 0;
+    paragraphs.forEach(function(paragraph){
+      var text = paragraph.trim();
+      var marker = text.match(/^\[\[(image|embed):(\d+)\]\]$/);
+      if (marker){
+        var index = parseInt(marker[2], 10) - 1;
+        if (marker[1] === 'image') addImage(index);
+        else addEmbed(index);
+        return;
+      }
+      paragraphNumber++;
+      var p = document.createElement('p');
+      p.textContent = text;
+      body.appendChild(p);
+      addAfter(paragraphNumber);
+    });
+    images.forEach(function(_, i){ addImage(i); });
+    embeds.forEach(function(_, i){ addEmbed(i); });
+    page.appendChild(body);
+  }
+  function setMeta(key, value, isName){
+    var selector = isName
+      ? 'meta[name="' + key + '"]' : 'meta[property="' + key + '"]';
+    var el = document.head.querySelector(selector);
+    if (!value){
+      if (el) el.remove();
+      return;
+    }
+    if (!el){
+      el = document.createElement('meta');
+      el.setAttribute(isName ? 'name' : 'property', key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', value);
+  }
+
+  /* ——— সব content এক registry-তে: article পাতা, search, tag ——— */
+  var KIND_SECTION = { post:'feed', article:'writing', project:'work', review:'reviews' };
+  function allItems(){
+    var items = [];
+    FEED_POSTS.forEach(function(item, i){
+      items.push({ kind:'post', index:i, item:item, title:item.title,
+        text:item.excerpt || item.text, sortDate:item.date || '',
+        typeLabel:t('post') });
+    });
+    ARTICLES.forEach(function(item, i){
+      items.push({ kind:'article', index:i, item:item, title:item.title,
+        text:item.excerpt, sortDate:item.sortDate || item.date || '',
+        typeLabel:t('writingOne') + (item.category ? ' · ' + categoryLabel(item.category) : '') });
+    });
+    PROJECTS.forEach(function(item, i){
+      items.push({ kind:'project', index:i, item:item, title:item.title,
+        text:item.excerpt || item.text, sortDate:item.date || '',
+        typeLabel:t('work') });
+    });
+    REVIEWS.forEach(function(item, i){
+      items.push({ kind:'review', index:i, item:item, title:item.book,
+        text:item.excerpt, sortDate:item.sortDate || item.date || '',
+        typeLabel:t('reviews') });
+    });
+    return items;
+  }
+  function readHash(entry){ return '#read/' + entry.kind + '/' + entry.index; }
+  function findEntry(kind, index){
+    var found = null;
+    allItems().forEach(function(entry){
+      if (entry.kind === kind && entry.index === index) found = entry;
+    });
+    return found;
+  }
+  function titleLink(entry, heading){
+    var a = document.createElement('a');
+    a.href = readHash(entry);
+    var e = setLocalizedText(a, entry.title, entry.item.originalLang);
+    heading.setAttribute('lang', e.lang);
+    heading.setAttribute('dir', langDir(e.lang));
+    heading.appendChild(a);
+  }
+  function moreLink(entry){
+    var a = document.createElement('a');
+    a.className = 'more';
+    a.href = readHash(entry);
+    a.textContent = moreLabel();
+    return a;
+  }
+
+  /* ——— ফিড ——— */
+  function renderFeed(){
+    var feedItems = allItems().sort(function(a, b){
+      return String(b.sortDate).localeCompare(String(a.sortDate));
+    });
+    var feedList = document.getElementById('feedList');
+    feedList.textContent = '';
+    feedItems.forEach(function(entry){
+      var item = entry.item;
+      var li = document.createElement('li');
+      li.className = 'feed-item';
+      var d = dateEntry(item, entry.sortDate);
+      if (d.text){
+        var date = document.createElement('div');
+        date.className = 'feed-date';
+        date.textContent = d.text;
+        date.setAttribute('lang', d.lang);
+        date.setAttribute('dir', langDir(d.lang));
+        li.appendChild(date);
+      }
+      var card = document.createElement('div');
+      card.className = 'feed-card';
+      var feedCover = coverLink(entry);
+      if (feedCover) card.appendChild(feedCover);
+      var type = document.createElement('span');
+      type.className = 'feed-type';
+      type.textContent = entry.typeLabel;
+      if (entry.kind === 'project' && localized(item.tag, item.originalLang)){
+        type.appendChild(document.createTextNode(' · '));
+        var typeTag = document.createElement('span');
+        setLocalizedText(typeTag, item.tag, item.originalLang);
+        type.appendChild(typeTag);
+      }
+      card.appendChild(type);
+      if (localized(entry.title, item.originalLang)){
+        var h = document.createElement('h3');
+        titleLink(entry, h);
+        card.appendChild(h);
+      }
+      if (entry.kind === 'review' &&
+          (localized(item.author, item.originalLang) || ratingLabel(item))){
+        var meta = document.createElement('p');
+        meta.className = 'feed-meta';
+        if (localized(item.author, item.originalLang)){
+          var authorSpan = document.createElement('span');
+          setLocalizedText(authorSpan, item.author, item.originalLang);
+          meta.appendChild(authorSpan);
+        }
+        if (ratingLabel(item)){
+          if (meta.childNodes.length) meta.appendChild(document.createTextNode(' · '));
+          meta.appendChild(document.createTextNode(ratingLabel(item)));
+        }
+        card.appendChild(meta);
+      }
+      if (localized(entry.text, item.originalLang)){
+        var text = document.createElement('p');
+        setLocalizedText(text, entry.text, item.originalLang);
+        card.appendChild(text);
+      }
+      appendTags(card, item);
+      card.appendChild(moreLink(entry));
+      li.appendChild(card);
+      feedList.appendChild(li);
+    });
+  }
+
+  /* ——— লেখাসমূহ ——— */
+  var articleList = document.getElementById('articleList');
+  var detailCat = document.getElementById('detailCat');
+  function renderArticles(category){
+    activeCategory = category;
+    detailCat.textContent = category ? ' — ' + categoryLabel(category) : '';
+    articleList.textContent = '';
+    ARTICLES.forEach(function(a, i){
+      if (category && a.category !== category) return;
+      var entry = { kind:'article', index:i, item:a, title:a.title };
+      var li = document.createElement('li');
+      var row = document.createElement('div');
+      row.className = 'article-row';
+      var text = document.createElement('div');
+      text.className = 'row-text';
+      var tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.textContent = categoryLabel(a.category);
+      text.appendChild(tag);
+      var h = document.createElement('h4');
+      titleLink(entry, h);
+      text.appendChild(h);
+      var metaParts = [dateEntry(a, a.sortDate || a.date).text, readingTimeLabel(a)].filter(Boolean);
+      if (metaParts.length){
+        var meta = document.createElement('p');
+        meta.className = 'meta';
+        meta.textContent = metaParts.join(' · ');
+        text.appendChild(meta);
+      }
+      if (localized(a.excerpt, a.originalLang)){
+        var excerpt = document.createElement('p');
+        excerpt.className = 'excerpt';
+        setLocalizedText(excerpt, a.excerpt, a.originalLang);
+        text.appendChild(excerpt);
+      }
+      appendTags(text, a);
+      text.appendChild(moreLink(entry));
+      row.appendChild(text);
+      var articleCover = coverLink(entry);
+      if (articleCover) row.appendChild(articleCover);
+      li.appendChild(row);
+      articleList.appendChild(li);
+    });
+    renderTagCloud();
+  }
+  function renderTagCloud(){
+    var cloud = document.getElementById('tagCloud');
+    cloud.textContent = '';
+    var seen = {};
+    var tags = [];
+    allItems().forEach(function(entry){
+      itemTags(entry.item).forEach(function(tag){
+        if (!seen[tag.key]){ seen[tag.key] = true; tags.push(tag); }
+      });
+    });
+    if (!tags.length) return;
+    var row = document.createElement('div');
+    row.className = 'tags';
+    tags.forEach(function(tag){
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'tag-chip';
+      chip.textContent = '#' + tag.label;
+      chip.addEventListener('click', function(){ openTagBrowse(tag); });
+      row.appendChild(chip);
+    });
+    cloud.appendChild(row);
+  }
+  var options = document.querySelectorAll('.options button');
+  options.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wasActive = btn.getAttribute('aria-pressed') === 'true';
+      options.forEach(function(b){
+        b.setAttribute('aria-pressed', (!wasActive && b === btn) ? 'true' : 'false');
+      });
+      renderArticles(wasActive ? null : btn.getAttribute('data-category'));
+    });
+  });
+
+  /* ——— কাজ ——— */
+  function renderProjects(){
+    var workGrid = document.getElementById('workGrid');
+    workGrid.textContent = '';
+    PROJECTS.forEach(function(project, i){
+      var entry = { kind:'project', index:i, item:project, title:project.title };
+      var card = document.createElement('article');
+      card.className = 'work-card';
+      var projectCover = coverLink(entry);
+      if (projectCover) card.appendChild(projectCover);
+      if (localized(project.tag, project.originalLang)){
+        var tag = document.createElement('div');
+        tag.className = 'tag';
+        setLocalizedText(tag, project.tag, project.originalLang);
+        card.appendChild(tag);
+      }
+      var h = document.createElement('h3');
+      titleLink(entry, h);
+      card.appendChild(h);
+      var projectText = project.excerpt || project.text;
+      if (localized(projectText, project.originalLang)){
+        var text = document.createElement('p');
+        setLocalizedText(text, projectText, project.originalLang);
+        card.appendChild(text);
+      }
+      appendTags(card, project);
+      card.appendChild(moreLink(entry));
+      workGrid.appendChild(card);
+    });
+  }
+
+  /* ——— বুক রিভিউ ——— */
+  function renderReviews(){
+    var reviewList = document.getElementById('reviewList');
+    reviewList.textContent = '';
+    REVIEWS.forEach(function(review, i){
+      var entry = { kind:'review', index:i, item:review, title:review.book };
+      var li = document.createElement('li');
+      var row = document.createElement('div');
+      row.className = 'review-row';
+      var bookCover = coverLink(entry);
+      if (bookCover) row.appendChild(bookCover);
+      var text = document.createElement('div');
+      text.className = 'row-text';
+      var book = document.createElement('h3');
+      book.className = 'book';
+      titleLink(entry, book);
+      text.appendChild(book);
+      if (localized(review.author, review.originalLang)){
+        var author = document.createElement('p');
+        author.className = 'author';
+        setLocalizedText(author, review.author, review.originalLang);
+        text.appendChild(author);
+      }
+      if (ratingLabel(review)){
+        var rating = document.createElement('span');
+        rating.className = 'rating';
+        rating.textContent = ratingLabel(review);
+        text.appendChild(rating);
+      }
+      if (localized(review.excerpt, review.originalLang)){
+        var excerpt = document.createElement('p');
+        excerpt.className = 'excerpt';
+        setLocalizedText(excerpt, review.excerpt, review.originalLang);
+        text.appendChild(excerpt);
+      }
+      var reviewDate = dateEntry(review, review.sortDate || review.date);
+      if (reviewDate.text){
+        var meta = document.createElement('p');
+        meta.className = 'meta';
+        meta.textContent = reviewDate.text;
+        meta.setAttribute('lang', reviewDate.lang);
+        meta.setAttribute('dir', langDir(reviewDate.lang));
+        text.appendChild(meta);
+      }
+      appendTags(text, review);
+      text.appendChild(moreLink(entry));
+      row.appendChild(text);
+      li.appendChild(row);
+      reviewList.appendChild(li);
+    });
+  }
+
+  /* ——— article detail page ——— */
+  var currentArticle = null;
+  function renderArticle(entry){
+    currentArticle = entry;
+    var page = document.getElementById('articlePage');
+    page.textContent = '';
+    if (!entry) return;
+    var item = entry.item;
+
+    var back = document.createElement('a');
+    back.className = 'back-link';
+    back.href = '#' + KIND_SECTION[entry.kind];
+    back.textContent = backLabel();
+    page.appendChild(back);
+
+    var kicker = document.createElement('p');
+    kicker.className = 'article-kicker';
+    kicker.textContent = entry.typeLabel +
+      (entry.kind === 'project' && localized(item.tag, item.originalLang)
+        ? ' · ' + localized(item.tag, item.originalLang) : '');
+    page.appendChild(kicker);
+
+    var title = document.createElement('h1');
+    title.className = 'article-title';
+    setLocalizedText(title, entry.title, item.originalLang);
+    page.appendChild(title);
+
+    var metaParts = [];
+    var d = dateEntry(item, entry.sortDate);
+    if (d.text) metaParts.push(d.text);
+    if (entry.kind === 'review' && localized(item.author, item.originalLang)){
+      metaParts.push(localized(item.author, item.originalLang));
+    }
+    if (entry.kind === 'review' && ratingLabel(item)) metaParts.push(ratingLabel(item));
+    var readLabel = readingTimeLabel(item);
+    if (readLabel) metaParts.push(readLabel);
+    if (metaParts.length){
+      var meta = document.createElement('p');
+      meta.className = 'article-meta';
+      meta.textContent = metaParts.join(' · ');
+      page.appendChild(meta);
+    }
+
+    var coverFigure = mediaFigure(coverOf(item), item, entry.title,
+      'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
+    if (coverFigure) page.appendChild(coverFigure);
+
+    if (localized(entry.text, item.originalLang)){
+      var lead = document.createElement('p');
+      lead.className = 'article-lead';
+      setLocalizedText(lead, entry.text, item.originalLang);
+      page.appendChild(lead);
+    }
+
+    appendBody(page, entry);
+
+    appendTags(page, item);
+
+    var extUrl = localizedUrl(item);
+    if (extUrl && !/^#/.test(extUrl)){
+      var ext = document.createElement('div');
+      ext.className = 'article-ext';
+      var extLink = document.createElement('a');
+      extLink.href = extUrl;
+      extLink.target = '_blank';
+      extLink.rel = 'noopener noreferrer';
+      extLink.textContent = t('openOriginal') + (isRtl() ? ' ←' : ' →');
+      ext.appendChild(extLink);
+      page.appendChild(ext);
+    }
+
+    /* share: শিরোনাম ও সারাংশ শেয়ার/কপি হয় */
+    var shareRow = document.createElement('div');
+    shareRow.className = 'share-row';
+    var shareLabel = document.createElement('span');
+    shareLabel.className = 'share-label';
+    shareLabel.textContent = t('share');
+    shareRow.appendChild(shareLabel);
+    var shareText = localized(entry.title, item.originalLang) +
+      (localized(entry.text, item.originalLang)
+        ? '\n' + localized(entry.text, item.originalLang) : '') +
+      '\n— Morsalin Sihab';
+    var note = document.createElement('span');
+    note.className = 'share-note';
+    note.setAttribute('role', 'status');
+    if (navigator.share){
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'share-btn';
+      shareBtn.textContent = t('shareBtn');
+      shareBtn.addEventListener('click', function(){
+        navigator.share({
+          title: localized(entry.title, item.originalLang),
+          text: shareText
+        }).catch(function(){ /* ব্যবহারকারী বাতিল করেছেন */ });
+      });
+      shareRow.appendChild(shareBtn);
+    }
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'share-btn';
+    copyBtn.textContent = t('copyBtn');
+    copyBtn.addEventListener('click', function(){
+      function done(){ note.textContent = t('copied'); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareText).then(done).catch(function(){});
+      }
+    });
+    shareRow.appendChild(copyBtn);
+    shareRow.appendChild(note);
+    page.appendChild(shareRow);
+
+    /* author card: শুধু নাম, কোনো ব্যক্তিগত তথ্য নয় */
+    var authorCard = document.createElement('div');
+    authorCard.className = 'author-card';
+    var mono = document.createElement('span');
+    mono.className = 'mono';
+    mono.setAttribute('aria-hidden', 'true');
+    mono.textContent = 'MS';
+    authorCard.appendChild(mono);
+    var aText = document.createElement('div');
+    var aLabel = document.createElement('p');
+    aLabel.className = 'a-label';
+    aLabel.textContent = t('writtenBy');
+    aText.appendChild(aLabel);
+    var aName = document.createElement('p');
+    aName.className = 'a-name';
+    aName.textContent = 'Morsalin Sihab';
+    aText.appendChild(aName);
+    var aTag = document.createElement('p');
+    aTag.className = 'a-tag';
+    aTag.textContent = t('tagline');
+    aText.appendChild(aTag);
+    authorCard.appendChild(aText);
+    page.appendChild(authorCard);
+
+    var seoTitle = localized(entry.title, item.originalLang);
+    document.title = seoTitle + ' | Morsalin Sihab';
+    var seoDesc = localized(entry.text, item.originalLang) || t('seoDesc');
+    var coverSrc = mediaSrc(coverOf(item));
+    document.getElementById('ogType').setAttribute('content', 'article');
+    setMeta('og:title', seoTitle + ' | Morsalin Sihab');
+    setMeta('twitter:title', seoTitle + ' | Morsalin Sihab', true);
+    setMeta('description', seoDesc, true);
+    setMeta('og:description', seoDesc);
+    setMeta('twitter:description', seoDesc, true);
+    setMeta('og:image', coverSrc);
+    setMeta('og:image:alt',
+      coverSrc ? mediaAlt(coverOf(item), item, entry.title) : '');
+    setMeta('twitter:image', coverSrc, true);
+    document.getElementById('twCard').setAttribute('content',
+      coverSrc ? 'summary_large_image' : 'summary');
+  }
+
+  /* ——— search + tag browsing ——— */
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+  var searchResults = document.getElementById('searchResults');
+  var searchHint = document.getElementById('searchHint');
+  var searchTagChip = document.getElementById('searchTagChip');
+  var searchTagLabel = document.getElementById('searchTagLabel');
+  var activeTag = null;
+
+  function searchableText(entry){
+    var item = entry.item;
+    var parts = [entry.typeLabel];
+    [entry.title, entry.text, item.body, item.author, item.tag].forEach(function(value){
+      if (value == null) return;
+      if (typeof value === 'string'){ parts.push(value); return; }
+      ['en','bn','ar','ur'].forEach(function(lang){
+        var v = value[lang];
+        if (Array.isArray(v)) parts.push(v.join(' '));
+        else if (v) parts.push(String(v));
+      });
+    });
+    [coverOf(item)].concat(
+      Array.isArray(item.images) ? item.images : [],
+      Array.isArray(item.embeds) ? item.embeds : []
+    ).forEach(function(media){
+      if (!media || typeof media !== 'object') return;
+      [media.alt, media.caption, media.title].forEach(function(value){
+        if (value == null) return;
+        if (typeof value === 'string'){ parts.push(value); return; }
+        ['en','bn','ar','ur'].forEach(function(lang){
+          if (value[lang]) parts.push(String(value[lang]));
+        });
+      });
+    });
+    itemTags(item).forEach(function(tag){ parts.push(tag.variants.join(' ')); });
+    if (item.category) parts.push(item.category + ' ' + categoryLabel(item.category));
+    return parts.join(' ').toLowerCase();
+  }
+  function renderSearch(){
+    var query = searchInput.value.trim().toLowerCase();
+    searchResults.textContent = '';
+    if (activeTag){
+      searchTagChip.hidden = false;
+      searchTagLabel.textContent = t('taggedWith').replace('{tag}', '#' + activeTag.label);
+    } else {
+      searchTagChip.hidden = true;
+    }
+    searchClear.hidden = !query && !activeTag;
+    if (!query && !activeTag){
+      searchHint.hidden = true;
+      return;
+    }
+    var matches = allItems().filter(function(entry){
+      if (activeTag){
+        var has = itemTags(entry.item).some(function(tag){ return tag.key === activeTag.key; });
+        if (!has) return false;
+      }
+      if (query && searchableText(entry).indexOf(query) === -1) return false;
+      return true;
+    }).sort(function(a, b){
+      return String(b.sortDate).localeCompare(String(a.sortDate));
+    });
+    searchHint.hidden = false;
+    searchHint.textContent = matches.length
+      ? (query ? t('resultsFor').replace('{q}', searchInput.value.trim())
+               : t('taggedWith').replace('{tag}', '#' + activeTag.label))
+      : t('noResults');
+    matches.forEach(function(entry){
+      var li = document.createElement('li');
+      var text = document.createElement('div');
+      text.className = 'row-text';
+      var type = document.createElement('div');
+      type.className = 'sr-type';
+      var d = dateEntry(entry.item, entry.sortDate);
+      type.textContent = entry.typeLabel + (d.text ? ' · ' + d.text : '');
+      text.appendChild(type);
+      var h = document.createElement('h3');
+      titleLink(entry, h);
+      text.appendChild(h);
+      if (localized(entry.text, entry.item.originalLang)){
+        var p = document.createElement('p');
+        setLocalizedText(p, entry.text, entry.item.originalLang);
+        text.appendChild(p);
+      }
+      li.appendChild(text);
+      var searchCover = coverLink(entry);
+      if (searchCover) li.appendChild(searchCover);
+      searchResults.appendChild(li);
+    });
+  }
+  function clearSearch(){
+    activeTag = null;
+    searchInput.value = '';
+    renderSearch();
+  }
+  function openTagBrowse(tag){
+    activeTag = tag;
+    searchInput.value = '';
+    renderSearch();
+    window.scrollTo(0, 0);
+  }
+  searchClear.addEventListener('click', function(){
+    clearSearch();
+    searchInput.focus();
+  });
+  document.getElementById('searchTagClear').addEventListener('click', function(){
+    activeTag = null;
+    renderSearch();
+    searchInput.focus();
+  });
+  searchInput.addEventListener('input', renderSearch);
+  searchResults.addEventListener('click', function(event){
+    if (event.target.closest && event.target.closest('a')) clearSearch();
+  });
+
+  /* ——— newsletter: শুধু UI, email কোথাও যায়/থাকে না ——— */
+  document.getElementById('newsletterForm').addEventListener('submit', function(event){
+    event.preventDefault();
+    var msg = document.getElementById('newsletterMsg');
+    msg.textContent = t('newsletterSoon');
+    msg.hidden = false;
+    document.getElementById('newsletterEmail').value = '';
+  });
+
+  /* ——— SEO: ভাষা অনুযায়ী title/description/OG ——— */
+  function applySeo(){
+    document.title = t('seoTitle');
+    ['metaDesc','ogDesc','twDesc'].forEach(function(id){
+      document.getElementById(id).setAttribute('content', t('seoDesc'));
+    });
+    ['ogTitle','twTitle'].forEach(function(id){
+      document.getElementById(id).setAttribute('content', t('seoTitle'));
+    });
+    document.getElementById('ogLocale').setAttribute('content', OG_LOCALES[currentLang]);
+    document.getElementById('ogType').setAttribute('content', 'website');
+    setMeta('og:image', '');
+    setMeta('og:image:alt', '');
+    setMeta('twitter:image', '', true);
+    document.getElementById('twCard').setAttribute('content', 'summary');
+  }
+
+  /* ——— ভাষা বদলানো ——— */
+  function applyLang(lang){
+    currentLang = STRINGS[lang] ? lang : 'bn';
+    root.setAttribute('lang', currentLang);
+    root.setAttribute('dir', isRtl() ? 'rtl' : 'ltr');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    document.querySelectorAll('.lang-menu button').forEach(function(btn){
+      btn.setAttribute('aria-pressed',
+        btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
+    });
+    document.getElementById('langCurrent').textContent =
+      { bn:'বাংলা', en:'EN', ur:'اردو', ar:'العربية' }[currentLang];
+    applySeo();
+    renderFeed();
+    renderArticles(activeCategory);
+    renderProjects();
+    renderReviews();
+    renderSearch();
+    if (currentArticle && !document.getElementById('view-article').hidden){
+      var fresh = findEntry(currentArticle.kind, currentArticle.index);
+      if (fresh) renderArticle(fresh);
+    }
+  }
+  var langSwitch = document.getElementById('langSwitch');
+  var langToggle = document.getElementById('langToggle');
+  var langMenu = document.getElementById('langMenu');
+  function setLangMenu(open){
+    langMenu.hidden = !open;
+    langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  langToggle.addEventListener('click', function(){ setLangMenu(langMenu.hidden); });
+  document.addEventListener('click', function(event){
+    if (!langMenu.hidden && !langSwitch.contains(event.target)) setLangMenu(false);
+  });
+  document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape'){
+      if (!langMenu.hidden){ setLangMenu(false); langToggle.focus(); }
+      else if (searchInput.value || activeTag){ clearSearch(); }
+    }
+  });
+  document.querySelectorAll('.lang-menu button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyLang(btn.getAttribute('data-lang'));
+      setLangMenu(false);
+    });
+  });
+
+  /* ——— views + article routing ——— */
+  var views = {
+    feed: document.getElementById('view-feed'),
+    writing: document.getElementById('view-writing'),
+    work: document.getElementById('view-work'),
+    reviews: document.getElementById('view-reviews'),
+    about: document.getElementById('view-about'),
+    article: document.getElementById('view-article')
+  };
+  var navLinks = document.querySelectorAll('nav.main a');
+  var progress = document.getElementById('progress');
+
+  function route(scroll){
+    var hash = (location.hash || '').slice(1);
+    var readMatch = hash.match(/^read\/(post|article|project|review)\/(\d+)$/);
+    var active = 'feed';
+    var navKey = 'feed';
+    if (readMatch){
+      var entry = findEntry(readMatch[1], parseInt(readMatch[2], 10));
+      if (entry){
+        active = 'article';
+        navKey = KIND_SECTION[entry.kind];
+        renderArticle(entry);
+      }
+    } else if (views[hash] && hash !== 'article'){
+      active = hash;
+      navKey = hash;
+    }
+    Object.keys(views).forEach(function(key){
+      views[key].hidden = key !== active;
+    });
+    navLinks.forEach(function(a){
+      if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    progress.hidden = active !== 'article';
+    if (active !== 'article') applySeo();
+    if (scroll) window.scrollTo(0, 0);
+    updateScrollUi();
+  }
+  window.addEventListener('hashchange', function(){ route(true); });
+
+  /* ——— reading progress + back to top ——— */
+  var toTop = document.getElementById('toTop');
+  function updateScrollUi(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    toTop.classList.toggle('show', y > 600);
+    if (!progress.hidden){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    }
+  }
+  window.addEventListener('scroll', updateScrollUi, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  applyLang('bn');
+  route(false);
+})();
+</script>
+</body>
+</html>
