@@ -9,13 +9,15 @@
    IMPORTANT: bump CACHE version on EVERY publish that changes
    index.html or other precached files, so installed apps purge
    the old cache and pick up the new version. */
-var CACHE = 'morsalin-sihab-v25';
+var CACHE = 'morsalin-sihab-v26';
 var PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './logo.svg',
+  './icon.svg'
 ];
 
 self.addEventListener('install', function (event) {
