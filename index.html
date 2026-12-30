@@ -15,7 +15,7 @@
 <meta name="description" id="metaDesc" content="মোরসালিন সিহাব — জ্ঞানের ছাত্র।" />
 <link rel="canonical" id="canonicalLink" href="https://morsalinsihab.github.io/" />
 <link rel="alternate" type="application/rss+xml" title="Morsalin Sihab — RSS" href="https://morsalinsihab.github.io/feed.xml" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://ioirzcbuttxjdmvzgunx.supabase.co wss://ioirzcbuttxjdmvzgunx.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://app.kit.com https://ioirzcbuttxjdmvzgunx.supabase.co wss://ioirzcbuttxjdmvzgunx.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob: https:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="author" content="Morsalin Sihab" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" id="ogType" content="website" />
@@ -2879,6 +2879,15 @@ function startSite(){
     if (btn) btn.disabled = true;
     sb.from('subscribers').insert({ email: email }).then(function(res){
       if (btn) btn.disabled = false;
+      if (!res.error || res.error.code === '23505'){
+        if (NEWSLETTER_FORM_ACTION){
+          var fd = new FormData();
+          fd.append('email_address', email);
+          fetch(NEWSLETTER_FORM_ACTION,
+            { method: 'POST', body: fd, mode: 'no-cors' })
+            .catch(function(){});
+        }
+      }
       if (!res.error){
         show(t('newsletterSoon'));
         input.value = '';
@@ -3154,6 +3163,12 @@ function startSite(){
      is_root()), অন্য admin-দের power profiles.permissions-এ। */
   var SUPABASE_URL = 'https://ioirzcbuttxjdmvzgunx.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QoN6fw5WZrXg7V3Zz289eA_ya-THF0y';
+  /* Newsletter provider (Kit) — EMPTY until account+form created and a
+     test send verified. When set to the form action from Kit embed HTML
+     (https://app.kit.com/forms/<id>/subscriptions), subscribe ALSO posts
+     email_address there; Supabase subscribers row stays the local record.
+     Do not change newsletter wording to promise email until then. */
+  var NEWSLETTER_FORM_ACTION = '';
   var SITE_URL = 'https://morsalinsihab.github.io/';
   var ROOT_EMAIL = 'morsalinsihab@gmail.com';
   var PERMS = ['publish', 'moderate_comments', 'read_messages', 'manage_admins'];
