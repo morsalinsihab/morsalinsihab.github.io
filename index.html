@@ -1094,6 +1094,48 @@
   .foot-in{padding:20px 0 22px}
   .foot-top{justify-content:flex-start}
   .copy{margin-top:14px;padding-top:14px}
+
+  /* ——— Stage 2 (2026-12-30): panel/modal phone overflow + stacking ———
+     Notification panel is moved to <body> by JS (bindNotifications) so
+     it escapes the sticky header stacking context (z-50) that trapped
+     it behind the bottom nav (100) / floating message button (110).
+     Phone: full-width sheet with 12px inline margins, never cut off.
+     RTL: inset-inline handles both directions. */
+  .notif-panel{position:fixed;top:var(--notif-top,72px);inset-inline-end:12px;
+    width:min(360px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+    max-height:min(70dvh,calc(100dvh - var(--notif-top,72px) - 24px));
+    overflow:auto;overscroll-behavior:contain;z-index:240}
+  @media (max-width:768px){
+    .notif-panel{inset-inline:12px;width:auto;max-width:calc(100vw - 24px);
+      max-height:calc(100dvh - var(--notif-top,72px) - 84px)}
+  }
+  .lang-menu{max-width:calc(100vw - 24px);
+    max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
+  .chat-attach-menu{max-width:calc(100vw - 28px);
+    max-height:calc(100dvh - 180px);overflow:auto;z-index:20}
+  .modal-overlay{z-index:260;padding:12px}
+  .modal{max-width:min(460px,calc(100vw - 24px));
+    max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+  #messageModal .modal{max-width:min(680px,calc(100vw - 24px))}
+  @media (max-width:640px){
+    #messageModal{padding:0}
+    #messageModal .modal{width:100%;max-width:100vw;height:100dvh;
+      max-height:100dvh;border-radius:0}
+    .modal{padding:20px 16px}
+  }
+  @media (min-width:1024px){
+    #messageModal .modal{width:min(460px,100vw);max-width:460px}
+  }
+  .chat-lightbox{z-index:320;padding:12px}
+  .chat-lightbox img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  .toast{z-index:300;max-width:100vw}
+  .toast span{max-width:calc(100vw - 32px);overflow-wrap:anywhere}
+  .admin-card{overflow-wrap:anywhere}
+  .admin-card img.msg-img{max-width:min(280px,100%)}
+  .chat-img-btn,.chat-img{max-width:min(260px,72vw)}
+  .convo-search{flex:1 1 160px;min-width:0}
+  .profile-photo-edit,.about-photo-edit{max-width:100%}
+  .saved-item a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -2882,7 +2924,15 @@ function startSite(){
     langMenu.hidden = !open;
     langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-  langToggle.addEventListener('click', function(){ setLangMenu(langMenu.hidden); });
+  langToggle.addEventListener('click', function(){
+    var np = document.getElementById('notifPanel');
+    if (np && !np.hidden){
+      np.hidden = true;
+      var nb = document.getElementById('notifBtn');
+      if (nb) nb.setAttribute('aria-expanded', 'false');
+    }
+    setLangMenu(langMenu.hidden);
+  });
   document.addEventListener('click', function(event){
     if (!langMenu.hidden && !langSwitch.contains(event.target)) setLangMenu(false);
   });
@@ -3325,6 +3375,126 @@ function startSite(){
       return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
     } catch (e) { return ''; }
   }
+  /* ——— Stage 2: private message images ———
+     New message images upload to the PRIVATE bucket message-private
+     (path uid/...) and image_url stores "private:<path>". Until the
+     Stage 2 SQL has run (bucket may not exist), upload falls back to
+     the old public bucket + public URL so chat never breaks. Display:
+     extract the storage path (private marker, bare path, or old
+     message-images public URL), try a signed URL from the private
+     bucket first, then fall back to the old public URL (pre-SQL) /
+     public-bucket signed URL. Avatar/post/profile images stay public
+     bucket URLs and never pass through here. */
+  var signedImageCache = {};
+  function messageImageInfo(value){
+    if (!value) return null;
+    var raw = String(value).trim();
+    if (!raw) return null;
+    if (raw.indexOf('private:') === 0)
+      return { bucket:'message-private', path:raw.slice(8), fallback:'' };
+    var m = raw.match(/\/storage\/v1\/object\/(?:public|sign|authenticated)\/(message-private|message-images)\/([^?#]+)/);
+    if (m){
+      var path = m[2];
+      try { path = decodeURIComponent(path); } catch (e) {}
+      return { bucket:m[1], path:path,
+        fallback: m[1] === 'message-images' ? safeHttpUrl(raw) : '' };
+    }
+    if (!/^https?:\/\//i.test(raw) && raw.indexOf('/') > 0)
+      return { bucket:'message-private', path:raw, fallback:'' };
+    var ext = safeHttpUrl(raw);
+    return ext ? { bucket:'', path:'', fallback:ext } : null;
+  }
+  function resolveMessageImage(value, apply){
+    var info = messageImageInfo(value);
+    if (!info || !info.path){
+      if (info && info.fallback) apply(info.fallback);
+      return;
+    }
+    var key = info.bucket + '/' + info.path;
+    var cached = signedImageCache[key];
+    if (cached && cached.exp > Date.now() + 60000){
+      apply(cached.url); return;
+    }
+    if (!sb || !sb.storage){
+      if (info.fallback) apply(info.fallback);
+      return;
+    }
+    function signed(bucket){
+      return sb.storage.from(bucket)
+        .createSignedUrl(info.path, 3600)
+        .then(function(res){
+          var url = res && res.data ? res.data.signedUrl : '';
+          if (res && res.error) url = '';
+          return url || '';
+        }).catch(function(){ return ''; });
+    }
+    signed('message-private').then(function(url){
+      if (url){
+        signedImageCache[key] = { url:url, exp:Date.now() + 3600000 };
+        apply(url); return null;
+      }
+      if (info.fallback){ apply(info.fallback); return null; }
+      return signed('message-images').then(function(url2){
+        if (url2){
+          signedImageCache[key] = { url:url2, exp:Date.now() + 3600000 };
+          apply(url2); return;
+        }
+        try {
+          var pub = sb.storage.from('message-images')
+            .getPublicUrl(info.path);
+          if (pub && pub.data && pub.data.publicUrl)
+            apply(pub.data.publicUrl);
+        } catch (e) {}
+      });
+    }).catch(function(){
+      if (info.fallback) apply(info.fallback);
+    });
+  }
+  function setMessageImage(img, value, onUrl){
+    resolveMessageImage(value, function(url){
+      if (!url) return;
+      img.src = url;
+      if (onUrl) onUrl(url);
+    });
+  }
+  function uploadMessageImage(file, path, done){
+    sb.storage.from('message-private')
+      .upload(path, file, { contentType:file.type, upsert:false })
+      .then(function(res){
+        if (!res.error){ done(null, 'private:' + path); return; }
+        throw res.error;
+      }).catch(function(){
+        /* Pre-SQL fallback: private bucket missing -> old public
+           bucket, exactly as before Stage 2. */
+        sb.storage.from('message-images')
+          .upload(path, file, { contentType:file.type, upsert:false })
+          .then(function(res2){
+            if (res2.error){ done(res2.error); return; }
+            var pub = sb.storage.from('message-images')
+              .getPublicUrl(path);
+            var url = pub && pub.data ? pub.data.publicUrl : '';
+            if (!url){ done(new Error('upload')); return; }
+            done(null, url);
+          }).catch(done);
+      });
+  }
+  /* Own public-bucket file cleanup (avatar/profile replace or
+     remove): best-effort only, never blocks saving. Works once the
+     Stage 2 delete-own storage policy exists; silently no-ops
+     before that. */
+  function deleteOwnPublicImage(url){
+    try {
+      if (!sb || !currentUser || !url) return;
+      var info = messageImageInfo(url);
+      if (!info || info.bucket !== 'message-images' || !info.path) return;
+      if (info.path.split('/')[0] !== currentUser.id) return;
+      sb.storage.from('message-images').remove([info.path])
+        .then(function(){}).catch(function(){});
+    } catch (e) {}
+  }
+  function uploadFileTooBig(file){
+    return !file || file.size > 10 * 1024 * 1024;
+  }
   function fmtTime(iso){
     try {
       return new Intl.DateTimeFormat(LOCALES[currentLang],
@@ -3455,13 +3625,12 @@ function startSite(){
       p.appendChild(a);
       card.appendChild(p);
     }
-    var imgUrl = safeHttpUrl(m.image_url);
-    if (imgUrl){
+    if (m.image_url && messageImageInfo(m.image_url)){
       var img = document.createElement('img');
       img.className = 'msg-img';
-      img.src = imgUrl;
       img.alt = '';
       img.loading = 'lazy';
+      setMessageImage(img, m.image_url);
       card.appendChild(img);
     }
     var repliesBox = el('div', 'replies');
@@ -3740,19 +3909,21 @@ function startSite(){
       a.appendChild(main);
       bubble.appendChild(a);
     }
-    var imgUrl = safeHttpUrl(item.image);
-    if (imgUrl){
+    if (item.image && messageImageInfo(item.image)){
       var imgBtn = el('button', 'chat-img-btn');
       imgBtn.type = 'button';
       imgBtn.setAttribute('aria-label', at('viewImage'));
       var img = document.createElement('img');
       img.className = 'chat-img';
-      img.src = imgUrl;
       img.alt = '';
       img.loading = 'lazy';
+      var resolvedImgUrl = '';
+      setMessageImage(img, item.image, function(url){
+        resolvedImgUrl = url;
+      });
       imgBtn.appendChild(img);
       imgBtn.addEventListener('click', function(){
-        openChatLightbox(imgUrl);
+        if (resolvedImgUrl) openChatLightbox(resolvedImgUrl);
       });
       bubble.appendChild(imgBtn);
     }
@@ -4024,6 +4195,8 @@ function startSite(){
     openModal(function(){ return at('myProfile'); }, function(modal, close){
       var form = el('form', '');
       var removePhoto = false;
+      var profileOldAvatar = currentProfile &&
+        currentProfile.avatar_url || '';
       var photoEdit = el('div', 'profile-photo-edit');
       var previewSlot = el('span', '');
       function paintPreview(url){
@@ -4092,7 +4265,7 @@ function startSite(){
       fileIn.addEventListener('change', function(){
         var file = fileIn.files && fileIn.files[0];
         if (!file) return;
-        if (!isPhotoFile(file)){
+        if (!isPhotoFile(file) || uploadFileTooBig(file)){
           fileIn.value = '';
           fail(at('aboutPhotoBadFormat'));
           return;
@@ -4115,6 +4288,9 @@ function startSite(){
         paintPreview(googleAvatarUrl(currentUser));
       });
       function finish(payload, partial){
+        if (profileOldAvatar &&
+            payload.avatar_url !== profileOldAvatar)
+          deleteOwnPublicImage(profileOldAvatar);
         currentProfile = Object.assign({}, currentProfile || {},
           { id: currentUser.id, email: currentUser.email }, payload);
         PUBLIC_PROFILES[currentUser.id] = {
@@ -4446,10 +4622,20 @@ function startSite(){
     });
     document.getElementById('messageClose').addEventListener('click', closeMessage);
     document.getElementById('msgFab').addEventListener('click', openMessagesFromFab);
-    document.getElementById('chatAttachBtn').addEventListener('click', function(){
+    document.getElementById('chatAttachBtn').addEventListener('click', function(event){
+      event.stopPropagation();
       var menu = document.getElementById('chatAttachMenu');
       menu.hidden = !menu.hidden;
       this.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+    });
+    document.addEventListener('click', function(event){
+      var menu = document.getElementById('chatAttachMenu');
+      var attachBtn = document.getElementById('chatAttachBtn');
+      if (menu && !menu.hidden && !menu.contains(event.target) &&
+          event.target !== attachBtn && !attachBtn.contains(event.target)){
+        menu.hidden = true;
+        attachBtn.setAttribute('aria-expanded', 'false');
+      }
     });
     document.getElementById('attachImageBtn').addEventListener('click', function(){
       document.getElementById('chatAttachMenu').hidden = true;
@@ -4463,7 +4649,7 @@ function startSite(){
     document.getElementById('messageImage').addEventListener('change', function(){
       var file = this.files && this.files[0];
       if (!file){ updateChatSendState(); return; }
-      if (!isPhotoFile(file)){
+      if (!isPhotoFile(file) || uploadFileTooBig(file)){
         showMsg('messageMsg', at('badImage'), true);
         this.value = '';
         chatUploadFile = null;
@@ -4549,6 +4735,13 @@ function startSite(){
       if (event.key === 'Escape'){
         if (!document.getElementById('chatLightbox').hidden){
           closeChatLightbox();
+          return;
+        }
+        var attachMenu = document.getElementById('chatAttachMenu');
+        if (attachMenu && !attachMenu.hidden){
+          attachMenu.hidden = true;
+          document.getElementById('chatAttachBtn')
+            .setAttribute('aria-expanded', 'false');
           return;
         }
         document.getElementById('authModal').hidden = true;
@@ -4693,16 +4886,15 @@ function startSite(){
            'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
       var path = currentUser.id + '/' + Date.now() + '-' +
         Math.random().toString(36).slice(2, 9) + '.' + ext;
-      sb.storage.from('message-images').upload(path, file, { contentType: file.type })
-        .then(function(res){
-          if (res.error){ busy(form, false); showMsg('messageMsg', friendlyError(res.error), true); updateChatSendState(); return; }
-          var pub = sb.storage.from('message-images').getPublicUrl(path);
-          insert(pub && pub.data ? pub.data.publicUrl : '');
-        }).catch(function(err){
+      uploadMessageImage(file, path, function(uerr, imageUrl){
+        if (uerr){
           busy(form, false);
-          showMsg('messageMsg', friendlyError(err), true);
+          showMsg('messageMsg', friendlyError(uerr), true);
           updateChatSendState();
-        });
+          return;
+        }
+        insert(imageUrl);
+      });
     });
   }
 
@@ -5538,6 +5730,9 @@ function startSite(){
      JPEG বানানো হয় — upload ছোট ও দ্রুত হয়। Decode ব্যর্থ হলে
      (যেমন কিছু HEIC) ছোট JPG/PNG হলে মূল file-ই যাবে, নইলে error। */
   function processAboutPhoto(file, done){
+    if (!isPhotoFile(file) || uploadFileTooBig(file)){
+      done(new Error('format')); return;
+    }
     function fallback(){
       if (file.size <= 5 * 1024 * 1024 &&
           /^image\/(jpeg|png|webp|gif)$/.test(file.type || ''))
@@ -5606,7 +5801,7 @@ function startSite(){
       fileIn.addEventListener('change', function(){
         var file = fileIn.files && fileIn.files[0];
         if (!file) return;
-        if (!isPhotoFile(file)){
+        if (!isPhotoFile(file) || uploadFileTooBig(file)){
           fileIn.value = '';
           msg.textContent = at('aboutPhotoBadFormat');
           msg.className = 'form-msg error';
@@ -5686,6 +5881,8 @@ function startSite(){
           query.then(function(res){
             if (res.error){ fail(friendlyError(res.error)); return; }
             btn.disabled = false;
+            if (row && row.cover_url && row.cover_url !== photo)
+              deleteOwnPublicImage(row.cover_url);
             PROFILE_ROW = Object.assign({}, row || {}, payload);
             renderAbout();
             showToast(row ? at('updated') : at('saved'));
@@ -5701,7 +5898,7 @@ function startSite(){
         if (file){
           /* বাছা ছবি থাকলে সেটাই প্রাধান্য পায়: আগে ছোট করে
              upload, সফল হলেই save — ব্যর্থ হলে কিছুই save হয় না */
-          if (!isPhotoFile(file)){
+          if (!isPhotoFile(file) || uploadFileTooBig(file)){
             fail(at('aboutPhotoBadFormat'));
             return;
           }
@@ -5746,7 +5943,9 @@ function startSite(){
 
   function uploadPostImage(file, done){
     if (!sb || !currentUser){ done(new Error('login')); return; }
-    if (!isPhotoFile(file)){ done(new Error('format')); return; }
+    if (!isPhotoFile(file) || uploadFileTooBig(file)){
+      done(new Error('format')); return;
+    }
     processAboutPhoto(file, function(perr, blob, ctype, ext){
       if (perr){ done(perr); return; }
       var path = currentUser.id + '/post-' + Date.now() + '-' +
@@ -7701,16 +7900,17 @@ function startSite(){
         return reg.pushManager.getSubscription().then(function(sub){
           if (sub){
             var endpoint = sub.endpoint;
-            var deleteJob = sb
-              ? sb.from('push_subscriptions').delete()
+            /* Browser unsubscribe ALWAYS happens; the DB delete is
+               best-effort (Stage 2 policy only lets the owning
+               logged-in user delete, anon rows are cleaned by the
+               edge function on 410). */
+            return sub.unsubscribe().catch(function(){}).then(function(){
+              paint(null);
+              if (sb){
+                sb.from('push_subscriptions').delete()
                   .eq('endpoint', endpoint)
-              : Promise.resolve({ error: null });
-            return deleteJob.then(function(res){
-              return sub.unsubscribe().then(function(){
-                paint(null);
-                if (res && res.error)
-                  note.textContent = friendlyError(res.error);
-              });
+                  .then(function(){}).catch(function(){});
+              }
             });
           }
           return Notification.requestPermission().then(function(perm){
@@ -7745,21 +7945,48 @@ function startSite(){
     });
     return box;
   }
+  function positionNotifPanel(){
+    var panel = document.getElementById('notifPanel');
+    var header = document.querySelector('header.top');
+    if (!panel || !header) return;
+    var bottom = header.getBoundingClientRect().bottom;
+    var top = Math.max(8, Math.round(bottom) + 8);
+    panel.style.setProperty('--notif-top', top + 'px');
+  }
   function bindNotifications(){
     var btn = document.getElementById('notifBtn');
     var panel = document.getElementById('notifPanel');
     if (!btn || !panel || btn.dataset.bound) return;
     btn.dataset.bound = '1';
+    /* Escape the sticky header stacking context (z-50): as a header
+       child the panel rendered behind bottom nav / floating button
+       no matter its own z-index. As a body child with z-240 it sits
+       above header, search, floating button and bottom nav. */
+    if (panel.parentNode !== document.body)
+      document.body.appendChild(panel);
     btn.setAttribute('aria-label', at('notifications'));
     btn.addEventListener('click', function(event){
       event.stopPropagation();
       var open = panel.hidden;
+      if (open){
+        var lm = document.getElementById('langMenu');
+        if (lm) lm.hidden = true;
+        var lt = document.getElementById('langToggle');
+        if (lt) lt.setAttribute('aria-expanded', 'false');
+        positionNotifPanel();
+      }
       panel.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open){
         renderNotifPanel();
         refreshNotifications();
       }
+    });
+    window.addEventListener('resize', function(){
+      if (!panel.hidden) positionNotifPanel();
+    });
+    window.addEventListener('orientationchange', function(){
+      if (!panel.hidden) positionNotifPanel();
     });
     document.addEventListener('click', function(event){
       if (!panel.hidden && !panel.contains(event.target) &&
