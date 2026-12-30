@@ -23,13 +23,13 @@
 <meta property="og:title" id="ogTitle" content="Morsalin Sihab | মোরসালিন সিহাব" />
 <meta property="og:description" id="ogDesc" content="মোরসালিন সিহাব — জ্ঞানের ছাত্র।" />
 <meta property="og:url" id="ogUrl" content="https://morsalinsihab.github.io/" />
-<meta property="og:image" id="ogImage" content="https://morsalinsihab.github.io/og.png" />
+<meta property="og:image" id="ogImage" content="https://morsalinsihab.github.io/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" id="ogImageAlt" content="Morsalin Sihab — Student of knowledge" />
 <meta property="og:locale" id="ogLocale" content="bn_BD" />
 <meta name="twitter:card" id="twCard" content="summary_large_image" />
-<meta name="twitter:image" id="twImage" content="https://morsalinsihab.github.io/og.png" />
+<meta name="twitter:image" id="twImage" content="https://morsalinsihab.github.io/og.png?v=2" />
 <meta name="twitter:title" id="twTitle" content="Morsalin Sihab | মোরসালিন সিহাব" />
 <meta name="twitter:description" id="twDesc" content="মোরসালিন সিহাব — জ্ঞানের ছাত্র।" />
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -2853,7 +2853,7 @@ function startSite(){
     var ogImg = coverSrc
       ? (coverSrc.indexOf('http') === 0 ? coverSrc
          : location.origin + '/' + coverSrc.replace(/^\//, ''))
-      : SITE_URL + 'og.png';
+      : SITE_URL + 'og.png?v=2';
     setMeta('og:image', ogImg);
     setMeta('og:image:alt',
       coverSrc ? mediaAlt(coverOf(item), item, entry.title)
@@ -3060,9 +3060,9 @@ function startSite(){
     });
     document.getElementById('ogLocale').setAttribute('content', OG_LOCALES[currentLang]);
     document.getElementById('ogType').setAttribute('content', 'website');
-    setMeta('og:image', SITE_URL + 'og.png');
+    setMeta('og:image', SITE_URL + 'og.png?v=2');
     setMeta('og:image:alt', 'Morsalin Sihab — Student of knowledge');
-    setMeta('twitter:image', SITE_URL + 'og.png', true);
+    setMeta('twitter:image', SITE_URL + 'og.png?v=2', true);
     setMeta('og:url', SITE_URL);
     var canon = document.getElementById('canonicalLink');
     if (canon) canon.setAttribute('href', SITE_URL);
