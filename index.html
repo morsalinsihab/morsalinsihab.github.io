@@ -25,7 +25,7 @@
 <meta name="twitter:description" id="twDesc" content="Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি।" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23020c1e'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%238fc1f2' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23cfe5fc' text-anchor='middle' letter-spacing='1'%3EMS%3C/text%3E%3C/svg%3E" />
 <title>Morsalin Sihab | মোরসালিন সিহাব</title>
-<script>try{var _t=window.localStorage.getItem('ms-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<script>try{var _t=window.localStorage.getItem('ms-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);var _l=window.localStorage.getItem('ms-lang');if(_l==='bn'||_l==='en'||_l==='ar'||_l==='ur'){document.documentElement.setAttribute('lang',_l);document.documentElement.setAttribute('dir',(_l==='ar'||_l==='ur')?'rtl':'ltr');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -373,6 +373,9 @@
     padding:8px 20px;font-size:15.5px;font-weight:600;color:var(--soft-ink);text-decoration:none;
   }
   .article-ext a:hover{background:var(--soft)}
+  .translation-note{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13.5px;line-height:1.65;margin:26px 0 0;padding:10px 14px;background:var(--soft);border:1px solid var(--soft-line);border-inline-start:3px solid var(--soft-ink);border-radius:10px;text-align:start}
+  .translation-note .ui-icon{margin:3px 0 0;flex:none;color:var(--soft-ink)}
+  .about-note,.now-note{max-width:680px;margin-inline:auto}
   .share-row{
     display:flex;flex-wrap:wrap;gap:10px;align-items:center;
     margin-top:38px;padding-top:22px;border-top:1px solid var(--line);
@@ -1005,8 +1008,8 @@
       <a href="#about" data-nav="about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg><span data-i18n="about">পরিচিতি</span></a>
     </nav>
     <div class="notif-wrap">
-      <button class="icon-btn" id="notifBtn" type="button" aria-label="বিজ্ঞপ্তি" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="notif-badge" id="notifBadge" hidden></span></button>
-      <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="বিজ্ঞপ্তি"></div>
+      <button class="icon-btn" id="notifBtn" type="button" aria-label="বিজ্ঞপ্তি" data-i18n-aria="notifications" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="notif-badge" id="notifBadge" hidden></span></button>
+      <div class="notif-panel" id="notifPanel" hidden role="dialog" aria-label="বিজ্ঞপ্তি" data-i18n-aria="notifications"></div>
     </div>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="থিম বদলান" data-i18n-aria="theme">◐</button>
     <!-- ভাষা বদল: header-এর কোণে dark/light বাটনের পাশে ছোট হালকা অপশন;
@@ -1099,12 +1102,14 @@
         <h3 class="about-name" id="aboutName" hidden></h3>
         <p class="about-bio" id="aboutBio">মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।</p>
         <div class="about-body" id="aboutBody" hidden></div>
+        <div id="aboutNote"></div>
       </div>
       <section class="now-sec" id="nowSec" hidden>
         <h3 id="nowTitle">এখন</h3>
         <p class="now-updated" id="nowUpdated" hidden></p>
         <div class="admin-bar" id="nowAdminBar"></div>
         <div class="now-body article-body" id="nowBody"></div>
+        <div id="nowNote"></div>
       </section>
     </section>
   </div>
@@ -1122,12 +1127,12 @@
 
 
   <!-- newsletter: subscribers table-এ email জমা হয় -->
-  <section class="wrap newsletter" aria-label="Newsletter">
+  <section class="wrap newsletter" aria-label="নতুন লেখা পেতে সাবস্ক্রাইব করুন" data-i18n-aria="newsletterTitle">
     <div class="newsletter-box">
       <h2 data-i18n="newsletterTitle">নতুন লেখা পেতে সাবস্ক্রাইব করুন</h2>
       <p data-i18n="newsletterText">নতুন লেখা ও রিভিউ প্রকাশিত হলে email-এ জানতে পারবেন।</p>
       <form class="newsletter-form" id="newsletterForm">
-        <input type="email" id="newsletterEmail" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" autocomplete="email" />
+        <input type="email" id="newsletterEmail" data-i18n-ph="emailPlaceholder" placeholder="আপনার email" aria-label="Email" data-i18n-aria="email" autocomplete="email" />
         <button type="submit" data-i18n="subscribe">সাবস্ক্রাইব</button>
       </form>
       <p class="newsletter-note" data-i18n="newsletterNote">নতুন লেখা প্রকাশিত হলেই email-এ জানানো হবে।</p>
@@ -1138,7 +1143,7 @@
 
 <div class="modal-overlay" id="authModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button type="button" class="modal-close" id="authClose" aria-label="Close">✕</button>
+    <button type="button" class="modal-close" id="authClose" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
     <h2 id="authTitle">Login</h2>
     <div class="auth-tabs" id="authTabs">
       <button type="button" data-auth-tab="signin" aria-pressed="true"></button>
@@ -1177,7 +1182,7 @@
         <h2 id="messageTitle">Message Morsalin Sihab</h2>
         <p class="chat-head-status" data-at="chatStatus"></p>
       </div>
-      <button type="button" class="modal-close" id="messageClose" aria-label="Close">✕</button>
+      <button type="button" class="modal-close" id="messageClose" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
     </div>
     <div class="chat-wrap">
       <div class="chat-thread" id="chatThread" aria-live="polite"></div>
@@ -1191,22 +1196,22 @@
         <button type="button" id="attachLinkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg><span data-at="attachLink"></span></button>
       </div>
       <div class="chat-chip-row" id="chatImgChipRow" hidden>
-        <span class="chat-img-chip"><img id="chatImgChipThumb" alt=""><span class="chat-chip-name" id="chatImgChipName"></span><button type="button" class="chat-chip-remove" id="chatImgChipRemove" aria-label="Remove">✕</button></span>
+        <span class="chat-img-chip"><img id="chatImgChipThumb" alt=""><span class="chat-chip-name" id="chatImgChipName"></span><button type="button" class="chat-chip-remove" id="chatImgChipRemove" aria-label="সরান" data-at-aria="removeAttach">✕</button></span>
       </div>
       <div class="chat-chip-row" id="chatLinkRow" hidden>
-        <div class="chat-link-row"><input type="url" id="messageLink" placeholder="https://…"><button type="button" class="chat-chip-remove" id="chatLinkRemove" aria-label="Remove">✕</button></div>
+        <div class="chat-link-row"><input type="url" id="messageLink" placeholder="https://…"><button type="button" class="chat-chip-remove" id="chatLinkRemove" aria-label="সরান" data-at-aria="removeAttach">✕</button></div>
       </div>
       <input type="file" id="messageImage" accept="image/*" hidden>
       <div class="chat-input-row">
-        <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Attach" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
+        <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Link / ছবি যোগ করুন" data-at-aria="attach" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
         <textarea id="messageBody" maxlength="4000" rows="1"></textarea>
-        <button type="submit" class="chat-send" id="chatSendBtn" disabled aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z"/></svg></button>
+        <button type="submit" class="chat-send" id="chatSendBtn" disabled aria-label="পাঠান" data-at-aria="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z"/></svg></button>
       </div>
     </form>
   </div>
 </div>
 <div class="chat-lightbox" id="chatLightbox" hidden role="dialog" aria-modal="true">
-  <button type="button" class="chat-lightbox-close" id="chatLightboxClose" aria-label="Close">✕</button>
+  <button type="button" class="chat-lightbox-close" id="chatLightboxClose" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
   <img id="chatLightboxImg" alt="">
 </div>
 
@@ -1217,7 +1222,7 @@
         <div class="foot-brand">Morsalin Sihab <span>· মোরসালিন সিহাব</span></div>
         <p class="foot-tag" data-i18n="tagline">লেখা · চিন্তা · জ্ঞানচর্চা</p>
       </div>
-      <nav class="foot" aria-label="Footer">
+      <nav class="foot" aria-label="ফুটার নেভিগেশন" data-i18n-aria="footerNav">
         <a href="#feed" data-i18n="feed">ফিড</a>
         <a href="#writing" data-i18n="writing">লেখাসমূহ</a>
         <a href="#work" data-i18n="work">কাজ</a>
@@ -1319,7 +1324,7 @@
       catThought:'চিন্তা ও সমাজ', catDeen:'দ্বীন ও দাওয়াহ', catScience:'বিজ্ঞান', catBooks:'বই ও পাঠ',
       tagline:'লেখা · চিন্তা · জ্ঞানচর্চা', readMinutes:'{n} মিনিটে পড়ুন',
       theme:'থিম বদলান', mainNav:'প্রধান নেভিগেশন', categories:'লেখার বিভাগ',
-      changeLanguage:'ভাষা বদলান', brandAbout:'Morsalin Sihab — পরিচিতি',
+      changeLanguage:'ভাষা বদলান', brandAbout:'মোরসালিন সিহাব — পরিচিতি',
       search:'খুঁজুন', searchPlaceholder:'লেখা, বই, কাজ খুঁজুন…',
       searchHint:'শিরোনাম, বিষয় বা ট্যাগ লিখে খুঁজুন।',
       noResults:'কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।',
@@ -1331,7 +1336,10 @@
       emailPlaceholder:'আপনার email', subscribe:'সাবস্ক্রাইব',
       newsletterNote:'নতুন লেখা প্রকাশিত হলেই email-এ জানানো হবে।',
       newsletterSoon:'ধন্যবাদ! সাবস্ক্রিপশন সম্পন্ন হয়েছে।',
-      rights:'সর্বস্বত্ব সংরক্ষিত', backToTop:'উপরে যান',
+      rights:'সর্বস্বত্ব সংরক্ষিত', backToTop:'উপরে যান', notifications:'বিজ্ঞপ্তি',
+      footerNav:'ফুটার নেভিগেশন', email:'Email',
+      aiTranslatedNote:'এই লেখাটি AI দ্বারা ভাষান্তর করা হয়েছে। মূল লেখা: {lang}।',
+      originalOnlyNote:'এই লেখাটির মূল ভাষা: {lang}। এই ভাষায় অনুবাদ এখনো যোগ হয়নি।',
       seoTitle:'Morsalin Sihab | মোরসালিন সিহাব',
       seoDesc:'Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি। লেখা · চিন্তা · জ্ঞানচর্চা।' },
     en: { feed:'Feed', writing:'Writings', work:'Work', reviews:'Book Reviews', about:'About',
@@ -1351,7 +1359,10 @@
       emailPlaceholder:'Your email', subscribe:'Subscribe',
       newsletterNote:'You will be emailed when new writings are published.',
       newsletterSoon:'Thank you! You are subscribed.',
-      rights:'All rights reserved', backToTop:'Back to top',
+      rights:'All rights reserved', backToTop:'Back to top', notifications:'Notifications',
+      footerNav:'Footer navigation', email:'Email',
+      aiTranslatedNote:'This text was translated by AI. Original language: {lang}.',
+      originalOnlyNote:'Original language: {lang}. A translation in this language has not been added yet.',
       seoTitle:'Morsalin Sihab — Writing, Thought & Knowledge',
       seoDesc:'Morsalin Sihab — feed, writings, work, book reviews and about. Writing · Thought · Knowledge.' },
     ur: { feed:'فیڈ', writing:'تحریریں', work:'کام', reviews:'کتابوں کے جائزے', about:'تعارف',
@@ -1359,7 +1370,7 @@
       catThought:'فکر اور معاشرہ', catDeen:'دین اور دعوت', catScience:'سائنس', catBooks:'کتاب اور مطالعہ',
       tagline:'تحریر · فکر · علم', readMinutes:'{n} منٹ میں پڑھیں',
       theme:'تھیم بدلیں', mainNav:'مرکزی نیویگیشن', categories:'تحریروں کی اقسام',
-      changeLanguage:'زبان بدلیں', brandAbout:'Morsalin Sihab — تعارف',
+      changeLanguage:'زبان بدلیں', brandAbout:'مورسالین شہاب — تعارف',
       search:'تلاش کریں', searchPlaceholder:'تحریریں، کتابیں، کام تلاش کریں…',
       searchHint:'عنوان، موضوع یا ٹیگ سے تلاش کریں۔',
       noResults:'کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں۔',
@@ -1371,15 +1382,18 @@
       emailPlaceholder:'آپ کا ای میل', subscribe:'سبسکرائب کریں',
       newsletterNote:'نئی تحریر شائع ہوتے ہی ای میل پر اطلاع ملے گی۔',
       newsletterSoon:'شکریہ! آپ کی سبسکرپشن مکمل ہو گئی۔',
-      rights:'جملہ حقوق محفوظ ہیں', backToTop:'اوپر جائیں',
-      seoTitle:'Morsalin Sihab — تحریر، فکر اور علم',
-      seoDesc:'Morsalin Sihab — فیڈ، تحریریں، کام، کتابوں کے جائزے اور تعارف۔ تحریر · فکر · علم۔' },
+      rights:'جملہ حقوق محفوظ ہیں', backToTop:'اوپر جائیں', notifications:'اطلاعات',
+      footerNav:'فوٹر نیویگیشن', email:'ای میل',
+      aiTranslatedNote:'یہ تحریر AI کے ذریعے ترجمہ کی گئی ہے۔ اصل زبان: {lang}۔',
+      originalOnlyNote:'اصل زبان: {lang}۔ اس زبان میں ترجمہ ابھی شامل نہیں ہوا۔',
+      seoTitle:'مورسالین شہاب — تحریر، فکر اور علم',
+      seoDesc:'مورسالین شہاب — فیڈ، تحریریں، کام، کتابوں کے جائزے اور تعارف۔ تحریر · فکر · علم۔' },
     ar: { feed:'الخلاصة', writing:'الكتابات', work:'الأعمال', reviews:'مراجعات الكتب', about:'نبذة',
       workHeading:'الأعمال والمشاريع', details:'التفاصيل', post:'منشور', writingOne:'كتابة', rating:'التقييم',
       catThought:'الفكر والمجتمع', catDeen:'الدين والدعوة', catScience:'العلم', catBooks:'الكتب والقراءة',
       tagline:'الكتابة · الفكر · المعرفة', readMinutes:'يُقرأ في {n} دقائق',
       theme:'تغيير المظهر', mainNav:'التنقل الرئيسي', categories:'فئات الكتابات',
-      changeLanguage:'تغيير اللغة', brandAbout:'Morsalin Sihab — نبذة',
+      changeLanguage:'تغيير اللغة', brandAbout:'مرسلن سحاب — نبذة',
       search:'ابحث', searchPlaceholder:'ابحث في الكتابات والكتب والأعمال…',
       searchHint:'ابحث بالعنوان أو الموضوع أو الوسم.',
       noResults:'لم يتم العثور على شيء. جرّب كلمة أخرى.',
@@ -1391,9 +1405,12 @@
       emailPlaceholder:'بريدك الإلكتروني', subscribe:'اشترك',
       newsletterNote:'سيصلك بريد عند نشر كتابات جديدة.',
       newsletterSoon:'شكرًا! تم اشتراكك.',
-      rights:'جميع الحقوق محفوظة', backToTop:'العودة إلى الأعلى',
-      seoTitle:'Morsalin Sihab — الكتابة والفكر والمعرفة',
-      seoDesc:'Morsalin Sihab — الخلاصة والكتابات والأعمال ومراجعات الكتب ونبذة. الكتابة · الفكر · المعرفة.' }
+      rights:'جميع الحقوق محفوظة', backToTop:'العودة إلى الأعلى', notifications:'الإشعارات',
+      footerNav:'تنقل التذييل', email:'البريد الإلكتروني',
+      aiTranslatedNote:'تُرجِم هذا النص بواسطة الذكاء الاصطناعي. اللغة الأصلية: {lang}.',
+      originalOnlyNote:'اللغة الأصلية: {lang}. لم تُضف ترجمة بهذه اللغة بعد.',
+      seoTitle:'مرسلن سحاب — الكتابة والفكر والمعرفة',
+      seoDesc:'مرسلن سحاب — الخلاصة والكتابات والأعمال ومراجعات الكتب ونبذة. الكتابة · الفكر · المعرفة.' }
   };
   var CATEGORY_KEYS = {
     'চিন্তা ও সমাজ':'catThought', 'দ্বীন ও দাওয়াহ':'catDeen',
@@ -1463,6 +1480,57 @@
     el.setAttribute('lang', entry.lang);
     el.setAttribute('dir', langDir(entry.lang));
     return entry;
+  }
+  var LANG_NAMES = {
+    bn:{ bn:'বাংলা', en:'ইংরেজি', ar:'আরবি', ur:'উর্দু' },
+    en:{ bn:'Bengali', en:'English', ar:'Arabic', ur:'Urdu' },
+    ar:{ bn:'البنغالية', en:'الإنجليزية', ar:'العربية', ur:'الأردية' },
+    ur:{ bn:'بنگلہ', en:'انگریزی', ar:'عربی', ur:'اردو' }
+  };
+  function validLang(l){ return l==='bn'||l==='en'||l==='ar'||l==='ur'; }
+  /* content-এর মূল ভাষা: explicit marker থাকলে সেটাই; নইলে বাংলা
+     থাকলে বাংলা (তিনি বাংলায় পোস্ট করেন, Muse অনুবাদ যোগ করে);
+     নইলে প্রথম যে ভাষা আছে। */
+  function originalLangOf(marker, fields){
+    if (validLang(marker)) return marker;
+    var present = {};
+    (fields || []).forEach(function(value){
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+      ['bn','en','ar','ur'].forEach(function(l){
+        var v = value[l];
+        if (Array.isArray(v)) v = v.join(' ');
+        if (v != null && String(v).trim() !== '') present[l] = true;
+      });
+    });
+    if (present.bn) return 'bn';
+    var order = ['en','ar','ur'];
+    for (var i = 0; i < order.length; i++)
+      if (present[order[i]]) return order[i];
+    return 'bn';
+  }
+  function rowOriginalMarker(row){
+    var tg = row && row.tags;
+    if (tg && typeof tg === 'object' && !Array.isArray(tg))
+      return tg.original_lang || tg.originalLang || null;
+    return null;
+  }
+  /* ভাষান্তর নোট (তাঁর নির্দেশ 2026-12-30): মূল ভাষা ছাড়া অন্য
+     ভাষায় দেখলে লেখার শেষে ছোট নোট — AI-ভাষান্তর হলে তা-ই,
+     অনুবাদ না থাকলে (fallback) মূল ভাষার নাম। মূল ভাষায় নোট নয়। */
+  function translationNoteNode(original, displayedEntry){
+    if (!displayedEntry || !String(displayedEntry.text || '').trim())
+      return null;
+    if (!validLang(original) || currentLang === original) return null;
+    var key = displayedEntry.lang === currentLang
+      ? 'aiTranslatedNote' : 'originalOnlyNote';
+    var langName = (LANG_NAMES[currentLang] || LANG_NAMES.en)[original] || original;
+    var note = el('p', 'translation-note');
+    note.setAttribute('lang', currentLang);
+    note.setAttribute('dir', langDir(currentLang));
+    note.appendChild(svgIcon('info'));
+    note.appendChild(el('span', '',
+      t(key).replace('{lang}', langName)));
+    return note;
   }
   function localizedUrl(item){ return localized(item.url, item.originalLang); }
   function formatNumber(n){
@@ -2284,6 +2352,17 @@
 
     appendTags(page, item);
 
+    var bodyEntry = localizedEntry(item.body, item.originalLang);
+    var shownEntry = bodyEntry.text.trim() ? bodyEntry
+      : (localizedEntry(entry.text, item.originalLang).text.trim()
+        ? localizedEntry(entry.text, item.originalLang)
+        : localizedEntry(entry.title, item.originalLang));
+    var trNote = translationNoteNode(
+      originalLangOf(item._originalMarker || item.originalLang,
+        [entry.title, entry.text, item.body]),
+      shownEntry);
+    if (trNote) page.appendChild(trNote);
+
     var extUrl = localizedUrl(item);
     if (extUrl && !/^#/.test(extUrl)){
       var ext = document.createElement('div');
@@ -2366,7 +2445,7 @@
     aText.appendChild(aLabel);
     var aName = document.createElement('p');
     aName.className = 'a-name';
-    aName.textContent = 'Morsalin Sihab';
+    aName.textContent = ABOUT_DEFAULT_NAME[currentLang];
     aText.appendChild(aName);
     var aTag = document.createElement('p');
     aTag.className = 'a-tag';
@@ -2437,6 +2516,13 @@
     return parts.join(' ').toLowerCase();
   }
   function renderSearch(){
+    if (activeTag){
+      allItems().forEach(function(entry){
+        itemTags(entry.item).forEach(function(tag){
+          if (tag.key === activeTag.key) activeTag = tag;
+        });
+      });
+    }
     var query = searchInput.value.trim().toLowerCase();
     searchResults.textContent = '';
     if (activeTag){
@@ -2562,8 +2648,11 @@
   /* ——— ভাষা বদলানো ——— */
   function applyLang(lang){
     currentLang = STRINGS[lang] ? lang : 'bn';
+    try { window.localStorage.setItem('ms-lang', currentLang); } catch (e) {}
     root.setAttribute('lang', currentLang);
     root.setAttribute('dir', isRtl() ? 'rtl' : 'ltr');
+    var toastEl = document.getElementById('toast');
+    if (toastEl) toastEl.hidden = true;
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       el.textContent = t(el.getAttribute('data-i18n'));
     });
@@ -2573,6 +2662,10 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
     });
+    if (typeof at === 'function')
+      document.querySelectorAll('[data-at-aria]').forEach(function(el){
+        el.setAttribute('aria-label', at(el.getAttribute('data-at-aria')));
+      });
     document.querySelectorAll('.lang-menu button').forEach(function(btn){
       btn.setAttribute('aria-pressed',
         btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
@@ -2595,17 +2688,29 @@
     var np = document.getElementById('notifPanel');
     if (np && !np.hidden && typeof renderNotifPanel === 'function')
       renderNotifPanel();
+    var chatArea0 = document.getElementById('messageBody');
+    if (chatArea0){
+      chatArea0.placeholder = at('typeMessage');
+      chatArea0.setAttribute('aria-label', at('typeMessage'));
+    }
     if (!document.getElementById('messageModal').hidden &&
         typeof renderChatThread === 'function'){
-      var chatArea = document.getElementById('messageBody');
-      if (chatArea) chatArea.placeholder = at('typeMessage');
       renderChatThread(false);
     }
+    if (typeof refreshOpenModal === 'function') refreshOpenModal();
     if (!document.getElementById('view-admin').hidden &&
         typeof renderAdmin === 'function') renderAdmin();
     if (currentArticle && !document.getElementById('view-article').hidden){
+      var draftArea = document.querySelector(
+        '#articlePage .comment-form:not(.reply-box) textarea');
+      var commentDraft = draftArea ? draftArea.value : '';
       var fresh = findEntry(currentArticle.kind, currentArticle.index);
       if (fresh) renderArticle(fresh);
+      if (commentDraft){
+        var newArea = document.querySelector(
+          '#articlePage .comment-form:not(.reply-box) textarea');
+        if (newArea) newArea.value = commentDraft;
+      }
     }
   }
   var langSwitch = document.getElementById('langSwitch');
@@ -2884,7 +2989,7 @@
       emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
       waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
       duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
-      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغامات',myProfile:'میرا پروفائل',profileBioPh:'اپنے بارے میں ایک سطر لکھیں…',removePhoto:'تصویر ہٹائیں',profileHint:'آپ کی تصویر اور مختصر تعارف تبصروں اور پیغامات میں آپ کے نام کے ساتھ نظر آئے گا۔',profileSaveFailed:'پروفائل محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔',profileNameRequired:'نام لکھیں۔',profilePartial:'نام محفوظ ہو گیا، لیکن تصویر/bio ابھی فعال نہیں۔'},
+      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'اوپر فون سے تصویر منتخب کریں، یا تصویر کا لنک دیں؛ profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغامات',myProfile:'میرا پروفائل',profileBioPh:'اپنے بارے میں ایک سطر لکھیں…',removePhoto:'تصویر ہٹائیں',profileHint:'آپ کی تصویر اور مختصر تعارف تبصروں اور پیغامات میں آپ کے نام کے ساتھ نظر آئے گا۔',profileSaveFailed:'پروفائل محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔',profileNameRequired:'نام لکھیں۔',profilePartial:'نام محفوظ ہو گیا، لیکن تصویر/bio ابھی فعال نہیں۔'},
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
@@ -2899,7 +3004,7 @@
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'مرسلن سحاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
+      bio:'مرسلن سحاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'اختر صورة من الهاتف في الأعلى، أو ضع رابط صورة؛ واكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
   };
 
   var NEW_STRINGS = {
@@ -2935,7 +3040,10 @@
              ['path', { d:'M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5' }]],
       search: [['circle', { cx:'11', cy:'11', r:'7' }],
                ['line', { x1:'16.5', y1:'16.5', x2:'21', y2:'21' }]],
-      send: [['path', { d:'M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z' }]]
+      send: [['path', { d:'M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z' }]],
+      info: [['circle', { cx:'12', cy:'12', r:'9' }],
+             ['line', { x1:'12', y1:'11', x2:'12', y2:'16' }],
+             ['circle', { cx:'12', cy:'8', r:'0.6', fill:'currentColor' }]]
     };
     var NS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(NS, 'svg');
@@ -3059,7 +3167,7 @@
       (!currentUser || reply.admin_id !== currentUser.id);
     var node = el('div', 'reply' + (isNew ? ' reply-new' : ''));
     var head = el('div', 'reply-head');
-    head.appendChild(el('span', 'reply-name', 'Morsalin Sihab'));
+    head.appendChild(el('span', 'reply-name', ABOUT_DEFAULT_NAME[currentLang]));
     head.appendChild(el('span', 'reply-time', fmtTime(reply.created_at)));
     if (isNew) head.appendChild(el('span', 'reply-new-label', at('newReply')));
     node.appendChild(head);
@@ -3327,7 +3435,9 @@
     }
     var bubble = el('div', 'chat-bubble');
     if (!item.own && item.name && opts.showName)
-      bubble.appendChild(el('div', 'chat-name', item.name));
+      bubble.appendChild(el('div', 'chat-name',
+        item.name === 'Morsalin Sihab'
+          ? ABOUT_DEFAULT_NAME[currentLang] : item.name));
     if (item.body) bubble.appendChild(el('p', 'chat-text', item.body));
     var link = safeHttpUrl(item.link);
     if (link){
@@ -3606,7 +3716,7 @@
   /* ——— আমার প্রোফাইল: নিজের ছবি / নাম / bio ——— */
   function openMyProfile(){
     if (!currentUser){ openAuth('signin'); return; }
-    openModal(at('myProfile'), function(modal, close){
+    openModal(function(){ return at('myProfile'); }, function(modal, close){
       var form = el('form', '');
       var removePhoto = false;
       var photoEdit = el('div', 'profile-photo-edit');
@@ -3873,6 +3983,7 @@
   }
 
   /* ——— login panel ——— */
+  var currentAuthTab = 'signin';
   function applyAuthTexts(){
     document.querySelectorAll('[data-at]').forEach(function(node){
       node.textContent = at(node.getAttribute('data-at'));
@@ -3882,6 +3993,10 @@
         ? 'login' : btn.getAttribute('data-auth-tab'));
     });
     document.getElementById('adminTitle').textContent = at('admin');
+    document.getElementById('authTitle').textContent =
+      currentAuthTab === 'signup' ? at('signup') :
+      currentAuthTab === 'forgot' ? at('forgot') :
+      currentAuthTab === 'newpass' ? at('newPassword') : at('login');
     var installBtn = document.getElementById('installBtn');
     if (installBtn) installBtn.textContent = at('installApp');
   }
@@ -3931,6 +4046,7 @@
   }
   function closeAuth(){ document.getElementById('authModal').hidden = true; }
   function setAuthTab(tab){
+    currentAuthTab = tab;
     document.querySelectorAll('#authTabs button').forEach(function(btn){
       btn.setAttribute('aria-pressed',
         btn.getAttribute('data-auth-tab') === tab ? 'true' : 'false');
@@ -4684,38 +4800,38 @@
 
   /* ——— আজকের হাদিস: বছরের দিন অনুযায়ী ঘোরে ——— */
   var HADITHS = [
-    {bn:'সকল কাজ নিয়তের উপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করেছে।',en:'Actions are but by intentions, and every person shall have only that which he intended.',ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',src:{bn:'সহীহ বুখারী: ১',en:'Sahih al-Bukhari 1',ar:'صحيح البخاري: ١'}},
-    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং শেখায়।',en:'The best among you are those who learn the Quran and teach it.',ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',src:{bn:'সহীহ বুখারী: ৫০২৭',en:'Sahih al-Bukhari 5027',ar:'صحيح البخاري: ٥٠٢٧'}},
-    {bn:'পবিত্রতা ঈমানের অর্ধেক।',en:'Purity is half of faith.',ar:'الطُّهُورُ شَطْرُ الْإِيمَانِ',src:{bn:'সহীহ মুসলিম: ২২৩',en:'Sahih Muslim 223',ar:'صحيح مسلم: ٢٢٣'}},
-    {bn:'তোমাদের কেউ ততক্ষণ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তাই পছন্দ করে যা নিজের জন্য পছন্দ করে।',en:'None of you truly believes until he loves for his brother what he loves for himself.',ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',src:{bn:'সহীহ বুখারী: ১৩',en:'Sahih al-Bukhari 13',ar:'صحيح البخاري: ١٣'}},
-    {bn:'সহজ করো, কঠিন করো না; সুসংবাদ দাও, বিতৃষ্ণা সৃষ্টি করো না।',en:'Make things easy and do not make them difficult; give glad tidings and do not repel people.',ar:'يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا',src:{bn:'সহীহ বুখারী: ৬৯',en:'Sahih al-Bukhari 69',ar:'صحيح البخاري: ٦٩'}},
-    {bn:'প্রকৃত মুসলিম সে, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।',en:'A Muslim is one from whose tongue and hand other Muslims are safe.',ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ',src:{bn:'সহীহ বুখারী: ১০',en:'Sahih al-Bukhari 10',ar:'صحيح البخاري: ١٠'}},
-    {bn:'দ্বীন হলো কল্যাণকামিতা।',en:'Religion is sincerity.',ar:'الدِّينُ النَّصِيحَةُ',src:{bn:'সহীহ মুসলিম: ৫৫',en:'Sahih Muslim 55',ar:'صحيح مسلم: ٥٥'}},
-    {bn:'একজন ব্যক্তির ইসলামের সৌন্দর্য হলো অনর্থক বিষয় পরিত্যাগ করা।',en:'Part of the excellence of a person\u2019s Islam is leaving what does not concern him.',ar:'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ',src:{bn:'জামে তিরমিজী: ২৩১৭',en:'Jami at-Tirmidhi 2317',ar:'جامع الترمذي: ٢٣١٧'}},
-    {bn:'শক্তিশালী মুমিন দুর্বল মুমিনের চেয়ে উত্তম এবং আল্লাহর কাছে অধিক প্রিয়; তবে উভয়ের মধ্যেই কল্যাণ রয়েছে।',en:'The strong believer is better and more beloved to Allah than the weak believer, though there is good in both.',ar:'الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ',src:{bn:'সহীহ মুসলিম: ২৬৬৪',en:'Sahih Muslim 2664',ar:'صحيح مسلم: ٢٦٦٤'}},
-    {bn:'আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।',en:'The most beloved deeds to Allah are the most consistent, even if small.',ar:'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',src:{bn:'সহীহ বুখারী: ৬৪৬৪',en:'Sahih al-Bukhari 6464',ar:'صحيح البخاري: ٦٤٦٤'}},
-    {bn:'যে ব্যক্তি আল্লাহ ও শেষ দিনের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।',en:'Whoever believes in Allah and the Last Day, let him speak good or remain silent.',ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',src:{bn:'সহীহ বুখারী: ৬০১৮',en:'Sahih al-Bukhari 6018',ar:'صحيح البخاري: ٦٠١٨'}},
-    {bn:'লজ্জা ঈমানের একটি শাখা।',en:'Modesty is a branch of faith.',ar:'الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ',src:{bn:'সহীহ বুখারী: ৯',en:'Sahih al-Bukhari 9',ar:'صحيح البخاري: ٩'}},
-    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যার চরিত্র সবচেয়ে ভালো।',en:'The best among you are those with the best character.',ar:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا',src:{bn:'সহীহ বুখারী: ৩৫৫৯',en:'Sahih al-Bukhari 3559',ar:'صحيح البخاري: ٣٥٥٩'}},
-    {bn:'আল্লাহ কোমল, তিনি কোমলতাকে ভালোবাসেন।',en:'Allah is Gentle and loves gentleness.',ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ',src:{bn:'সহীহ মুসলিম: ২৫৯৩',en:'Sahih Muslim 2593',ar:'صحيح مسلم: ٢٥٩٣'}},
-    {bn:'দুটি নিয়ামতের ব্যাপারে অনেক মানুষ ক্ষতিগ্রস্ত: সুস্থতা ও অবসর সময়।',en:'Two blessings which many people lose: health and free time.',ar:'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ',src:{bn:'সহীহ বুখারী: ৬৪১২',en:'Sahih al-Bukhari 6412',ar:'صحيح البخاري: ٦٤١٢'}},
-    {bn:'দোয়াই ইবাদত।',en:'Supplication is worship.',ar:'الدُّعَاءُ هُوَ الْعِبَادَةُ',src:{bn:'জামে তিরমিজী: ২৯৬৯',en:'Jami at-Tirmidhi 2969',ar:'جامع الترمذي: ٢٩٦٩'}},
-    {bn:'বান্দা তার রবের সবচেয়ে নিকটবর্তী হয় সিজদার অবস্থায়।',en:'The closest a servant is to his Lord is while prostrating.',ar:'أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ',src:{bn:'সহীহ মুসলিম: ৪৮২',en:'Sahih Muslim 482',ar:'صحيح مسلم: ٤٨٢'}},
-    {bn:'ভালো কথা সদকা।',en:'A good word is charity.',ar:'الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ',src:{bn:'সহীহ বুখারী: ২৯৮৯',en:'Sahih al-Bukhari 2989',ar:'صحيح البخاري: ٢٩٨٩'}},
-    {bn:'তোমার ভাইয়ের মুখের দিকে তোমার হাসি সদকা।',en:'Your smile in the face of your brother is charity.',ar:'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',src:{bn:'জামে তিরমিজী: ১৯৫৬',en:'Jami at-Tirmidhi 1956',ar:'جامع الترمذي: ١٩٥٦'}},
-    {bn:'আল্লাহ তোমাদের আকৃতি ও সম্পদের দিকে তাকান না; তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।',en:'Allah does not look at your forms or wealth, but at your hearts and deeds.',ar:'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',src:{bn:'সহীহ মুসলিম: ২৫৬৪',en:'Sahih Muslim 2564',ar:'صحيح مسلم: ٢٥٦٤'}},
-    {bn:'রাগ করো না।',en:'Do not get angry.',ar:'لَا تَغْضَبْ',src:{bn:'সহীহ বুখারী: ৬১১৬',en:'Sahih al-Bukhari 6116',ar:'صحيح البخاري: ٦١١٦'}},
-    {bn:'যে ব্যক্তি কোনো কল্যাণের দিকে পথ দেখায়, সে তার সম্পাদনকারীর সমান সওয়াব পায়।',en:'Whoever guides to good will have a reward like the one who does it.',ar:'مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ',src:{bn:'সহীহ মুসলিম: ১৮৯৩',en:'Sahih Muslim 1893',ar:'صحيح مسلم: ١٨٩٣'}},
-    {bn:'দুনিয়াতে এমনভাবে থাকো যেন তুমি একজন অপরিচিত বা পথচারী।',en:'Be in this world as if you were a stranger or a traveller.',ar:'كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ',src:{bn:'সহীহ বুখারী: ৬৪১৬',en:'Sahih al-Bukhari 6416',ar:'صحيح البخاري: ٦٤١٦'}},
-    {bn:'তোমরা কুরআন তিলাওয়াত করো, কেননা কিয়ামতের দিন তা তার পাঠকারীদের জন্য সুপারিশকারী হয়ে আসবে।',en:'Recite the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.',ar:'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ',src:{bn:'সহীহ মুসলিম: ৮০৪',en:'Sahih Muslim 804',ar:'صحيح مسلم: ٨٠٤'}},
-    {bn:'রোজা ঢালস্বরূপ।',en:'Fasting is a shield.',ar:'الصِّيَامُ جُنَّةٌ',src:{bn:'সহীহ বুখারী: ১৮৯৪',en:'Sahih al-Bukhari 1894',ar:'صحيح البخاري: ١٨٩٤'}},
-    {bn:'সদকায় সম্পদ কমে না।',en:'Charity does not decrease wealth.',ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',src:{bn:'সহীহ মুসলিম: ২৫৮৮',en:'Sahih Muslim 2588',ar:'صحيح مسلم: ٢٥٨٨'}},
-    {bn:'সত্যবাদিতা পুণ্যের দিকে পথ দেখায়, আর পুণ্য জান্নাতের দিকে পথ দেখায়।',en:'Truthfulness leads to righteousness, and righteousness leads to Paradise.',ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ',src:{bn:'সহীহ বুখারী: ৬০৯৪',en:'Sahih al-Bukhari 6094',ar:'صحيح البخاري: ٦٠٩٤'}},
-    {bn:'ধারণা থেকে বেঁচে থাকো, কেননা ধারণা সবচেয়ে মিথ্যা কথা।',en:'Beware of suspicion, for suspicion is the falsest of speech.',ar:'إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ',src:{bn:'সহীহ বুখারী: ৬০৬৬',en:'Sahih al-Bukhari 6066',ar:'صحيح البخاري: ٦٠٦٦'}},
-    {bn:'ফজরের দুই রাকাত দুনিয়া ও তার মধ্যে যা আছে তার চেয়ে উত্তম।',en:'The two rakahs of Fajr are better than the world and all it contains.',ar:'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا',src:{bn:'সহীহ মুসলিম: ৭২৫',en:'Sahih Muslim 725',ar:'صحيح مسلم: ٧٢٥'}},
-    {bn:'যে ব্যক্তি জ্ঞান অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।',en:'Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.',ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',src:{bn:'সহীহ মুসলিম: ২৬৯৯',en:'Sahih Muslim 2699',ar:'صحيح مسلم: ٢٦٩٩'}},
-    {bn:'যে দয়া করে না, তাকে দয়া করা হয় না।',en:'Whoever does not show mercy will not be shown mercy.',ar:'مَنْ لَا يَرْحَمْ لَا يُرْحَمْ',src:{bn:'সহীহ বুখারী: ৫৯৯৭',en:'Sahih al-Bukhari 5997',ar:'صحيح البخاري: ٥٩٩٧'}},
-    {bn:'দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী, দয়াময়ের কাছে প্রিয়: সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজীম।',en:'Two words light on the tongue, heavy in the scale, beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil Azeem.',ar:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',src:{bn:'সহীহ বুখারী: ৬৬৮২',en:'Sahih al-Bukhari 6682',ar:'صحيح البخاري: ٦٦٨٢'}}
+    {bn:'সকল কাজ নিয়তের উপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করেছে।',en:'Actions are but by intentions, and every person shall have only that which he intended.',ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',ur:'تمام اعمال کا دارومدار نیتوں پر ہے، اور ہر شخص کو وہی ملے گا جس کی اس نے نیت کی۔',src:{bn:'সহীহ বুখারী: ১',en:'Sahih al-Bukhari 1',ar:'صحيح البخاري: ١',ur:'صحیح بخاری: 1'}},
+    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং শেখায়।',en:'The best among you are those who learn the Quran and teach it.',ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',ur:'تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔',src:{bn:'সহীহ বুখারী: ৫০২৭',en:'Sahih al-Bukhari 5027',ar:'صحيح البخاري: ٥٠٢٧',ur:'صحیح بخاری: 5027'}},
+    {bn:'পবিত্রতা ঈমানের অর্ধেক।',en:'Purity is half of faith.',ar:'الطُّهُورُ شَطْرُ الْإِيمَانِ',ur:'پاکیزگی ایمان کا آدھا حصہ ہے۔',src:{bn:'সহীহ মুসলিম: ২২৩',en:'Sahih Muslim 223',ar:'صحيح مسلم: ٢٢٣',ur:'صحیح مسلم: 223'}},
+    {bn:'তোমাদের কেউ ততক্ষণ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তাই পছন্দ করে যা নিজের জন্য পছন্দ করে।',en:'None of you truly believes until he loves for his brother what he loves for himself.',ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',ur:'تم میں سے کوئی اس وقت تک کامل مومن نہیں ہو سکتا جب تک وہ اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔',src:{bn:'সহীহ বুখারী: ১৩',en:'Sahih al-Bukhari 13',ar:'صحيح البخاري: ١٣',ur:'صحیح بخاری: 13'}},
+    {bn:'সহজ করো, কঠিন করো না; সুসংবাদ দাও, বিতৃষ্ণা সৃষ্টি করো না।',en:'Make things easy and do not make them difficult; give glad tidings and do not repel people.',ar:'يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا',ur:'آسانی پیدا کرو، تنگی نہ کرو؛ خوشخبری دو، نفرت نہ دلاؤ۔',src:{bn:'সহীহ বুখারী: ৬৯',en:'Sahih al-Bukhari 69',ar:'صحيح البخاري: ٦٩',ur:'صحیح بخاری: 69'}},
+    {bn:'প্রকৃত মুসলিম সে, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।',en:'A Muslim is one from whose tongue and hand other Muslims are safe.',ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ',ur:'مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ رہیں۔',src:{bn:'সহীহ বুখারী: ১০',en:'Sahih al-Bukhari 10',ar:'صحيح البخاري: ١٠',ur:'صحیح بخاری: 10'}},
+    {bn:'দ্বীন হলো কল্যাণকামিতা।',en:'Religion is sincerity.',ar:'الدِّينُ النَّصِيحَةُ',ur:'دین خیر خواہی کا نام ہے۔',src:{bn:'সহীহ মুসলিম: ৫৫',en:'Sahih Muslim 55',ar:'صحيح مسلم: ٥٥',ur:'صحیح مسلم: 55'}},
+    {bn:'একজন ব্যক্তির ইসলামের সৌন্দর্য হলো অনর্থক বিষয় পরিত্যাগ করা।',en:'Part of the excellence of a person\u2019s Islam is leaving what does not concern him.',ar:'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ',ur:'کسی شخص کے اسلام کی خوبی یہ ہے کہ وہ بے فائدہ چیزوں کو چھوڑ دے۔',src:{bn:'জামে তিরমিজী: ২৩১৭',en:'Jami at-Tirmidhi 2317',ar:'جامع الترمذي: ٢٣١٧',ur:'جامع ترمذی: 2317'}},
+    {bn:'শক্তিশালী মুমিন দুর্বল মুমিনের চেয়ে উত্তম এবং আল্লাহর কাছে অধিক প্রিয়; তবে উভয়ের মধ্যেই কল্যাণ রয়েছে।',en:'The strong believer is better and more beloved to Allah than the weak believer, though there is good in both.',ar:'الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ',ur:'طاقتور مومن کمزور مومن سے بہتر اور اللہ کو زیادہ محبوب ہے، اگرچہ دونوں میں بھلائی ہے۔',src:{bn:'সহীহ মুসলিম: ২৬৬৪',en:'Sahih Muslim 2664',ar:'صحيح مسلم: ٢٦٦٤',ur:'صحیح مسلم: 2664'}},
+    {bn:'আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।',en:'The most beloved deeds to Allah are the most consistent, even if small.',ar:'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',ur:'اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو ہمیشہ کیا جائے، چاہے تھوڑا ہی ہو۔',src:{bn:'সহীহ বুখারী: ৬৪৬৪',en:'Sahih al-Bukhari 6464',ar:'صحيح البخاري: ٦٤٦٤',ur:'صحیح بخاری: 6464'}},
+    {bn:'যে ব্যক্তি আল্লাহ ও শেষ দিনের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।',en:'Whoever believes in Allah and the Last Day, let him speak good or remain silent.',ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',ur:'جو اللہ اور آخرت کے دن پر ایمان رکھتا ہے، وہ اچھی بات کہے یا خاموش رہے۔',src:{bn:'সহীহ বুখারী: ৬০১৮',en:'Sahih al-Bukhari 6018',ar:'صحيح البخاري: ٦٠١٨',ur:'صحیح بخاری: 6018'}},
+    {bn:'লজ্জা ঈমানের একটি শাখা।',en:'Modesty is a branch of faith.',ar:'الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ',ur:'حیا ایمان کی ایک شاخ ہے۔',src:{bn:'সহীহ বুখারী: ৯',en:'Sahih al-Bukhari 9',ar:'صحيح البخاري: ٩',ur:'صحیح بخاری: 9'}},
+    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যার চরিত্র সবচেয়ে ভালো।',en:'The best among you are those with the best character.',ar:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا',ur:'تم میں سب سے بہتر وہ ہے جس کا اخلاق سب سے اچھا ہو۔',src:{bn:'সহীহ বুখারী: ৩৫৫৯',en:'Sahih al-Bukhari 3559',ar:'صحيح البخاري: ٣٥٥٩',ur:'صحیح بخاری: 3559'}},
+    {bn:'আল্লাহ কোমল, তিনি কোমলতাকে ভালোবাসেন।',en:'Allah is Gentle and loves gentleness.',ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ',ur:'اللہ نرمی کرنے والا ہے اور نرمی کو پسند کرتا ہے۔',src:{bn:'সহীহ মুসলিম: ২৫৯৩',en:'Sahih Muslim 2593',ar:'صحيح مسلم: ٢٥٩٣',ur:'صحیح مسلم: 2593'}},
+    {bn:'দুটি নিয়ামতের ব্যাপারে অনেক মানুষ ক্ষতিগ্রস্ত: সুস্থতা ও অবসর সময়।',en:'Two blessings which many people lose: health and free time.',ar:'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ',ur:'دو نعمتوں میں بہت سے لوگ نقصان اٹھاتے ہیں: صحت اور فارغ وقت۔',src:{bn:'সহীহ বুখারী: ৬৪১২',en:'Sahih al-Bukhari 6412',ar:'صحيح البخاري: ٦٤١٢',ur:'صحیح بخاری: 6412'}},
+    {bn:'দোয়াই ইবাদত।',en:'Supplication is worship.',ar:'الدُّعَاءُ هُوَ الْعِبَادَةُ',ur:'دعا ہی عبادت ہے۔',src:{bn:'জামে তিরমিজী: ২৯৬৯',en:'Jami at-Tirmidhi 2969',ar:'جامع الترمذي: ٢٩٦٩',ur:'جامع ترمذی: 2969'}},
+    {bn:'বান্দা তার রবের সবচেয়ে নিকটবর্তী হয় সিজদার অবস্থায়।',en:'The closest a servant is to his Lord is while prostrating.',ar:'أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ',ur:'بندہ اپنے رب کے سب سے قریب سجدے کی حالت میں ہوتا ہے۔',src:{bn:'সহীহ মুসলিম: ৪৮২',en:'Sahih Muslim 482',ar:'صحيح مسلم: ٤٨٢',ur:'صحیح مسلم: 482'}},
+    {bn:'ভালো কথা সদকা।',en:'A good word is charity.',ar:'الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ',ur:'اچھی بات صدقہ ہے۔',src:{bn:'সহীহ বুখারী: ২৯৮৯',en:'Sahih al-Bukhari 2989',ar:'صحيح البخاري: ٢٩٨٩',ur:'صحیح بخاری: 2989'}},
+    {bn:'তোমার ভাইয়ের মুখের দিকে তোমার হাসি সদকা।',en:'Your smile in the face of your brother is charity.',ar:'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',ur:'اپنے بھائی کے چہرے کی طرف تمہاری مسکراہٹ صدقہ ہے۔',src:{bn:'জামে তিরমিজী: ১৯৫৬',en:'Jami at-Tirmidhi 1956',ar:'جامع الترمذي: ١٩٥٦',ur:'جامع ترمذی: 1956'}},
+    {bn:'আল্লাহ তোমাদের আকৃতি ও সম্পদের দিকে তাকান না; তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।',en:'Allah does not look at your forms or wealth, but at your hearts and deeds.',ar:'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',ur:'اللہ تمہاری صورتوں اور مالوں کو نہیں دیکھتا، بلکہ تمہارے دلوں اور اعمال کو دیکھتا ہے۔',src:{bn:'সহীহ মুসলিম: ২৫৬৪',en:'Sahih Muslim 2564',ar:'صحيح مسلم: ٢٥٦٤',ur:'صحیح مسلم: 2564'}},
+    {bn:'রাগ করো না।',en:'Do not get angry.',ar:'لَا تَغْضَبْ',ur:'غصہ نہ کرو۔',src:{bn:'সহীহ বুখারী: ৬১১৬',en:'Sahih al-Bukhari 6116',ar:'صحيح البخاري: ٦١١٦',ur:'صحیح بخاری: 6116'}},
+    {bn:'যে ব্যক্তি কোনো কল্যাণের দিকে পথ দেখায়, সে তার সম্পাদনকারীর সমান সওয়াব পায়।',en:'Whoever guides to good will have a reward like the one who does it.',ar:'مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ',ur:'جو کسی بھلائی کی طرف رہنمائی کرے، اسے اس کے کرنے والے کے برابر اجر ملتا ہے۔',src:{bn:'সহীহ মুসলিম: ১৮৯৩',en:'Sahih Muslim 1893',ar:'صحيح مسلم: ١٨٩٣',ur:'صحیح مسلم: 1893'}},
+    {bn:'দুনিয়াতে এমনভাবে থাকো যেন তুমি একজন অপরিচিত বা পথচারী।',en:'Be in this world as if you were a stranger or a traveller.',ar:'كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ',ur:'دنیا میں اس طرح رہو جیسے تم اجنبی ہو یا راہ گیر۔',src:{bn:'সহীহ বুখারী: ৬৪১৬',en:'Sahih al-Bukhari 6416',ar:'صحيح البخاري: ٦٤١٦',ur:'صحیح بخاری: 6416'}},
+    {bn:'তোমরা কুরআন তিলাওয়াত করো, কেননা কিয়ামতের দিন তা তার পাঠকারীদের জন্য সুপারিশকারী হয়ে আসবে।',en:'Recite the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.',ar:'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ',ur:'قرآن کی تلاوت کرو، کیونکہ قیامت کے دن وہ اپنے پڑھنے والوں کے لیے سفارشی بن کر آئے گا۔',src:{bn:'সহীহ মুসলিম: ৮০৪',en:'Sahih Muslim 804',ar:'صحيح مسلم: ٨٠٤',ur:'صحیح مسلم: 804'}},
+    {bn:'রোজা ঢালস্বরূপ।',en:'Fasting is a shield.',ar:'الصِّيَامُ جُنَّةٌ',ur:'روزہ ڈھال ہے۔',src:{bn:'সহীহ বুখারী: ১৮৯৪',en:'Sahih al-Bukhari 1894',ar:'صحيح البخاري: ١٨٩٤',ur:'صحیح بخاری: 1894'}},
+    {bn:'সদকায় সম্পদ কমে না।',en:'Charity does not decrease wealth.',ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',ur:'صدقے سے مال کم نہیں ہوتا۔',src:{bn:'সহীহ মুসলিম: ২৫৮৮',en:'Sahih Muslim 2588',ar:'صحيح مسلم: ٢٥٨٨',ur:'صحیح مسلم: 2588'}},
+    {bn:'সত্যবাদিতা পুণ্যের দিকে পথ দেখায়, আর পুণ্য জান্নাতের দিকে পথ দেখায়।',en:'Truthfulness leads to righteousness, and righteousness leads to Paradise.',ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ',ur:'سچائی نیکی کی طرف لے جاتی ہے اور نیکی جنت کی طرف لے جاتی ہے۔',src:{bn:'সহীহ বুখারী: ৬০৯৪',en:'Sahih al-Bukhari 6094',ar:'صحيح البخاري: ٦٠٩٤',ur:'صحیح بخاری: 6094'}},
+    {bn:'ধারণা থেকে বেঁচে থাকো, কেননা ধারণা সবচেয়ে মিথ্যা কথা।',en:'Beware of suspicion, for suspicion is the falsest of speech.',ar:'إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ',ur:'بدگمانی سے بچو، کیونکہ بدگمانی سب سے جھوٹی بات ہے۔',src:{bn:'সহীহ বুখারী: ৬০৬৬',en:'Sahih al-Bukhari 6066',ar:'صحيح البخاري: ٦٠٦٦',ur:'صحیح بخاری: 6066'}},
+    {bn:'ফজরের দুই রাকাত দুনিয়া ও তার মধ্যে যা আছে তার চেয়ে উত্তম।',en:'The two rakahs of Fajr are better than the world and all it contains.',ar:'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا',ur:'فجر کی دو رکعتیں دنیا اور اس میں موجود ہر چیز سے بہتر ہیں۔',src:{bn:'সহীহ মুসলিম: ৭২৫',en:'Sahih Muslim 725',ar:'صحيح مسلم: ٧٢٥',ur:'صحیح مسلم: 725'}},
+    {bn:'যে ব্যক্তি জ্ঞান অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।',en:'Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.',ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',ur:'جو علم کی تلاش کے راستے پر چلتا ہے، اللہ اس کے لیے جنت کا راستہ آسان کر دیتا ہے۔',src:{bn:'সহীহ মুসলিম: ২৬৯৯',en:'Sahih Muslim 2699',ar:'صحيح مسلم: ٢٦٩٩',ur:'صحیح مسلم: 2699'}},
+    {bn:'যে দয়া করে না, তাকে দয়া করা হয় না।',en:'Whoever does not show mercy will not be shown mercy.',ar:'مَنْ لَا يَرْحَمْ لَا يُرْحَمْ',ur:'جو رحم نہیں کرتا، اس پر رحم نہیں کیا جاتا۔',src:{bn:'সহীহ বুখারী: ৫৯৯৭',en:'Sahih al-Bukhari 5997',ar:'صحيح البخاري: ٥٩٩٧',ur:'صحیح بخاری: 5997'}},
+    {bn:'দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী, দয়াময়ের কাছে প্রিয়: সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজীম।',en:'Two words light on the tongue, heavy in the scale, beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil Azeem.',ar:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',ur:'دو کلمے زبان پر ہلکے، میزان میں بھاری اور رحمن کو محبوب ہیں: سبحان اللہ وبحمدہ، سبحان اللہ العظیم۔',src:{bn:'সহীহ বুখারী: ৬৬৮২',en:'Sahih al-Bukhari 6682',ar:'صحيح البخاري: ٦٦٨٢',ur:'صحیح بخاری: 6682'}}
   ];
   function renderHadith(){
     var strip = document.getElementById('hadithStrip');
@@ -4920,6 +5036,19 @@
     } else {
       bodyEl.hidden = true;
     }
+    var aboutNoteBox = document.getElementById('aboutNote');
+    if (aboutNoteBox){
+      aboutNoteBox.textContent = '';
+      if (row && bodyEntry.text.trim()){
+        var aboutNote = translationNoteNode(
+          originalLangOf(rowOriginalMarker(row),
+            [row.title, row.excerpt, row.body]), bodyEntry);
+        if (aboutNote){
+          aboutNote.classList.add('about-note');
+          aboutNoteBox.appendChild(aboutNote);
+        }
+      }
+    }
     if (bar){
       bar.textContent = '';
       if (isAdminView() && hasPerm('publish')){
@@ -4985,7 +5114,7 @@
   function openAboutEditor(){
     if (!isAdminView() || !hasPerm('publish')) return;
     var row = PROFILE_ROW;
-    openModal('✎ ' + at('editAbout'), function(modal, close){
+    openModal(function(){ return '✎ ' + at('editAbout'); }, function(modal, close){
       var form = el('form', '');
       var langNames = { bn:'বাংলা', en:'English', ar:'العربية', ur:'اردو' };
       form.appendChild(el('p', 'admin-meta',
@@ -5033,16 +5162,16 @@
       var nameIn = textInput();
       nameIn.required = true;
       nameIn.maxLength = 120;
-      nameIn.value = row ? fixArabicName(jsonbText(row.title) ||
+      nameIn.value = row ? fixArabicName(jsonbEditText(row.title) ||
         ABOUT_DEFAULT_NAME[currentLang]) : ABOUT_DEFAULT_NAME[currentLang];
       form.appendChild(field(at('aboutName'), nameIn));
       var bioIn = document.createElement('textarea');
       bioIn.maxLength = 1000;
-      bioIn.value = row ? fixArabicName(jsonbText(row.excerpt) || at('bio')) : at('bio');
+      bioIn.value = row ? fixArabicName(jsonbEditText(row.excerpt) || at('bio')) : at('bio');
       form.appendChild(field(at('aboutBio'), bioIn));
       var bodyIn = document.createElement('textarea');
       bodyIn.style.minHeight = '220px';
-      if (row) bodyIn.value = jsonbText(row.body);
+      if (row) bodyIn.value = jsonbEditText(row.body);
       form.appendChild(field(at('aboutText'), bodyIn));
       var btn = el('button', 'primary-btn', at('save'));
       btn.type = 'submit';
@@ -5076,7 +5205,8 @@
             excerpt: mergeJsonb(bioSeed, bioIn.value.trim()),
             body: mergeJsonb(row && row.body, bodyIn.value.trim()),
             cover_url: photo,
-            tags: [],
+            tags: row && row.tags ? row.tags
+              : { original_lang: currentLang },
             status: 'published',
             publish_at: null
           };
@@ -5198,6 +5328,19 @@
       updEl.textContent = at('updatedAt').replace('{date}', d.text);
       updEl.hidden = !d.text;
     } else updEl.hidden = true;
+    var nowNoteBox = document.getElementById('nowNote');
+    if (nowNoteBox){
+      nowNoteBox.textContent = '';
+      if (row && bodyEntry.text.trim()){
+        var nowNote = translationNoteNode(
+          originalLangOf(rowOriginalMarker(row),
+            [row.title, row.body]), bodyEntry);
+        if (nowNote){
+          nowNote.classList.add('now-note');
+          nowNoteBox.appendChild(nowNote);
+        }
+      }
+    }
     bar.textContent = '';
     if (admin){
       var editBtn = el('button', 'add-btn', '✎ ' + at('nowEdit'));
@@ -5210,18 +5353,18 @@
   function openNowEditor(){
     if (!isAdminView() || !hasPerm('publish')) return;
     var row = NOW_ROW;
-    openModal('✎ ' + at('nowEdit'), function(modal, close){
+    openModal(function(){ return '✎ ' + at('nowEdit'); }, function(modal, close){
       var form = el('form', '');
       var langNames = { bn:'বাংলা', en:'English', ar:'العربية', ur:'اردو' };
       form.appendChild(el('p', 'admin-meta',
         at('aboutLangNote').replace('{lang}', langNames[currentLang])));
       var titleIn = textInput();
       titleIn.maxLength = 200;
-      if (row) titleIn.value = jsonbText(row.title);
+      if (row) titleIn.value = jsonbEditText(row.title);
       form.appendChild(field(at('nowTitleF'), titleIn));
       var bodyIn = document.createElement('textarea');
       bodyIn.style.minHeight = '200px';
-      if (row) bodyIn.value = jsonbText(row.body);
+      if (row) bodyIn.value = jsonbEditText(row.body);
       form.appendChild(field(at('nowBodyF'), bodyIn));
       var btn = el('button', 'primary-btn', at('save'));
       btn.type = 'submit';
@@ -5239,7 +5382,10 @@
           title: mergeJsonb(row && row.title, titleIn.value.trim()),
           excerpt: mergeJsonb(row && row.excerpt, ''),
           body: mergeJsonb(row && row.body, bodyIn.value.trim()),
-          cover_url: null, tags: [], status: 'published',
+          cover_url: null,
+          tags: row && row.tags ? row.tags
+            : { original_lang: currentLang },
+          status: 'published',
           publish_at: null
         };
         var query = row
@@ -5341,30 +5487,67 @@
     });
     return btn;
   }
+  var openModalState = null;
   function openModal(titleText, buildBody){
     var overlay = el('div', 'modal-overlay');
     var modal = el('div', 'modal');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    var closeBtn = el('button', 'modal-close', '✕');
-    closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', at('close'));
-    function close(){ overlay.remove(); }
-    closeBtn.addEventListener('click', close);
+    function close(){
+      overlay.remove();
+      if (openModalState && openModalState.overlay === overlay)
+        openModalState = null;
+    }
+    function paint(){
+      modal.textContent = '';
+      var closeBtn = el('button', 'modal-close', '✕');
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', at('close'));
+      closeBtn.addEventListener('click', close);
+      modal.appendChild(closeBtn);
+      modal.appendChild(el('h2', '',
+        typeof titleText === 'function' ? titleText() : titleText));
+      buildBody(modal, close);
+    }
     overlay.addEventListener('click', function(event){
       if (event.target === overlay) close();
     });
-    modal.appendChild(closeBtn);
-    modal.appendChild(el('h2', '', titleText));
-    buildBody(modal, close);
+    paint();
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
+    openModalState = { overlay: overlay, modal: modal,
+      paint: paint, close: close };
     var first = modal.querySelector('input,textarea,select,button:not(.modal-close)');
     if (first) first.focus();
     return close;
   }
+  /* ভাষা বদলালে খোলা modal-ও নতুন ভাষায়; লেখা input হারাবে না */
+  function refreshOpenModal(){
+    if (!openModalState) return;
+    if (!document.body.contains(openModalState.overlay)){
+      openModalState = null;
+      return;
+    }
+    var fields = openModalState.modal.querySelectorAll(
+      'input,textarea,select');
+    var values = [];
+    fields.forEach(function(f){
+      values.push(f.type === 'file' ? null
+        : (f.type === 'checkbox' || f.type === 'radio'
+          ? f.checked : f.value));
+    });
+    openModalState.paint();
+    var newFields = openModalState.modal.querySelectorAll(
+      'input,textarea,select');
+    newFields.forEach(function(f, i){
+      if (values[i] == null) return;
+      if (f.type === 'checkbox' || f.type === 'radio')
+        f.checked = !!values[i];
+      else if (f.type !== 'file') f.value = values[i];
+    });
+  }
   function openSaved(){
-    openModal(at('savedItems'), function(modal, close){
+    openModal(function(){ return at('savedItems'); }, function(modal, close){
       var saved = allItems().filter(function(entry){
         return myBookmarks[entryPostId(entry)];
       });
@@ -5397,7 +5580,7 @@
     return slug;
   }
   function openCategoryEditor(cat){
-    openModal(cat ? at('editCategory') : at('addCategory'),
+    openModal(function(){ return cat ? at('editCategory') : at('addCategory'); },
       function(modal, close){
         var form = el('form', '');
         var nameIn = textInput();
@@ -5465,6 +5648,15 @@
     return value[currentLang] || value.bn || value.en ||
       value.ar || value.ur || '';
   }
+  /* editor-এ শুধু বর্তমান ভাষার লেখা: অনুবাদ না থাকলে খালি থাকবে,
+     যাতে মূল বাংলা ভুল করে অন্য ভাষার অনুবাদ হিসেবে save না হয় */
+  function jsonbEditText(value){
+    if (!value) return '';
+    if (typeof value === 'string') return value;
+    var v = value[currentLang];
+    if (Array.isArray(v)) return v.join('\n\n');
+    return v == null ? '' : String(v);
+  }
   function mergeJsonb(oldValue, text){
     var out = {};
     if (oldValue && typeof oldValue === 'object')
@@ -5496,16 +5688,16 @@
     form.appendChild(field(at('category'), catSel));
     var titleIn = textInput();
     titleIn.required = true; titleIn.maxLength = 300;
-    if (row) titleIn.value = jsonbText(row.title);
+    if (row) titleIn.value = jsonbEditText(row.title);
     form.appendChild(field(at('title'), titleIn));
     var excerptIn = document.createElement('textarea');
     excerptIn.maxLength = 1000;
-    if (row) excerptIn.value = jsonbText(row.excerpt);
+    if (row) excerptIn.value = jsonbEditText(row.excerpt);
     form.appendChild(field(at('excerpt'), excerptIn));
     var bodyIn = document.createElement('textarea');
     bodyIn.required = true;
     bodyIn.style.minHeight = '220px';
-    if (row) bodyIn.value = jsonbText(row.body);
+    if (row) bodyIn.value = jsonbEditText(row.body);
     var bodyField = field(at('body'), bodyIn);
     var toolbar = el('div', 'editor-toolbar');
     function wrapSelection(before, after, placeholder){
@@ -5744,6 +5936,8 @@
       var extra = {};
       if (authorIn.value.trim()) extra.author = authorIn.value.trim();
       if (ratingIn.value !== '') extra.rating = Number(ratingIn.value);
+      extra.original_lang = (oldTags && !Array.isArray(oldTags) &&
+        (oldTags.original_lang || oldTags.originalLang)) || currentLang;
       var payload = {
         type: typeSel.value,
         category: catSel.value || null,
@@ -5751,10 +5945,9 @@
         excerpt: mergeJsonb(row && row.excerpt, excerptIn.value.trim()),
         body: mergeJsonb(row && row.body, bodyIn.value.trim()),
         cover_url: cover || null,
-        tags: Object.keys(extra).length
-          ? { list: tags, author: extra.author || null,
-              rating: extra.rating != null ? extra.rating : null }
-          : tags,
+        tags: { list: tags, author: extra.author || null,
+          rating: extra.rating != null ? extra.rating : null,
+          original_lang: extra.original_lang },
         status: statusSel.value,
         publish_at: publishAtIn.value
           ? new Date(publishAtIn.value).toISOString() : null
@@ -5789,8 +5982,8 @@
     return form;
   }
   function openPostEditor(presetType, row){
-    openModal(row ? at('edit') + ' · ' + at('t_' + row.type)
-                  : '+ ' + at('add') + ' · ' + at('t_' + presetType),
+    openModal(function(){ return row ? at('edit') + ' · ' + at('t_' + row.type)
+                  : '+ ' + at('add') + ' · ' + at('t_' + presetType); },
       function(modal, close){
         modal.appendChild(buildPostForm(presetType, row, close));
       });
@@ -6004,16 +6197,15 @@
     if (isRoot()) box.appendChild(manageAdminsSection());
     if (hasPerm('moderate_comments')) box.appendChild(modCommentsSection());
   }
+  var inboxState = { openUserId: null, convoSearch: '',
+    convoUnreadOnly: false };
   function inboxSection(){
     var sec = adminSection(at('inbox'));
     sec.id = 'adminInbox';
     var container = el('div', '');
     container.appendChild(el('p', 'admin-empty', at('loading')));
     sec.appendChild(container);
-    var openUserId = null;
     var cache = { messages: [], replies: [] };
-    var convoSearch = '';
-    var convoUnreadOnly = false;
     function conversations(){
       var byUser = {};
       cache.messages.forEach(function(m){
@@ -6059,9 +6251,9 @@
       searchInput.id = 'convoSearchInput';
       searchInput.placeholder = at('searchConvo');
       searchInput.setAttribute('aria-label', at('searchConvo'));
-      searchInput.value = convoSearch;
+      searchInput.value = inboxState.convoSearch;
       searchInput.addEventListener('input', function(){
-        convoSearch = this.value;
+        inboxState.convoSearch = this.value;
         renderList();
       });
       searchWrap.appendChild(searchInput);
@@ -6069,16 +6261,16 @@
       var unreadBtn = el('button', 'convo-unread-toggle', at('unreadOnly'));
       unreadBtn.type = 'button';
       unreadBtn.setAttribute('aria-pressed',
-        convoUnreadOnly ? 'true' : 'false');
+        inboxState.convoUnreadOnly ? 'true' : 'false');
       unreadBtn.addEventListener('click', function(){
-        convoUnreadOnly = !convoUnreadOnly;
+        inboxState.convoUnreadOnly = !inboxState.convoUnreadOnly;
         renderList();
       });
       toolbar.appendChild(unreadBtn);
       container.appendChild(toolbar);
-      var query = convoSearch.trim().toLowerCase();
+      var query = inboxState.convoSearch.trim().toLowerCase();
       var visible = convos.filter(function(convo){
-        if (convoUnreadOnly && !convo.unread) return false;
+        if (inboxState.convoUnreadOnly && !convo.unread) return false;
         if (!query) return true;
         if ((convo.name || '').toLowerCase().indexOf(query) !== -1)
           return true;
@@ -6118,7 +6310,7 @@
               formatNumber(convo.unread)));
           item.appendChild(side);
           item.addEventListener('click', function(){
-            openUserId = convo.userId;
+            inboxState.openUserId = convo.userId;
             renderThread(convo);
             markConvoRead(convo);
           });
@@ -6151,7 +6343,7 @@
       var backBtn = el('button', 'chat-back-btn', '← ' + at('backToList'));
       backBtn.type = 'button';
       backBtn.addEventListener('click', function(){
-        openUserId = null;
+        inboxState.openUserId = null;
         renderList();
       });
       head.appendChild(backBtn);
@@ -6266,9 +6458,9 @@
           return fetchReplies(cache.messages.map(function(m){ return m.id; }))
             .then(function(r2){
               cache.replies = r2.error ? [] : r2.data;
-              if (openUserId){
+              if (inboxState.openUserId){
                 var convo = conversations().filter(function(c){
-                  return c.userId === openUserId;
+                  return c.userId === inboxState.openUserId;
                 })[0];
                 if (convo){
                   var thread = document.getElementById('adminChatThread');
@@ -6277,7 +6469,7 @@
                   else renderThread(convo);
                   return;
                 }
-                openUserId = null;
+                inboxState.openUserId = null;
               }
               renderList();
             });
@@ -6488,12 +6680,15 @@
     }
     var date = (row.created_at || '').slice(0, 10);
     var titleObj = (row.title && typeof row.title === 'object') ? row.title : { bn: String(row.title || '') };
-    var orig = ['bn', 'en', 'ar', 'ur'].filter(function(l){ return titleObj[l]; })[0] || 'bn';
+    var marker = (tagsRaw && typeof tagsRaw === 'object' &&
+      !Array.isArray(tagsRaw))
+      ? (tagsRaw.original_lang || tagsRaw.originalLang || null) : null;
+    var orig = originalLangOf(marker, [titleObj, row.excerpt, row.body]);
     var item = {
       dbId: row.id, _db: true, _row: row,
       _status: row.status || 'published',
       _publishAt: row.publish_at || null,
-      originalLang: orig,
+      originalLang: orig, _originalMarker: marker,
       date: date, sortDate: date,
       title: titleObj,
       excerpt: (row.excerpt && typeof row.excerpt === 'object') ? row.excerpt : { bn: String(row.excerpt || '') },
@@ -6596,8 +6791,8 @@
           if (row.publish_at && Date.parse(row.publish_at) > Date.now()) return;
           if (uid && row.author_id === uid) return;
           items.push({ id: 'post-' + row.id, kind: 'post',
-            text: at('notifNewPost'),
-            sub: localized(row.title, 'bn'),
+            textKey: 'notifNewPost',
+            subTitle: row.title,
             at: row.created_at, hash: '#post/' + row.id });
         });
       }).catch(function(){}));
@@ -6608,7 +6803,7 @@
           (res.data || []).filter(function(m){ return !m.is_read; })
             .slice(0, 10).forEach(function(m){
               items.push({ id: 'msg-' + m.id, kind: 'message',
-                text: at('notifMessage'),
+                textKey: 'notifMessage',
                 sub: (m.display_name || '') +
                   (m.body ? ' · ' + String(m.body).slice(0, 80) : ''),
                 at: m.created_at, action: 'inbox' });
@@ -6623,7 +6818,7 @@
             return c.user_id !== uid;
           }).slice(0, 10).forEach(function(c){
             items.push({ id: 'comment-' + c.id, kind: 'comment',
-              text: at('notifComment'),
+              textKey: 'notifComment',
               sub: (c.display_name || '') + ' · ' +
                 String(c.body || '').slice(0, 80),
               at: c.created_at,
@@ -6645,7 +6840,7 @@
                 return r.admin_id !== uid;
               }).slice(0, 10).forEach(function(r){
                 items.push({ id: 'reply-' + r.id, kind: 'reply',
-                  text: at('notifReply'),
+                  textKey: 'notifReply',
                   sub: String(r.body || '').slice(0, 80),
                   at: r.created_at, action: 'chat' });
               });
@@ -6665,7 +6860,7 @@
                 return c.user_id !== uid;
               }).slice(0, 10).forEach(function(c){
                 items.push({ id: 'creply-' + c.id, kind: 'commentReply',
-                  text: at('notifCommentReply'),
+                  textKey: 'notifCommentReply',
                   sub: (c.display_name || '') + ' · ' +
                     String(c.body || '').slice(0, 80),
                   at: c.created_at,
@@ -6715,8 +6910,11 @@
       var btn = el('button', 'notif-item' +
         (Date.parse(item.at) > seen ? ' unread' : ''));
       btn.type = 'button';
-      btn.appendChild(el('span', 'notif-text', item.text));
-      if (item.sub) btn.appendChild(el('span', 'notif-sub', item.sub));
+      btn.appendChild(el('span', 'notif-text',
+        item.textKey ? at(item.textKey) : (item.text || '')));
+      var notifSub = item.subTitle
+        ? localized(item.subTitle, 'bn') : item.sub;
+      if (notifSub) btn.appendChild(el('span', 'notif-sub', notifSub));
       btn.appendChild(el('span', 'notif-time', relTime(item.at)));
       btn.addEventListener('click', function(){
         panel.hidden = true;
@@ -6971,7 +7169,12 @@
     if (/type=recovery/.test(location.hash)) openAuth('newpass');
   }
 
-  applyLang('bn');
+  var savedLang = 'bn';
+  try {
+    var storedLang = window.localStorage.getItem('ms-lang');
+    if (storedLang && STRINGS[storedLang]) savedLang = storedLang;
+  } catch (e) {}
+  applyLang(savedLang);
   route(false);
   initAuth();
   initPwa();
