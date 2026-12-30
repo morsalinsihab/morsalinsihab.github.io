@@ -571,6 +571,48 @@
   .perm-email{color:var(--muted);font-size:14px}
   .auth-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
   #messageModal .modal{max-width:640px}
+
+  /* ——— chat (Messenger-style) ——— */
+  #messageModal .modal{max-width:680px;height:min(92vh,780px);display:flex;flex-direction:column;padding:20px 20px 14px}
+  #messageModal h2{margin-bottom:10px}
+  .chat-thread{flex:1;overflow-y:auto;background:var(--soft);border:1px solid var(--soft-line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+  .chat-row{display:flex}
+  .chat-row.own{justify-content:flex-end}
+  .chat-row.other{justify-content:flex-start}
+  .chat-bubble{max-width:78%;border-radius:18px;padding:9px 14px 7px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .chat-row.own .chat-bubble{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);border-end-end-radius:5px}
+  .chat-row.other .chat-bubble{border-end-start-radius:5px}
+  .chat-name{font-size:12.5px;font-weight:700;color:var(--soft-ink);margin-bottom:2px}
+  .chat-text{margin:0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .chat-link{display:block;margin-top:4px;word-break:break-all;font-size:14.5px}
+  .chat-row.own .chat-link{color:var(--accent-ink)}
+  .chat-img{display:block;max-width:240px;width:100%;height:auto;border-radius:12px;margin-top:6px}
+  .chat-time{font-size:11.5px;opacity:.75;margin-top:4px;text-align:end}
+  .chat-empty{color:var(--muted);text-align:center;margin:auto;font-size:15.5px;max-width:340px}
+  .chat-composer{margin-top:12px}
+  .chat-input-row{display:flex;gap:9px;align-items:flex-end}
+  .chat-input-row textarea{flex:1;min-height:46px;max-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 15px}
+  .chat-input-row textarea:focus{outline:none;border-color:var(--soft-ink)}
+  .chat-send{flex:none;border:0;border-radius:999px;padding:11px 22px;min-height:46px;font-size:15.5px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+  .chat-send:disabled{opacity:.55;cursor:wait}
+  .chat-attach-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;width:46px;height:46px;font-size:19px}
+  .chat-attach{margin-top:10px}
+  .chat-attach[hidden]{display:none}
+  .convo-list{display:grid;gap:9px}
+  .convo-item{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);min-height:64px}
+  .convo-item:hover{border-color:var(--soft-line);background:var(--soft)}
+  .convo-avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--header-bg);color:#cfe5fc;display:grid;place-items:center;font-weight:700;font-size:17px}
+  .convo-main{flex:1;min-width:0}
+  .convo-name{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+  .convo-preview{color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .convo-time{color:var(--muted);font-size:12.5px;flex:none}
+  .admin-chat{display:flex;flex-direction:column;height:min(72vh,640px)}
+  .admin-chat .chat-thread{flex:1}
+  @media (max-width:640px){
+    #messageModal{padding:0}
+    #messageModal .modal{max-width:none;height:100dvh;border-radius:0;padding:16px 14px 12px}
+    .chat-bubble{max-width:86%}
+  }
   .my-messages{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
   .my-messages[hidden]{display:none}
   .my-messages h3{font-size:19px;margin:0 0 12px}
@@ -613,6 +655,57 @@
   .google-btn:hover{border-color:var(--soft-line);background:var(--soft)}
   .google-btn:disabled{opacity:.55;cursor:wait}
   @media (max-width:640px){.auth-bar{order:4}.modal{padding:22px 18px}}
+
+  /* ——— admin view / bookmarks / polish ——— */
+  .admin-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 18px}
+  .admin-bar:empty{display:none}
+  .add-btn{border:1.5px dashed var(--soft-ink);background:var(--soft);color:var(--soft-ink);border-radius:999px;padding:9px 20px;min-height:44px;font-size:15px;font-weight:700}
+  .add-btn:hover{background:var(--surface)}
+  .card-admin{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .mini-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 15px;min-height:38px;font-size:14px;font-weight:600}
+  .mini-btn:hover{border-color:var(--soft-line);background:var(--soft);color:var(--soft-ink)}
+  .mini-btn.danger{color:#c0392b}
+  .mini-btn[aria-pressed="true"]{background:var(--soft);border-color:var(--soft-ink);color:var(--soft-ink)}
+  .status-badge{display:inline-block;background:#b7791f;color:#fff;border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:700;line-height:1.7;margin-inline-start:8px;vertical-align:2px}
+  .status-badge.scheduled{background:var(--soft-ink)}
+  .empty-state{list-style:none;border:1.5px dashed var(--soft-line);border-radius:16px;padding:34px 24px;text-align:center;color:var(--muted);grid-column:1/-1}
+  .empty-state b{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
+  .popular{margin:0 0 34px;background:var(--soft);border:1px solid var(--soft-line);border-radius:16px;padding:20px 24px}
+  .popular[hidden]{display:none}
+  .popular h3{margin:0 0 10px;font-size:19px}
+  .popular ol{margin:0;padding-inline-start:22px}
+  .popular li{padding:5px 0}
+  .popular a{color:var(--ink);text-decoration:none;font-weight:600}
+  .popular a:hover{color:var(--soft-ink);text-decoration:underline}
+  .popular .pop-meta{color:var(--muted);font-size:13.5px}
+  .about-profile{text-align:center;padding:14px 0 6px}
+  .about-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--soft-line);display:block;margin:0 auto 18px;background:var(--soft)}
+  .about-bio{font-size:19px;line-height:1.8;color:var(--ink);max-width:560px;margin:0 auto}
+  .article-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px}
+  .article-body{font-size:var(--article-font,18.5px)}
+  .comment-replies{margin-inline-start:26px;border-inline-start:2px solid var(--line);padding-inline-start:16px}
+  .comment-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .comment-actions .mini-btn{min-height:34px;padding:3px 13px;font-size:13.5px}
+  .reply-box{margin-top:10px}
+  .cat-wrap{display:inline-flex;align-items:center;gap:5px}
+  .cat-wrap .mini-btn{min-height:34px;padding:2px 11px;font-size:13px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat-card b{display:block;font-size:27px;color:var(--soft-ink)}
+  .stat-card span{color:var(--muted);font-size:14px;font-weight:600}
+  .toast{position:fixed;inset-inline:0;bottom:26px;z-index:200;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+  .toast[hidden]{display:none}
+  .toast span{background:var(--header-bg);color:#fff;border:1px solid var(--soft-line);border-radius:999px;padding:11px 24px;font-size:15.5px;font-weight:600;box-shadow:0 12px 34px rgba(2,12,30,.35);text-align:center}
+  .saved-item{padding:13px 0;border-bottom:1px solid var(--line)}
+  .saved-item a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+  .saved-item a:hover{color:var(--soft-ink);text-decoration:underline}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--soft-ink);outline-offset:2px}
+  @media (max-width:640px){
+    .auth-btn{min-height:40px;padding:7px 14px}
+    .mini-btn,.ghost-btn,.share-btn,.like-btn{min-height:44px}
+    .comment-actions .mini-btn,.cat-wrap .mini-btn{min-height:38px}
+    .about-photo{width:120px;height:120px}
+  }
 </style>
 </head>
 <body>
@@ -674,6 +767,8 @@
       <div class="wrap">
         <div class="hadith-strip" id="hadithStrip" hidden></div>
         <h2 data-i18n="feed">ফিড</h2>
+        <div class="admin-bar" id="feedAdminBar"></div>
+        <section class="popular" id="popularSec" hidden></section>
         <ol class="feed-list" id="feedList"></ol>
       </div>
     </section>
@@ -683,12 +778,8 @@
   <div class="view" id="view-writing" hidden>
     <section class="wrap page writing-sec">
       <h2 data-i18n="writing">লেখাসমূহ</h2>
-      <div class="options" role="group" aria-label="লেখার বিভাগ" data-i18n-aria="categories">
-        <button type="button" aria-pressed="false" data-category="চিন্তা ও সমাজ" data-i18n="catThought">চিন্তা ও সমাজ</button>
-        <button type="button" aria-pressed="false" data-category="দ্বীন ও দাওয়াহ" data-i18n="catDeen">দ্বীন ও দাওয়াহ</button>
-        <button type="button" aria-pressed="false" data-category="বিজ্ঞান" data-i18n="catScience">বিজ্ঞান</button>
-        <button type="button" aria-pressed="false" data-category="বই ও পাঠ" data-i18n="catBooks">বই ও পাঠ</button>
-      </div>
+      <div class="admin-bar" id="writingAdminBar"></div>
+      <div class="options" id="catOptions" role="group" aria-label="লেখার বিভাগ" data-i18n-aria="categories"></div>
       <div class="tag-cloud" id="tagCloud"></div>
       <div class="detail" id="detail">
         <h3><span data-i18n="details">বিস্তারিত</span><span class="cat" id="detailCat"></span></h3>
@@ -701,6 +792,7 @@
   <div class="view" id="view-work" hidden>
     <section class="wrap page work-sec">
       <h2 data-i18n="workHeading">কাজ ও প্রকল্প</h2>
+      <div class="admin-bar" id="workAdminBar"></div>
       <div class="work-grid" id="workGrid"></div>
     </section>
   </div>
@@ -709,6 +801,7 @@
   <div class="view" id="view-reviews" hidden>
     <section class="wrap page reviews-sec">
       <h2 data-i18n="reviews">বুক রিভিউ</h2>
+      <div class="admin-bar" id="reviewsAdminBar"></div>
       <ul class="reviews" id="reviewList"></ul>
     </section>
   </div>
@@ -717,6 +810,10 @@
   <div class="view" id="view-about" hidden>
     <section class="wrap page about">
       <h2 data-i18n="about">পরিচিতি</h2>
+      <div class="about-profile">
+        <img class="about-photo" src="https://github.com/morsalinsihab.png" alt="Morsalin Sihab" width="150" height="150" loading="lazy" decoding="async">
+        <p class="about-bio" data-at="bio">মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।</p>
+      </div>
     </section>
   </div>
 
@@ -784,17 +881,19 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
     <button type="button" class="modal-close" id="messageClose" aria-label="Close">✕</button>
     <h2 id="messageTitle">Message Morsalin Sihab</h2>
-    <form id="messageForm">
-      <label class="field"><span data-at="message"></span><textarea id="messageBody" maxlength="4000"></textarea></label>
-      <label class="field"><span data-at="linkOptional"></span><input type="url" id="messageLink" placeholder="https://…"></label>
-      <label class="field"><span data-at="imageOptional"></span><input type="file" id="messageImage" accept="image/*"></label>
-      <button type="submit" class="primary-btn" data-at="send"></button>
-    </form>
+    <div class="chat-thread" id="chatThread" aria-live="polite"></div>
     <p class="form-msg" id="messageMsg" role="status" hidden></p>
-    <div class="my-messages" id="myMessages" hidden>
-      <h3 data-at="myMessages"></h3>
-      <div id="myMessagesList"></div>
-    </div>
+    <form id="messageForm" class="chat-composer">
+      <div class="chat-attach" id="chatAttach" hidden>
+        <label class="field"><span data-at="linkOptional"></span><input type="url" id="messageLink" placeholder="https://…"></label>
+        <label class="field"><span data-at="imageOptional"></span><input type="file" id="messageImage" accept="image/*"></label>
+      </div>
+      <div class="chat-input-row">
+        <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Attach">📎</button>
+        <textarea id="messageBody" maxlength="4000" rows="1"></textarea>
+        <button type="submit" class="chat-send" data-at="send"></button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -811,12 +910,14 @@
         <a href="#work" data-i18n="work">কাজ</a>
         <a href="#reviews" data-i18n="reviews">বুক রিভিউ</a>
         <a href="#about" data-i18n="about">পরিচিতি</a>
+        <a href="feed.xml" data-at="rss">RSS</a>
       </nav>
     </div>
     <div class="copy">© <span id="year">2026</span> Morsalin Sihab · <span data-i18n="rights">সর্বস্বত্ব সংরক্ষিত</span></div>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span></div>
 <button type="button" id="toTop" aria-label="উপরে যান" data-i18n-aria="backToTop">↑</button>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -981,8 +1082,26 @@
   function t(key){ return STRINGS[currentLang][key] || key; }
   function isRtl(){ return currentLang === 'ur' || currentLang === 'ar'; }
   function categoryLabel(category){
+    if (!category) return '';
+    var cats = (typeof CATEGORIES !== 'undefined' && CATEGORIES) || [];
+    for (var i = 0; i < cats.length; i++){
+      if (cats[i].slug === category)
+        return localized(cats[i].name, 'bn') || category;
+    }
     var key = CATEGORY_KEYS[category];
-    return key ? t(key) : (category || '');
+    return key ? t(key) : category;
+  }
+  function categorySlugOf(category){
+    if (!category) return '';
+    var cats = (typeof CATEGORIES !== 'undefined' && CATEGORIES) || [];
+    for (var i = 0; i < cats.length; i++){
+      if (cats[i].slug === category) return category;
+      var names = cats[i].name || {};
+      for (var lang in names){
+        if (names[lang] === category) return cats[i].slug;
+      }
+    }
+    return category;
   }
   function moreLabel(){ return t('details') + (isRtl() ? ' ←' : ' →'); }
   function backLabel(){ return (isRtl() ? '→ ' : '← ') + t('back'); }
@@ -1354,7 +1473,7 @@
         text:item.excerpt, sortDate:item.sortDate || item.date || '',
         typeLabel:t('reviews') });
     });
-    return items;
+    return items.filter(function(entry){ return itemVisible(entry.item); });
   }
   function readHash(entry){ return '#read/' + entry.kind + '/' + entry.index; }
   function findEntry(kind, index){
@@ -1387,6 +1506,10 @@
     });
     var feedList = document.getElementById('feedList');
     feedList.textContent = '';
+    renderPopular();
+    if (!feedItems.length){
+      feedList.appendChild(emptyState(dbLoaded ? at('emptyFeed') : at('loading')));
+    }
     feedItems.forEach(function(entry){
       var item = entry.item;
       var li = document.createElement('li');
@@ -1441,6 +1564,8 @@
       }
       appendTags(card, item);
       appendStats(card, entry);
+      var fb = statusBadge(item); if (fb) card.appendChild(fb);
+      appendCardAdmin(card, entry);
       card.appendChild(moreLink(entry));
       li.appendChild(card);
       feedList.appendChild(li);
@@ -1452,10 +1577,14 @@
   var detailCat = document.getElementById('detailCat');
   function renderArticles(category){
     activeCategory = category;
+    renderCategoryOptions();
     detailCat.textContent = category ? ' — ' + categoryLabel(category) : '';
     articleList.textContent = '';
+    var shown = 0;
     ARTICLES.forEach(function(a, i){
-      if (category && a.category !== category) return;
+      if (!itemVisible(a)) return;
+      if (category && categorySlugOf(a.category) !== category) return;
+      shown++;
       var entry = { kind:'article', index:i, item:a, title:a.title };
       var li = document.createElement('li');
       var row = document.createElement('div');
@@ -1484,6 +1613,8 @@
       }
       appendTags(text, a);
       appendStats(text, entry);
+      var ab = statusBadge(a); if (ab) text.appendChild(ab);
+      appendCardAdmin(text, entry);
       text.appendChild(moreLink(entry));
       row.appendChild(text);
       var articleCover = coverLink(entry);
@@ -1491,6 +1622,8 @@
       li.appendChild(row);
       articleList.appendChild(li);
     });
+    if (!shown)
+      articleList.appendChild(emptyState(dbLoaded ? at('emptyWriting') : at('loading')));
     renderTagCloud();
   }
   function renderTagCloud(){
@@ -1516,22 +1649,15 @@
     });
     cloud.appendChild(row);
   }
-  var options = document.querySelectorAll('.options button');
-  options.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var wasActive = btn.getAttribute('aria-pressed') === 'true';
-      options.forEach(function(b){
-        b.setAttribute('aria-pressed', (!wasActive && b === btn) ? 'true' : 'false');
-      });
-      renderArticles(wasActive ? null : btn.getAttribute('data-category'));
-    });
-  });
 
   /* ——— কাজ ——— */
   function renderProjects(){
     var workGrid = document.getElementById('workGrid');
     workGrid.textContent = '';
+    var shownProjects = 0;
     PROJECTS.forEach(function(project, i){
+      if (!itemVisible(project)) return;
+      shownProjects++;
       var entry = { kind:'project', index:i, item:project, title:project.title };
       var card = document.createElement('article');
       card.className = 'work-card';
@@ -1554,16 +1680,23 @@
       }
       appendTags(card, project);
       appendStats(card, entry);
+      var pb = statusBadge(project); if (pb) card.appendChild(pb);
+      appendCardAdmin(card, entry);
       card.appendChild(moreLink(entry));
       workGrid.appendChild(card);
     });
+    if (!shownProjects)
+      workGrid.appendChild(emptyState(dbLoaded ? at('emptyWork') : at('loading')));
   }
 
   /* ——— বুক রিভিউ ——— */
   function renderReviews(){
     var reviewList = document.getElementById('reviewList');
     reviewList.textContent = '';
+    var shownReviews = 0;
     REVIEWS.forEach(function(review, i){
+      if (!itemVisible(review)) return;
+      shownReviews++;
       var entry = { kind:'review', index:i, item:review, title:review.book };
       var li = document.createElement('li');
       var row = document.createElement('div');
@@ -1605,11 +1738,15 @@
       }
       appendTags(text, review);
       appendStats(text, entry);
+      var rb = statusBadge(review); if (rb) text.appendChild(rb);
+      appendCardAdmin(text, entry);
       text.appendChild(moreLink(entry));
       row.appendChild(text);
       li.appendChild(row);
       reviewList.appendChild(li);
     });
+    if (!shownReviews)
+      reviewList.appendChild(emptyState(dbLoaded ? at('emptyReviews') : at('loading')));
   }
 
   /* ——— article detail page ——— */
@@ -1655,6 +1792,7 @@
       page.appendChild(meta);
     }
 
+    appendArticleTools(page, entry);
     var coverFigure = mediaFigure(coverOf(item), item, entry.title,
       'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
     if (coverFigure) page.appendChild(coverFigure);
@@ -1953,6 +2091,7 @@
       { bn:'বাংলা', en:'EN', ur:'اردو', ar:'العربية' }[currentLang];
     applySeo();
     if (typeof renderHadith === 'function') renderHadith();
+    if (typeof renderAdminBars === 'function') renderAdminBars();
     renderFeed();
     renderArticles(activeCategory);
     renderProjects();
@@ -1961,7 +2100,11 @@
     if (typeof renderAuthBar === 'function') renderAuthBar();
     if (typeof applyAuthTexts === 'function') applyAuthTexts();
     if (!document.getElementById('messageModal').hidden &&
-        typeof renderMyMessages === 'function') renderMyMessages(false);
+        typeof renderChatThread === 'function'){
+      var chatArea = document.getElementById('messageBody');
+      if (chatArea) chatArea.placeholder = at('typeMessage');
+      renderChatThread(false);
+    }
     if (!document.getElementById('view-admin').hidden &&
         typeof renderAdmin === 'function') renderAdmin();
     if (currentArticle && !document.getElementById('view-article').hidden){
@@ -2007,6 +2150,7 @@
   var progress = document.getElementById('progress');
 
   function route(scroll){
+    if (typeof stopSpeaking === 'function') stopSpeaking();
     var hash = (location.hash || '').slice(1);
     var readMatch = hash.match(/^read\/(post|article|project|review)\/(\d+)$/);
     var active = 'feed';
@@ -2064,6 +2208,43 @@
   var sb = (window.supabase && window.supabase.createClient)
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   var currentUser = null, currentProfile = null;
+  var adminView = false;
+  var DB_ROWS = [];
+  var dbLoaded = false;
+  var DEFAULT_CATEGORIES = [
+    { slug:'thought-society', sort:1, name:{bn:'চিন্তা ও সমাজ',en:'Thought & Society',ar:'الفكر والمجتمع',ur:'فکر اور معاشرہ'} },
+    { slug:'deen-dawah', sort:2, name:{bn:'দ্বীন ও দাওয়াহ',en:'Deen & Dawah',ar:'الدين والدعوة',ur:'دین اور دعوت'} },
+    { slug:'science', sort:3, name:{bn:'বিজ্ঞান',en:'Science',ar:'العلم',ur:'سائنس'} },
+    { slug:'books', sort:4, name:{bn:'বই ও পাঠ',en:'Books & Reading',ar:'الكتب والقراءة',ur:'کتابیں اور مطالعہ'} }
+  ];
+  var CATEGORIES = DEFAULT_CATEGORIES.slice();
+  var myBookmarks = {};
+  var toastTimer = null;
+  function showToast(text){
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    document.getElementById('toastText').textContent = text;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.hidden = true; }, 2600);
+  }
+  function isAdminView(){ return adminView && anyPerm(); }
+  function itemVisible(item){
+    if (!item || !item._db) return true;
+    if (isAdminView()) return true;
+    if (item._status && item._status !== 'published') return false;
+    if (item._publishAt && Date.parse(item._publishAt) > Date.now()) return false;
+    return true;
+  }
+  function statusBadge(item){
+    if (!item || !item._db || !isAdminView()) return null;
+    var scheduled = item._publishAt && Date.parse(item._publishAt) > Date.now();
+    if (item._status === 'draft')
+      return el('span', 'status-badge', at('draft'));
+    if (scheduled)
+      return el('span', 'status-badge scheduled', at('scheduled'));
+    return null;
+  }
 
   var AUTH_STRINGS = {
     bn:{login:'লগইন',logout:'লগআউট',admin:'Admin',signup:'অ্যাকাউন্ট খুলুন',forgot:'পাসওয়ার্ড ভুলে গেছেন?',
@@ -2147,9 +2328,73 @@
       perm_read_messages:'قراءة الرسائل',perm_manage_admins:'إدارة المشرفين',loading:'جارٍ التحميل…',
       subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدة',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة'}
   };
+
+  var EXTRA_STRINGS = {
+    bn:{normalView:'সাধারণ ভিউ',adminView:'অ্যাডমিন ভিউ',add:'যোগ করুন',edit:'এডিট',close:'বন্ধ করুন',
+      savedItems:'সংরক্ষিত',saveItem:'সংরক্ষণ করুন',savedItem:'সংরক্ষিত হয়েছে',unsavedItem:'সংরক্ষণ সরানো হয়েছে',
+      loginToSave:'সংরক্ষণ করতে আগে লগইন করুন।',noSaved:'এখনো কিছু সংরক্ষণ করেননি। পছন্দের লেখায় “সংরক্ষণ করুন” চাপুন।',
+      popular:'সবচেয়ে বেশি পড়া',listen:'শুনুন',stopListen:'থামান',fontSmaller:'লেখা ছোট করুন',fontLarger:'লেখা বড় করুন',
+      reply:'উত্তর দিন',draft:'খসড়া',scheduled:'নির্ধারিত',status:'অবস্থা',publishedStatus:'প্রকাশিত',publishAt:'প্রকাশের সময় (ঐচ্ছিক)',
+      dashboard:'ড্যাশবোর্ড',totalViews:'মোট পড়া',totalLikes:'মোট পছন্দ',totalComments:'মোট মন্তব্য',
+      totalSubscribers:'সাবস্ক্রাইবার',totalPosts:'মোট লেখা',unreadMsgs:'অপঠিত বার্তা',
+      postManage:'সব লেখা ব্যবস্থাপনা',report:'লেখাভিত্তিক রিপোর্ট',exportCsv:'CSV ডাউনলোড',
+      addCategory:'বিভাগ যোগ করুন',editCategory:'বিভাগ এডিট',categoryName:'বিভাগের নাম',
+      emptyFeed:'এখনো কিছু প্রকাশিত হয়নি',emptyWriting:'এই বিভাগে এখনো লেখা নেই',
+      emptyWork:'এখনো কোনো কাজ যোগ হয়নি',emptyReviews:'এখনো কোনো বুক রিভিউ নেই',
+      emptyHint:'শীঘ্রই নতুন লেখা আসবে, ইনশাআল্লাহ।',deleted:'মুছে ফেলা হয়েছে।',updated:'আপডেট হয়েছে।',
+      waitComment:'একটু অপেক্ষা করুন — দুটি মন্তব্যের মাঝে অন্তত ২০ সেকেন্ড বিরতি দিন।',
+      duplicateComment:'একই মন্তব্য আবার পাঠানো যাবে না।',
+      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন'},
+    en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
+      savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
+      loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
+      popular:'Most read',listen:'Listen',stopListen:'Stop',fontSmaller:'Smaller text',fontLarger:'Larger text',
+      reply:'Reply',draft:'Draft',scheduled:'Scheduled',status:'Status',publishedStatus:'Published',publishAt:'Publish at (optional)',
+      dashboard:'Dashboard',totalViews:'Total views',totalLikes:'Total likes',totalComments:'Total comments',
+      totalSubscribers:'Subscribers',totalPosts:'Total posts',unreadMsgs:'Unread messages',
+      postManage:'Manage all posts',report:'Per-post report',exportCsv:'Download CSV',
+      addCategory:'Add category',editCategory:'Edit category',categoryName:'Category name',
+      emptyFeed:'Nothing published yet',emptyWriting:'No writings in this category yet',
+      emptyWork:'No work added yet',emptyReviews:'No book reviews yet',
+      emptyHint:'New writings are coming soon, in shaa Allah.',deleted:'Deleted.',updated:'Updated.',
+      waitComment:'Please wait — leave at least 20 seconds between comments.',
+      duplicateComment:'The same comment cannot be sent again.',
+      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image'},
+    ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
+      savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
+      loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
+      popular:'سب سے زیادہ پڑھی گئی',listen:'سنیں',stopListen:'روکیں',fontSmaller:'متن چھوٹا کریں',fontLarger:'متن بڑا کریں',
+      reply:'جواب دیں',draft:'مسودہ',scheduled:'مقررہ',status:'حالت',publishedStatus:'شائع شدہ',publishAt:'اشاعت کا وقت (اختیاری)',
+      dashboard:'ڈیش بورڈ',totalViews:'کل مطالعہ',totalLikes:'کل پسند',totalComments:'کل تبصرے',
+      totalSubscribers:'سبسکرائبرز',totalPosts:'کل تحریریں',unreadMsgs:'ناخواندہ پیغامات',
+      postManage:'تمام تحریروں کی ترتیب',report:'تحریر وار رپورٹ',exportCsv:'CSV ڈاؤن لوڈ',
+      addCategory:'زمرہ شامل کریں',editCategory:'زمرے میں ترمیم',categoryName:'زمرے کا نام',
+      emptyFeed:'ابھی کچھ شائع نہیں ہوا',emptyWriting:'اس زمرے میں ابھی کوئی تحریر نہیں',
+      emptyWork:'ابھی کوئی کام شامل نہیں',emptyReviews:'ابھی کتابوں کے جائزے نہیں',
+      emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
+      waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
+      duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
+      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں'},
+    ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
+      savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
+      loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
+      popular:'الأكثر قراءة',listen:'استمع',stopListen:'أوقف',fontSmaller:'نص أصغر',fontLarger:'نص أكبر',
+      reply:'رد',draft:'مسودة',scheduled:'مجدول',status:'الحالة',publishedStatus:'منشور',publishAt:'وقت النشر (اختياري)',
+      dashboard:'لوحة المعلومات',totalViews:'مجموع المشاهدات',totalLikes:'مجموع الإعجاب',totalComments:'مجموع التعليقات',
+      totalSubscribers:'المشتركون',totalPosts:'مجموع المنشورات',unreadMsgs:'رسائل غير مقروءة',
+      postManage:'إدارة كل المنشورات',report:'تقرير كل منشور',exportCsv:'تنزيل CSV',
+      addCategory:'أضف فئة',editCategory:'حرّر الفئة',categoryName:'اسم الفئة',
+      emptyFeed:'لا شيء منشور بعد',emptyWriting:'لا كتابات في هذه الفئة بعد',
+      emptyWork:'لا أعمال مضافة بعد',emptyReviews:'لا مراجعات كتب بعد',
+      emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
+      waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
+      duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
+      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة'}
+  };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
-      AUTH_STRINGS.en[key] || key;
+      (EXTRA_STRINGS[currentLang] && EXTRA_STRINGS[currentLang][key]) ||
+      AUTH_STRINGS.en[key] || EXTRA_STRINGS.en[key] || key;
   }
   function el(tag, className, text){
     var node = document.createElement(tag);
@@ -2385,62 +2630,126 @@
     }
     return card;
   }
-  function renderMyMessages(markSeen){
-    var wrap = document.getElementById('myMessages');
-    var list = document.getElementById('myMessagesList');
-    if (!wrap || !list) return;
-    if (!sb || !currentUser){ wrap.hidden = true; return; }
-    wrap.hidden = false;
+  /* ——— chat thread UI (Messenger-style) ——— */
+  var chatPollTimer = null;
+  var inboxPollTimer = null;
+  function chatBubble(item){
+    var wrap = el('div', 'chat-row ' + (item.own ? 'own' : 'other'));
+    var bubble = el('div', 'chat-bubble');
+    if (!item.own && item.name)
+      bubble.appendChild(el('div', 'chat-name', item.name));
+    if (item.body) bubble.appendChild(el('p', 'chat-text', item.body));
+    var link = safeHttpUrl(item.link);
+    if (link){
+      var a = el('a', 'chat-link', link);
+      a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      bubble.appendChild(a);
+    }
+    var imgUrl = safeHttpUrl(item.image);
+    if (imgUrl){
+      var img = document.createElement('img');
+      img.className = 'chat-img';
+      img.src = imgUrl;
+      img.alt = '';
+      img.loading = 'lazy';
+      bubble.appendChild(img);
+    }
+    bubble.appendChild(el('div', 'chat-time',
+      fmtTime(item.at) + (item.status ? ' · ' + item.status : '')));
+    wrap.appendChild(bubble);
+    return wrap;
+  }
+  function mergeThread(messages, replies, ownIsSender){
+    var items = [];
+    (messages || []).forEach(function(m){
+      items.push({ own: ownIsSender, name: m.display_name || '',
+        body: m.body || '', link: m.link_url, image: m.image_url,
+        at: m.created_at, isRead: !!m.is_read, kind: 'message' });
+    });
+    (replies || []).forEach(function(r){
+      items.push({ own: !ownIsSender, name: 'Morsalin Sihab',
+        body: r.body || '', at: r.created_at, kind: 'reply' });
+    });
+    items.sort(function(a, b){
+      return Date.parse(a.at) - Date.parse(b.at);
+    });
+    return items;
+  }
+  function paintThread(box, items, emptyText){
+    var nearBottom = box.scrollHeight - box.scrollTop -
+      box.clientHeight < 120;
+    var prevTop = box.scrollTop;
+    box.textContent = '';
+    if (!items.length){
+      box.appendChild(el('p', 'chat-empty', emptyText));
+      return;
+    }
+    var lastOwnIndex = -1;
+    items.forEach(function(item, i){ if (item.own) lastOwnIndex = i; });
+    items.forEach(function(item, i){
+      if (i === lastOwnIndex && item.kind === 'message')
+        item.status = item.isRead ? '✓✓ ' + at('seen') : '✓ ' + at('sent');
+      box.appendChild(chatBubble(item));
+    });
+    if (nearBottom || prevTop === 0) box.scrollTop = box.scrollHeight;
+    else box.scrollTop = prevTop;
+  }
+  function renderChatThread(markSeen){
+    var box = document.getElementById('chatThread');
+    if (!box) return;
+    if (!sb || !currentUser){
+      box.textContent = '';
+      box.appendChild(el('p', 'chat-empty', at('loginToComment')));
+      return;
+    }
     var uid = currentUser.id;
     var seenAt = lastSeenRepliesAt();
-    list.textContent = '';
-    list.appendChild(el('p', 'admin-empty', at('loading')));
     sb.from('messages').select('*').eq('user_id', uid)
-      .order('created_at', { ascending: false }).limit(100)
+      .order('created_at', { ascending: true }).limit(300)
       .then(function(res){
         if (!currentUser || currentUser.id !== uid) return null;
-        list.textContent = '';
         if (res.error){
-          list.appendChild(el('p', 'admin-empty', res.error.message));
+          box.textContent = '';
+          box.appendChild(el('p', 'chat-empty', res.error.message));
           return null;
         }
-        if (!res.data || !res.data.length){
-          list.appendChild(el('p', 'admin-empty', at('noMyMessages')));
-          if (markSeen){ markRepliesSeen(); renderAuthBar(); }
-          return null;
-        }
-        var messages = res.data;
+        var messages = res.data || [];
         return fetchReplies(messages.map(function(m){ return m.id; }))
           .then(function(r2){
             if (!currentUser || currentUser.id !== uid) return;
-            var byMessage = groupReplies(r2.error ? [] : r2.data);
-            var latestReplyAt = 0;
-            messages.forEach(function(m){
-              var replies = byMessage[m.id] || [];
-              replies.forEach(function(r){
-                var t = Date.parse(r.created_at);
-                if (!isNaN(t) && t > latestReplyAt) latestReplyAt = t;
-              });
-              list.appendChild(messageCard(m, {
-                replies: replies, highlightAfter: seenAt
-              }));
+            var replies = r2.error ? [] : r2.data;
+            paintThread(box, mergeThread(messages, replies, true),
+              at('noMyMessages'));
+            var latest = 0;
+            (replies || []).forEach(function(r){
+              var t = Date.parse(r.created_at);
+              if (!isNaN(t) && t > latest) latest = t;
             });
-            if (r2.error)
-              list.appendChild(el('p', 'admin-empty', r2.error.message));
-            if (markSeen){
-              markRepliesSeen(latestReplyAt
-                ? new Date(latestReplyAt).toISOString() : undefined);
+            if (markSeen || latest > seenAt){
+              markRepliesSeen(latest
+                ? new Date(latest).toISOString() : undefined);
               renderAuthBar();
             }
           });
-      })
-      .catch(function(err){
-        list.textContent = '';
-        list.appendChild(el('p', 'admin-empty',
-          err && err.message ? err.message : String(err)));
-      });
+      }).catch(function(){});
   }
-
+  function startChatPolling(){
+    stopChatPolling();
+    chatPollTimer = setInterval(function(){
+      if (document.getElementById('messageModal').hidden){
+        stopChatPolling();
+        return;
+      }
+      renderChatThread(false);
+    }, 10000);
+  }
+  function stopChatPolling(){
+    if (chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer = null; }
+  }
+  function closeMessage(){
+    stopChatPolling();
+    document.getElementById('messageModal').hidden = true;
+  }
   /* ——— header auth bar ——— */
   function renderAuthBar(){
     var bar = document.getElementById('authBar');
@@ -2472,6 +2781,26 @@
     }
     myBtn.addEventListener('click', function(){ openMessage(true); });
     bar.appendChild(myBtn);
+    var savedBtn = el('button', 'auth-btn', '🔖 ' + at('savedItems'));
+    savedBtn.type = 'button';
+    savedBtn.addEventListener('click', openSaved);
+    bar.appendChild(savedBtn);
+    if (anyPerm()){
+      var viewBtn = el('button', 'auth-btn',
+        adminView ? '👁 ' + at('normalView') : '🛠 ' + at('adminView'));
+      viewBtn.type = 'button';
+      viewBtn.setAttribute('aria-pressed', adminView ? 'true' : 'false');
+      viewBtn.addEventListener('click', function(){
+        adminView = !adminView;
+        renderAuthBar();
+        rerenderLists();
+        renderSearch();
+        if (!document.getElementById('view-article').hidden) route(false);
+        if (!document.getElementById('view-admin').hidden) renderAdmin();
+        showToast(adminView ? at('adminView') : at('normalView'));
+      });
+      bar.appendChild(viewBtn);
+    }
     if (anyPerm()){
       var adminBtn = el('button', 'auth-btn');
       adminBtn.type = 'button';
@@ -2571,13 +2900,15 @@
   function openMessage(showMine){
     applyAuthTexts();
     showMsg('messageMsg', '');
+    var area = document.getElementById('messageBody');
+    area.placeholder = at('typeMessage');
+    area.setAttribute('aria-label', at('typeMessage'));
+    document.getElementById('chatAttachBtn')
+      .setAttribute('aria-label', at('attach'));
     document.getElementById('messageModal').hidden = false;
-    renderMyMessages(!!showMine);
-    if (showMine){
-      var wrap = document.getElementById('myMessages');
-      if (wrap && wrap.scrollIntoView)
-        setTimeout(function(){ wrap.scrollIntoView({ block: 'start' }); }, 60);
-    }
+    renderChatThread(true);
+    startChatPolling();
+    setTimeout(function(){ area.focus(); }, 80);
   }
   function busy(form, on){
     form.querySelectorAll('button[type="submit"]').forEach(function(b){ b.disabled = on; });
@@ -2606,19 +2937,30 @@
         showMsg('authMsg', at('googleUnavailable'), true);
       });
     });
-    document.getElementById('messageClose').addEventListener('click', function(){
-      document.getElementById('messageModal').hidden = true;
+    document.getElementById('messageClose').addEventListener('click', closeMessage);
+    document.getElementById('chatAttachBtn').addEventListener('click', function(){
+      var attach = document.getElementById('chatAttach');
+      attach.hidden = !attach.hidden;
+    });
+    document.getElementById('messageBody').addEventListener('keydown', function(event){
+      if (event.key === 'Enter' && !event.shiftKey){
+        event.preventDefault();
+        document.getElementById('messageForm').requestSubmit();
+      }
     });
     ['authModal', 'messageModal'].forEach(function(id){
       var overlay = document.getElementById(id);
       overlay.addEventListener('click', function(event){
-        if (event.target === overlay) overlay.hidden = true;
+        if (event.target === overlay){
+          if (id === 'messageModal') closeMessage();
+          else overlay.hidden = true;
+        }
       });
     });
     document.addEventListener('keydown', function(event){
       if (event.key === 'Escape'){
         document.getElementById('authModal').hidden = true;
-        document.getElementById('messageModal').hidden = true;
+        closeMessage();
       }
     });
 
@@ -2707,12 +3049,10 @@
           busy(form, false);
           if (res.error) showMsg('messageMsg', res.error.message, true);
           else {
-            showMsg('messageMsg', at('msgSent'));
+            showMsg('messageMsg', '');
             form.reset();
-            renderMyMessages(false);
-            setTimeout(function(){
-              document.getElementById('messageModal').hidden = true;
-            }, 1400);
+            document.getElementById('chatAttach').hidden = true;
+            renderChatThread(false);
           }
         });
       }
@@ -2734,6 +3074,86 @@
     return entry.item.dbId ? String(entry.item.dbId)
       : entry.kind + '-' + entry.index;
   }
+  var lastCommentAt = 0, lastCommentBody = '', lastCommentUser = '';
+  function commentSpamError(text){
+    var now = Date.now();
+    var uid = currentUser ? currentUser.id : '';
+    var storedAt = 0, storedBody = '';
+    try {
+      var raw = window.localStorage.getItem('ms-last-comment-' + uid);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        storedAt = parsed.at || 0;
+        storedBody = parsed.body || '';
+      }
+    } catch (e) {}
+    var prevAt = Math.max(lastCommentUser === uid ? lastCommentAt : 0, storedAt);
+    var prevBody = lastCommentUser === uid && lastCommentBody
+      ? lastCommentBody : storedBody;
+    if (prevBody && prevBody === text) return at('duplicateComment');
+    if (prevAt && now - prevAt < 20000) return at('waitComment');
+    return '';
+  }
+  function markCommentSent(text){
+    lastCommentAt = Date.now();
+    lastCommentBody = text;
+    lastCommentUser = currentUser ? currentUser.id : '';
+    try {
+      window.localStorage.setItem('ms-last-comment-' + lastCommentUser,
+        JSON.stringify({ at: lastCommentAt, body: text }));
+    } catch (e) {}
+  }
+  function commentForm(postId, parentId, reload, compact){
+    var form = el('form', 'comment-form' + (compact ? ' reply-box' : ''));
+    var label = el('label', 'field');
+    var area = document.createElement('textarea');
+    area.maxLength = 2000;
+    area.placeholder = at('commentPh');
+    area.required = true;
+    label.appendChild(area);
+    form.appendChild(label);
+    var btn = el('button', 'primary-btn',
+      parentId ? at('reply') : at('commentBtn'));
+    btn.type = 'submit';
+    form.appendChild(btn);
+    var msg = el('p', 'form-msg');
+    msg.setAttribute('role', 'status');
+    msg.hidden = true;
+    form.appendChild(msg);
+    function fail(text){
+      msg.textContent = text;
+      msg.className = 'form-msg error';
+      msg.hidden = false;
+    }
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      var text = area.value.trim();
+      if (!text) return;
+      if (/(https?:\/\/|www\.)/i.test(text)){ fail(at('noLinks')); return; }
+      var spam = commentSpamError(text);
+      if (spam){ fail(spam); return; }
+      if (!sb || !currentUser) return;
+      btn.disabled = true;
+      var payload = {
+        post_id: postId, user_id: currentUser.id,
+        display_name: displayNameOf(currentUser, currentProfile), body: text
+      };
+      if (parentId) payload.parent_id = parentId;
+      sb.from('comments').insert(payload).then(function(res){
+        btn.disabled = false;
+        if (res.error){ fail(res.error.message); return; }
+        markCommentSent(text);
+        area.value = '';
+        msg.hidden = true;
+        showToast(at('saved'));
+        if (reload) reload();
+      }).catch(function(err){
+        btn.disabled = false;
+        fail(err && err.message ? err.message : String(err));
+      });
+    });
+    return form;
+  }
   function appendComments(page, entry){
     var section = el('section', 'comments');
     section.appendChild(el('h2', '', at('comments')));
@@ -2741,51 +3161,9 @@
     list.appendChild(el('p', 'comments-empty', at('loading')));
     section.appendChild(list);
     var postId = commentPostId(entry);
-
+    function reload(){ loadComments(list, postId); }
     if (currentUser){
-      var form = el('form', 'comment-form');
-      var label = el('label', 'field');
-      var area = document.createElement('textarea');
-      area.maxLength = 2000;
-      area.placeholder = at('commentPh');
-      area.required = true;
-      label.appendChild(area);
-      form.appendChild(label);
-      var btn = el('button', 'primary-btn', at('commentBtn'));
-      btn.type = 'submit';
-      form.appendChild(btn);
-      var msg = el('p', 'form-msg');
-      msg.setAttribute('role', 'status');
-      msg.hidden = true;
-      form.appendChild(msg);
-      form.addEventListener('submit', function(event){
-        event.preventDefault();
-        var text = area.value.trim();
-        if (/(https?:\/\/|www\.)/i.test(text)){
-          msg.textContent = at('noLinks');
-          msg.className = 'form-msg error';
-          msg.hidden = false;
-          return;
-        }
-        if (!sb || !text) return;
-        btn.disabled = true;
-        sb.from('comments').insert({
-          post_id: postId, user_id: currentUser.id,
-          display_name: displayNameOf(currentUser, currentProfile), body: text
-        }).then(function(res){
-          btn.disabled = false;
-          if (res.error){
-            msg.textContent = res.error.message;
-            msg.className = 'form-msg error';
-            msg.hidden = false;
-          } else {
-            area.value = '';
-            msg.hidden = true;
-            loadComments(list, postId);
-          }
-        });
-      });
-      section.appendChild(form);
+      section.appendChild(commentForm(postId, null, reload, false));
     } else {
       var prompt = el('p', 'comments-empty', at('loginToComment') + ' ');
       var loginBtn = el('button', 'ghost-btn', at('login'));
@@ -2795,45 +3173,141 @@
       section.appendChild(prompt);
     }
     page.appendChild(section);
-    loadComments(list, postId);
+    reload();
   }
-  function commentNode(comment, reload){
+  function commentNode(comment, reload, likeInfo, postId){
     var node = el('div', 'comment');
     var head = el('div', 'comment-head');
     head.appendChild(el('span', 'comment-name', comment.display_name || ''));
     head.appendChild(el('span', 'comment-time', fmtTime(comment.created_at)));
+    node.appendChild(head);
+    node.appendChild(el('p', 'comment-body', comment.body || ''));
+    var actions = el('div', 'comment-actions');
+    var info = (likeInfo && likeInfo[comment.id]) || { count: 0, mine: false };
+    var likeBtn = el('button', 'mini-btn');
+    likeBtn.type = 'button';
+    function paint(){
+      likeBtn.textContent = (info.mine ? '♥ ' : '♡ ') +
+        at('like') + ' · ' + formatNumber(info.count);
+      likeBtn.setAttribute('aria-pressed', info.mine ? 'true' : 'false');
+    }
+    paint();
+    likeBtn.addEventListener('click', function(){
+      if (!currentUser){ showToast(at('loginToLike')); openAuth('signin'); return; }
+      if (!sb) return;
+      var was = info.mine;
+      info.mine = !was;
+      info.count = Math.max(0, info.count + (was ? -1 : 1));
+      paint();
+      likeBtn.disabled = true;
+      var query = was
+        ? sb.from('comment_likes').delete()
+            .eq('comment_id', comment.id).eq('user_id', currentUser.id)
+        : sb.from('comment_likes').insert({
+            comment_id: comment.id, user_id: currentUser.id });
+      query.then(function(res){
+        likeBtn.disabled = false;
+        if (res.error){
+          info.mine = was;
+          info.count = Math.max(0, info.count + (was ? 1 : -1));
+          paint();
+          showToast(res.error.message);
+        }
+      }).catch(function(err){
+        likeBtn.disabled = false;
+        showToast(err && err.message ? err.message : String(err));
+      });
+    });
+    actions.appendChild(likeBtn);
+    if (currentUser && postId){
+      var replyBtn = el('button', 'mini-btn', at('reply'));
+      replyBtn.type = 'button';
+      var replySlot = el('div', '');
+      replyBtn.addEventListener('click', function(){
+        if (replySlot.firstChild){ replySlot.textContent = ''; return; }
+        replySlot.appendChild(commentForm(postId,
+          comment.parent_id || comment.id, reload, true));
+        var area = replySlot.querySelector('textarea');
+        if (area) area.focus();
+      });
+      actions.appendChild(replyBtn);
+      node.appendChild(actions);
+      node.appendChild(replySlot);
+    } else {
+      node.appendChild(actions);
+    }
     var canDelete = currentUser &&
       (comment.user_id === currentUser.id || hasPerm('moderate_comments'));
     if (canDelete){
-      var del = el('button', 'comment-del', at('delete'));
+      var del = el('button', 'mini-btn danger', at('delete'));
       del.type = 'button';
       del.addEventListener('click', function(){
         if (!window.confirm(at('confirmDelete'))) return;
         sb.from('comments').delete().eq('id', comment.id).then(function(res){
-          if (!res.error && reload) reload();
+          if (res.error){ showToast(res.error.message); return; }
+          showToast(at('deleted'));
+          if (reload) reload();
         });
       });
-      head.appendChild(del);
+      actions.appendChild(del);
     }
-    node.appendChild(head);
-    node.appendChild(el('p', 'comment-body', comment.body || ''));
     return node;
   }
   function loadComments(list, postId){
     if (!sb){ list.textContent = ''; return; }
     sb.from('comments').select('*').eq('post_id', postId)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: true }).limit(500)
       .then(function(res){
-        list.textContent = '';
         if (res.error || !res.data || !res.data.length){
-          list.appendChild(el('p', 'comments-empty', at('noComments')));
-          return;
+          list.textContent = '';
+          list.appendChild(el('p', 'comments-empty',
+            res.error ? res.error.message : at('noComments')));
+          return null;
         }
-        res.data.forEach(function(comment){
-          list.appendChild(commentNode(comment, function(){
-            loadComments(list, postId);
-          }));
-        });
+        var comments = res.data;
+        var ids = comments.map(function(c){ return c.id; });
+        return sb.from('comment_likes').select('comment_id,user_id')
+          .in('comment_id', ids).limit(5000)
+          .then(function(likeRes){
+            var likeInfo = {};
+            if (!likeRes.error && likeRes.data){
+              likeRes.data.forEach(function(row){
+                if (!likeInfo[row.comment_id])
+                  likeInfo[row.comment_id] = { count: 0, mine: false };
+                likeInfo[row.comment_id].count++;
+                if (currentUser && row.user_id === currentUser.id)
+                  likeInfo[row.comment_id].mine = true;
+              });
+            }
+            list.textContent = '';
+            var byId = {};
+            comments.forEach(function(c){ byId[c.id] = c; });
+            var children = {};
+            var roots = [];
+            comments.forEach(function(c){
+              if (c.parent_id && byId[c.parent_id]){
+                if (!children[c.parent_id]) children[c.parent_id] = [];
+                children[c.parent_id].push(c);
+              } else roots.push(c);
+            });
+            function reload(){ loadComments(list, postId); }
+            roots.forEach(function(comment){
+              list.appendChild(commentNode(comment, reload, likeInfo, postId));
+              var kids = children[comment.id] || [];
+              if (kids.length){
+                var box = el('div', 'comment-replies');
+                kids.forEach(function(kid){
+                  box.appendChild(commentNode(kid, reload, likeInfo, postId));
+                });
+                list.appendChild(box);
+              }
+            });
+          });
+      })
+      .catch(function(err){
+        list.textContent = '';
+        list.appendChild(el('p', 'comments-empty',
+          err && err.message ? err.message : String(err)));
       });
   }
 
@@ -2850,11 +3324,14 @@
     var pid = entryPostId(entry);
     var p = el('p', 'card-stats',
       '♥ ' + formatNumber(likeCounts[pid] || 0) +
-      ' · 👁 ' + formatNumber(viewCounts[pid] || 0));
+      ' · 👁 ' + formatNumber(viewCounts[pid] || 0) + '  ');
+    p.appendChild(bookmarkButton(entry));
     container.appendChild(p);
+    paintBookmarkButtons();
     return p;
   }
   function rerenderLists(){
+    renderAdminBars();
     renderFeed();
     renderArticles(activeCategory);
     renderProjects();
@@ -2863,10 +3340,14 @@
   function fetchCounts(){
     if (!sb) return;
     var uid = currentUser ? currentUser.id : null;
-    Promise.all([
+    var queries = [
       sb.from('likes').select('post_id,user_id').limit(5000),
       sb.from('post_views').select('post_id,views').limit(5000)
-    ]).then(function(results){
+    ];
+    queries.push(uid
+      ? sb.from('bookmarks').select('post_id').eq('user_id', uid).limit(1000)
+      : Promise.resolve({ data: [] }));
+    Promise.all(queries).then(function(results){
       var likesRes = results[0], viewsRes = results[1];
       if (!likesRes.error && likesRes.data){
         likeCounts = {}; myLikes = {};
@@ -2880,6 +3361,11 @@
         viewsRes.data.forEach(function(row){
           viewCounts[row.post_id] = Number(row.views) || 0;
         });
+      }
+      var bmRes = results[2];
+      if (bmRes && !bmRes.error && bmRes.data){
+        myBookmarks = {};
+        bmRes.data.forEach(function(row){ myBookmarks[row.post_id] = true; });
       }
       rerenderLists();
       if (currentArticle &&
@@ -3100,6 +3586,520 @@
     strip.hidden = false;
   }
 
+  /* ——— admin view / inline editing / bookmarks / tools ——— */
+  function emptyState(title){
+    var li = el('li', 'empty-state');
+    li.appendChild(el('b', '', title));
+    if (dbLoaded) li.appendChild(el('span', '', at('emptyHint')));
+    return li;
+  }
+  function renderPopular(){
+    var sec = document.getElementById('popularSec');
+    if (!sec) return;
+    var top = allItems().map(function(entry){
+      return { entry: entry, views: viewCounts[entryPostId(entry)] || 0 };
+    }).filter(function(x){ return x.views > 0; })
+      .sort(function(a, b){ return b.views - a.views; }).slice(0, 5);
+    sec.textContent = '';
+    if (!top.length){ sec.hidden = true; return; }
+    sec.appendChild(el('h3', '', '★ ' + at('popular')));
+    var ol = document.createElement('ol');
+    top.forEach(function(x){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = readHash(x.entry);
+      setLocalizedText(a, x.entry.title, x.entry.item.originalLang);
+      li.appendChild(a);
+      li.appendChild(el('span', 'pop-meta',
+        ' · 👁 ' + formatNumber(x.views)));
+      ol.appendChild(li);
+    });
+    sec.appendChild(ol);
+    sec.hidden = false;
+  }
+  function renderCategoryOptions(){
+    var box = document.getElementById('catOptions');
+    if (!box) return;
+    box.textContent = '';
+    CATEGORIES.forEach(function(cat){
+      var wrap = el('span', 'cat-wrap');
+      var btn = el('button', '', localized(cat.name, 'bn') || cat.slug);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed',
+        activeCategory === cat.slug ? 'true' : 'false');
+      btn.addEventListener('click', function(){
+        renderArticles(activeCategory === cat.slug ? null : cat.slug);
+      });
+      wrap.appendChild(btn);
+      if (isAdminView() && hasPerm('publish')){
+        var editBtn = el('button', 'mini-btn', '✎ ' + at('edit'));
+        editBtn.type = 'button';
+        editBtn.setAttribute('aria-label', at('editCategory'));
+        editBtn.addEventListener('click', function(){ openCategoryEditor(cat); });
+        wrap.appendChild(editBtn);
+        var delBtn = el('button', 'mini-btn danger', '✕');
+        delBtn.type = 'button';
+        delBtn.setAttribute('aria-label', at('delete'));
+        delBtn.addEventListener('click', function(){
+          if (!window.confirm(at('confirmDelete'))) return;
+          sb.from('categories').delete().eq('id', cat.id).then(function(res){
+            if (res.error){ showToast(res.error.message); return; }
+            if (activeCategory === cat.slug) activeCategory = null;
+            showToast(at('deleted'));
+            loadCategories();
+          });
+        });
+        wrap.appendChild(delBtn);
+      }
+      box.appendChild(wrap);
+    });
+  }
+  function renderAdminBars(){
+    var bars = [
+      ['feedAdminBar', 'post'], ['writingAdminBar', 'article'],
+      ['workAdminBar', 'project'], ['reviewsAdminBar', 'review']
+    ];
+    bars.forEach(function(pair){
+      var bar = document.getElementById(pair[0]);
+      if (!bar) return;
+      bar.textContent = '';
+      if (!isAdminView() || !hasPerm('publish')) return;
+      var addBtn = el('button', 'add-btn',
+        '+ ' + at('add') + ' · ' + at('t_' + pair[1]));
+      addBtn.type = 'button';
+      addBtn.addEventListener('click', function(){
+        openPostEditor(pair[1], null);
+      });
+      bar.appendChild(addBtn);
+      if (pair[1] === 'article'){
+        var catBtn = el('button', 'add-btn', '+ ' + at('addCategory'));
+        catBtn.type = 'button';
+        catBtn.addEventListener('click', function(){ openCategoryEditor(null); });
+        bar.appendChild(catBtn);
+      }
+    });
+  }
+  function appendCardAdmin(container, entry){
+    if (!isAdminView() || !hasPerm('publish') || !entry.item._db) return;
+    var row = el('div', 'card-admin');
+    var editBtn = el('button', 'mini-btn', '✎ ' + at('edit'));
+    editBtn.type = 'button';
+    editBtn.addEventListener('click', function(){
+      openPostEditor(entry.kind, entry.item._row);
+    });
+    row.appendChild(editBtn);
+    var delBtn = el('button', 'mini-btn danger', at('delete'));
+    delBtn.type = 'button';
+    delBtn.addEventListener('click', function(){ deletePost(entry.item._row); });
+    row.appendChild(delBtn);
+    container.appendChild(row);
+  }
+  function deletePost(row){
+    if (!row || !sb) return;
+    if (!window.confirm(at('confirmDelete'))) return;
+    sb.from('posts').delete().eq('id', row.id).then(function(res){
+      if (res.error){ showToast(res.error.message); return; }
+      showToast(at('deleted'));
+      if (currentArticle && currentArticle.item.dbId === row.id)
+        location.hash = '#feed';
+      loadDbPosts();
+      if (!document.getElementById('view-admin').hidden) renderAdmin();
+    });
+  }
+  function paintBookmarkButtons(){
+    document.querySelectorAll('[data-bookmark]').forEach(function(btn){
+      var saved = !!myBookmarks[btn.getAttribute('data-bookmark')];
+      btn.textContent = (saved ? '🔖 ' : '☆ ') + at('saveItem');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    });
+  }
+  function bookmarkButton(entry){
+    var pid = entryPostId(entry);
+    var btn = el('button', 'mini-btn');
+    btn.type = 'button';
+    btn.setAttribute('data-bookmark', pid);
+    btn.addEventListener('click', function(){
+      if (!currentUser){ showToast(at('loginToSave')); openAuth('signin'); return; }
+      if (!sb) return;
+      var was = !!myBookmarks[pid];
+      if (was) delete myBookmarks[pid]; else myBookmarks[pid] = true;
+      paintBookmarkButtons();
+      btn.disabled = true;
+      var query = was
+        ? sb.from('bookmarks').delete()
+            .eq('post_id', pid).eq('user_id', currentUser.id)
+        : sb.from('bookmarks').insert({ post_id: pid, user_id: currentUser.id });
+      query.then(function(res){
+        btn.disabled = false;
+        if (res.error){
+          if (was) myBookmarks[pid] = true; else delete myBookmarks[pid];
+          paintBookmarkButtons();
+          showToast(res.error.message);
+        } else {
+          showToast(was ? at('unsavedItem') : at('savedItem'));
+        }
+      }).catch(function(err){
+        btn.disabled = false;
+        showToast(err && err.message ? err.message : String(err));
+      });
+    });
+    return btn;
+  }
+  function openModal(titleText, buildBody){
+    var overlay = el('div', 'modal-overlay');
+    var modal = el('div', 'modal');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    var closeBtn = el('button', 'modal-close', '✕');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', at('close'));
+    function close(){ overlay.remove(); }
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function(event){
+      if (event.target === overlay) close();
+    });
+    modal.appendChild(closeBtn);
+    modal.appendChild(el('h2', '', titleText));
+    buildBody(modal, close);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    var first = modal.querySelector('input,textarea,select,button:not(.modal-close)');
+    if (first) first.focus();
+    return close;
+  }
+  function openSaved(){
+    openModal('🔖 ' + at('savedItems'), function(modal, close){
+      var saved = allItems().filter(function(entry){
+        return myBookmarks[entryPostId(entry)];
+      });
+      if (!saved.length){
+        modal.appendChild(el('p', 'admin-empty', at('noSaved')));
+        return;
+      }
+      saved.forEach(function(entry){
+        var div = el('div', 'saved-item');
+        var a = document.createElement('a');
+        a.href = readHash(entry);
+        setLocalizedText(a, entry.title, entry.item.originalLang);
+        a.addEventListener('click', close);
+        div.appendChild(a);
+        div.appendChild(el('p', 'admin-meta',
+          entry.typeLabel + ' · ' +
+          dateEntry(entry.item, entry.sortDate).text));
+        modal.appendChild(div);
+      });
+    });
+  }
+  function slugify(name){
+    var slug = String(name).toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!slug) slug = 'cat-' + Date.now().toString(36);
+    var base = slug, n = 2;
+    while (CATEGORIES.some(function(c){ return c.slug === slug; })){
+      slug = base + '-' + n; n++;
+    }
+    return slug;
+  }
+  function openCategoryEditor(cat){
+    openModal(cat ? at('editCategory') : at('addCategory'),
+      function(modal, close){
+        var form = el('form', '');
+        var nameIn = textInput();
+        nameIn.required = true;
+        nameIn.maxLength = 120;
+        if (cat) nameIn.value = localized(cat.name, 'bn') || '';
+        form.appendChild(field(at('categoryName'), nameIn));
+        var btn = el('button', 'primary-btn', at('save'));
+        btn.type = 'submit';
+        form.appendChild(btn);
+        var msg = el('p', 'form-msg');
+        msg.hidden = true;
+        form.appendChild(msg);
+        form.addEventListener('submit', function(event){
+          event.preventDefault();
+          var name = nameIn.value.trim();
+          if (!name || !sb) return;
+          btn.disabled = true;
+          var query;
+          if (cat){
+            var names = {};
+            Object.keys(cat.name || {}).forEach(function(l){ names[l] = cat.name[l]; });
+            names[currentLang] = name;
+            query = sb.from('categories').update({ name: names }).eq('id', cat.id);
+          } else {
+            var names2 = {};
+            names2[currentLang] = name;
+            var maxSort = CATEGORIES.reduce(function(m, c){
+              return Math.max(m, c.sort || 0);
+            }, 0);
+            query = sb.from('categories').insert({
+              slug: slugify(name), name: names2, sort: maxSort + 1
+            });
+          }
+          query.then(function(res){
+            btn.disabled = false;
+            if (res.error){
+              msg.textContent = res.error.message;
+              msg.className = 'form-msg error';
+              msg.hidden = false;
+              return;
+            }
+            showToast(cat ? at('updated') : at('saved'));
+            close();
+            loadCategories();
+          });
+        });
+        modal.appendChild(form);
+      });
+  }
+  function loadCategories(){
+    if (!sb) return;
+    sb.from('categories').select('*')
+      .order('sort', { ascending: true }).limit(100)
+      .then(function(res){
+        if (res.error || !res.data || !res.data.length) return;
+        CATEGORIES = res.data;
+        renderCategoryOptions();
+        renderArticles(activeCategory);
+      }).catch(function(){});
+  }
+  function jsonbText(value){
+    if (!value) return '';
+    if (typeof value === 'string') return value;
+    return value[currentLang] || value.bn || value.en ||
+      value.ar || value.ur || '';
+  }
+  function mergeJsonb(oldValue, text){
+    var out = {};
+    if (oldValue && typeof oldValue === 'object')
+      Object.keys(oldValue).forEach(function(l){ out[l] = oldValue[l]; });
+    out[currentLang] = text;
+    return out;
+  }
+  function buildPostForm(presetType, row, onDone){
+    var form = el('form', '');
+    var typeSel = document.createElement('select');
+    ['article', 'post', 'project', 'review'].forEach(function(type){
+      var opt = el('option', '', at('t_' + type));
+      opt.value = type;
+      typeSel.appendChild(opt);
+    });
+    typeSel.value = row ? row.type : (presetType || 'article');
+    form.appendChild(field(at('type'), typeSel));
+    var catSel = document.createElement('select');
+    var noneOpt = el('option', '', '—');
+    noneOpt.value = '';
+    catSel.appendChild(noneOpt);
+    CATEGORIES.forEach(function(cat){
+      var opt = el('option', '', localized(cat.name, 'bn') || cat.slug);
+      opt.value = cat.slug;
+      catSel.appendChild(opt);
+    });
+    if (row && row.category) catSel.value = categorySlugOf(row.category);
+    else if (activeCategory) catSel.value = activeCategory;
+    form.appendChild(field(at('category'), catSel));
+    var titleIn = textInput();
+    titleIn.required = true; titleIn.maxLength = 300;
+    if (row) titleIn.value = jsonbText(row.title);
+    form.appendChild(field(at('title'), titleIn));
+    var excerptIn = document.createElement('textarea');
+    excerptIn.maxLength = 1000;
+    if (row) excerptIn.value = jsonbText(row.excerpt);
+    form.appendChild(field(at('excerpt'), excerptIn));
+    var bodyIn = document.createElement('textarea');
+    bodyIn.required = true;
+    bodyIn.style.minHeight = '220px';
+    if (row) bodyIn.value = jsonbText(row.body);
+    form.appendChild(field(at('body'), bodyIn));
+    var coverIn = textInput('url');
+    if (row) coverIn.value = row.cover_url || '';
+    form.appendChild(field(at('coverUrl'), coverIn));
+    var tagsIn = textInput();
+    var oldTags = row ? row.tags : null;
+    var oldList = Array.isArray(oldTags) ? oldTags
+      : (oldTags && Array.isArray(oldTags.list) ? oldTags.list : []);
+    tagsIn.value = oldList.join(', ');
+    form.appendChild(field(at('tags'), tagsIn));
+    var authorIn = textInput();
+    authorIn.maxLength = 200;
+    if (oldTags && oldTags.author) authorIn.value = oldTags.author;
+    form.appendChild(field(at('author'), authorIn));
+    var ratingIn = textInput('number');
+    ratingIn.min = '0'; ratingIn.max = '5'; ratingIn.step = '0.5';
+    if (oldTags && oldTags.rating != null) ratingIn.value = oldTags.rating;
+    form.appendChild(field(at('ratingF'), ratingIn));
+    var statusSel = document.createElement('select');
+    [['published', at('publishedStatus')], ['draft', at('draft')]]
+      .forEach(function(pair){
+        var opt = el('option', '', pair[1]);
+        opt.value = pair[0];
+        statusSel.appendChild(opt);
+      });
+    statusSel.value = row && row.status === 'draft' ? 'draft' : 'published';
+    form.appendChild(field(at('status'), statusSel));
+    var publishAtIn = textInput('datetime-local');
+    if (row && row.publish_at){
+      var d = new Date(row.publish_at);
+      if (!isNaN(d.getTime())){
+        var pad = function(n){ return String(n).padStart(2, '0'); };
+        publishAtIn.value = d.getFullYear() + '-' + pad(d.getMonth() + 1) +
+          '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' +
+          pad(d.getMinutes());
+      }
+    }
+    form.appendChild(field(at('publishAt'), publishAtIn));
+    var btn = el('button', 'primary-btn',
+      row ? at('save') : at('publishBtn'));
+    btn.type = 'submit';
+    form.appendChild(btn);
+    var msg = el('p', 'form-msg');
+    msg.setAttribute('role', 'status');
+    msg.hidden = true;
+    form.appendChild(msg);
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      var cover = coverIn.value.trim() ? safeHttpUrl(coverIn.value) : '';
+      if (coverIn.value.trim() && !cover){
+        msg.textContent = at('badLink');
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+        return;
+      }
+      var tags = tagsIn.value.split(',').map(function(s){ return s.trim(); })
+        .filter(Boolean);
+      var extra = {};
+      if (authorIn.value.trim()) extra.author = authorIn.value.trim();
+      if (ratingIn.value !== '') extra.rating = Number(ratingIn.value);
+      var payload = {
+        type: typeSel.value,
+        category: catSel.value || null,
+        title: mergeJsonb(row && row.title, titleIn.value.trim()),
+        excerpt: mergeJsonb(row && row.excerpt, excerptIn.value.trim()),
+        body: mergeJsonb(row && row.body, bodyIn.value.trim()),
+        cover_url: cover || null,
+        tags: Object.keys(extra).length
+          ? { list: tags, author: extra.author || null,
+              rating: extra.rating != null ? extra.rating : null }
+          : tags,
+        status: statusSel.value,
+        publish_at: publishAtIn.value
+          ? new Date(publishAtIn.value).toISOString() : null
+      };
+      btn.disabled = true;
+      var query = row
+        ? sb.from('posts').update(payload).eq('id', row.id)
+        : sb.from('posts').insert(Object.assign(
+            { author_id: currentUser.id }, payload));
+      query.then(function(res){
+        btn.disabled = false;
+        if (res.error){
+          msg.textContent = res.error.message;
+          msg.className = 'form-msg error';
+          msg.hidden = false;
+          return;
+        }
+        showToast(row ? at('updated')
+          : (statusSel.value === 'draft' ? at('saved') : at('published')));
+        if (!row) form.reset();
+        loadDbPosts();
+        if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (onDone) onDone();
+      }).catch(function(err){
+        btn.disabled = false;
+        msg.textContent = err && err.message ? err.message : String(err);
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+      });
+    });
+    return form;
+  }
+  function openPostEditor(presetType, row){
+    openModal(row ? at('edit') + ' · ' + at('t_' + row.type)
+                  : '+ ' + at('add') + ' · ' + at('t_' + presetType),
+      function(modal, close){
+        modal.appendChild(buildPostForm(presetType, row, close));
+      });
+  }
+  var articleFontPx = 18.5;
+  try {
+    var savedFont = parseFloat(window.localStorage.getItem('ms-font-px'));
+    if (!isNaN(savedFont)) articleFontPx = Math.min(24, Math.max(15, savedFont));
+  } catch (e) {}
+  var speaking = false;
+  function stopSpeaking(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    speaking = false;
+  }
+  function appendArticleTools(page, entry){
+    var item = entry.item;
+    page.style.setProperty('--article-font', articleFontPx + 'px');
+    var tools = el('div', 'article-tools');
+    var badge = statusBadge(item);
+    if (badge) tools.appendChild(badge);
+    tools.appendChild(bookmarkButton(entry));
+    var smaller = el('button', 'mini-btn', 'A−');
+    smaller.type = 'button';
+    smaller.setAttribute('aria-label', at('fontSmaller'));
+    smaller.addEventListener('click', function(){
+      articleFontPx = Math.max(15, articleFontPx - 1);
+      page.style.setProperty('--article-font', articleFontPx + 'px');
+      try { window.localStorage.setItem('ms-font-px', String(articleFontPx)); }
+      catch (e) {}
+    });
+    tools.appendChild(smaller);
+    var larger = el('button', 'mini-btn', 'A+');
+    larger.type = 'button';
+    larger.setAttribute('aria-label', at('fontLarger'));
+    larger.addEventListener('click', function(){
+      articleFontPx = Math.min(24, articleFontPx + 1);
+      page.style.setProperty('--article-font', articleFontPx + 'px');
+      try { window.localStorage.setItem('ms-font-px', String(articleFontPx)); }
+      catch (e) {}
+    });
+    tools.appendChild(larger);
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance){
+      var listenBtn = el('button', 'mini-btn', '🔊 ' + at('listen'));
+      listenBtn.type = 'button';
+      listenBtn.addEventListener('click', function(){
+        if (speaking){
+          stopSpeaking();
+          listenBtn.textContent = '🔊 ' + at('listen');
+          return;
+        }
+        var text = [localized(entry.title, item.originalLang),
+          localized(entry.text, item.originalLang),
+          localized(item.body, item.originalLang)]
+          .filter(Boolean).join('. ');
+        if (!text) return;
+        stopSpeaking();
+        var utter = new window.SpeechSynthesisUtterance(text);
+        utter.lang = { bn:'bn-BD', en:'en-GB', ar:'ar-EG', ur:'ur-PK' }[currentLang];
+        utter.onend = utter.onerror = function(){
+          speaking = false;
+          listenBtn.textContent = '🔊 ' + at('listen');
+        };
+        speaking = true;
+        listenBtn.textContent = '⏹ ' + at('stopListen');
+        window.speechSynthesis.speak(utter);
+      });
+      tools.appendChild(listenBtn);
+    }
+    if (isAdminView() && hasPerm('publish') && item._db){
+      var editBtn = el('button', 'mini-btn', '✎ ' + at('edit'));
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function(){
+        openPostEditor(entry.kind, item._row);
+      });
+      tools.appendChild(editBtn);
+      var delBtn = el('button', 'mini-btn danger', at('delete'));
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', function(){ deletePost(item._row); });
+      tools.appendChild(delBtn);
+    }
+    page.appendChild(tools);
+    paintBookmarkButtons();
+  }
+
   /* ——— admin panel ——— */
   function adminSection(title){
     var sec = el('section', 'admin-sec');
@@ -3117,6 +4117,93 @@
     input.type = type || 'text';
     return input;
   }
+  function dashboardSection(){
+    var sec = adminSection(at('dashboard'));
+    var grid = el('div', 'stat-grid');
+    sec.appendChild(grid);
+    function card(label, value){
+      var c = el('div', 'stat-card');
+      c.appendChild(el('b', '', value == null ? '…' : formatNumber(value)));
+      c.appendChild(el('span', '', label));
+      grid.appendChild(c);
+      return c.querySelector('b');
+    }
+    var viewsEl = card(at('totalViews'),
+      Object.keys(viewCounts).reduce(function(a, k){ return a + viewCounts[k]; }, 0));
+    var likesEl = card(at('totalLikes'),
+      Object.keys(likeCounts).reduce(function(a, k){ return a + likeCounts[k]; }, 0));
+    var postsEl = card(at('totalPosts'), DB_ROWS.length);
+    var commentsEl = card(at('totalComments'), null);
+    var subsEl = card(at('totalSubscribers'), null);
+    var unreadEl = card(at('unreadMsgs'), null);
+    function countInto(table, target, filter){
+      var q = sb.from(table).select('id', { count: 'exact', head: true });
+      if (filter) q = filter(q);
+      q.then(function(res){
+        target.textContent = res.error ? '—'
+          : formatNumber(typeof res.count === 'number' ? res.count : 0);
+      }).catch(function(){ target.textContent = '—'; });
+    }
+    countInto('comments', commentsEl);
+    countInto('subscribers', subsEl);
+    countInto('messages', unreadEl, function(q){ return q.eq('is_read', false); });
+    return sec;
+  }
+  function postRowCard(row, showStats){
+    var card = el('div', 'admin-card');
+    var title = el('p', 'admin-body', jsonbText(row.title) || '—');
+    var scheduled = row.publish_at && Date.parse(row.publish_at) > Date.now();
+    if (row.status === 'draft')
+      title.appendChild(el('span', 'status-badge', at('draft')));
+    else if (scheduled)
+      title.appendChild(el('span', 'status-badge scheduled', at('scheduled')));
+    card.appendChild(title);
+    var meta = [at('t_' + row.type),
+      row.category ? categoryLabel(row.category) : '',
+      fmtTime(row.created_at)].filter(Boolean).join(' · ');
+    if (showStats)
+      meta += ' · 👁 ' + formatNumber(viewCounts[row.id] || 0) +
+        ' · ♥ ' + formatNumber(likeCounts[row.id] || 0);
+    card.appendChild(el('p', 'admin-meta', meta));
+    if (hasPerm('publish')){
+      var actions = el('div', 'row-actions');
+      var editBtn = el('button', 'ghost-btn', '✎ ' + at('edit'));
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function(){
+        openPostEditor(row.type, row);
+      });
+      actions.appendChild(editBtn);
+      var delBtn = el('button', 'ghost-btn', at('delete'));
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', function(){ deletePost(row); });
+      actions.appendChild(delBtn);
+      card.appendChild(actions);
+    }
+    return card;
+  }
+  function managePostsSection(){
+    var sec = adminSection(at('postManage'));
+    if (!DB_ROWS.length){
+      sec.appendChild(el('p', 'admin-empty',
+        dbLoaded ? at('emptyFeed') : at('loading')));
+      return sec;
+    }
+    DB_ROWS.forEach(function(row){ sec.appendChild(postRowCard(row, false)); });
+    return sec;
+  }
+  function reportSection(){
+    var sec = adminSection(at('report'));
+    var rows = DB_ROWS.slice().sort(function(a, b){
+      return (viewCounts[b.id] || 0) - (viewCounts[a.id] || 0);
+    });
+    if (!rows.length){
+      sec.appendChild(el('p', 'admin-empty',
+        dbLoaded ? at('emptyFeed') : at('loading')));
+      return sec;
+    }
+    rows.forEach(function(row){ sec.appendChild(postRowCard(row, true)); });
+    return sec;
+  }
   function renderAdmin(){
     applyAuthTexts();
     refreshAdminBadge();
@@ -3133,6 +4220,9 @@
       }
       return;
     }
+    box.appendChild(dashboardSection());
+    if (hasPerm('publish')) box.appendChild(managePostsSection());
+    if (hasPerm('publish')) box.appendChild(reportSection());
     if (hasPerm('read_messages')) box.appendChild(inboxSection());
     if (hasPerm('read_messages')) box.appendChild(subscribersSection());
     if (hasPerm('publish')) box.appendChild(publishSection());
@@ -3141,48 +4231,203 @@
   }
   function inboxSection(){
     var sec = adminSection(at('inbox'));
-    var list = el('div', '');
-    list.appendChild(el('p', 'admin-empty', at('loading')));
-    sec.appendChild(list);
-    function load(){
-      sb.from('messages').select('*')
-        .order('created_at', { ascending: false }).limit(100)
+    var container = el('div', '');
+    container.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(container);
+    var openUserId = null;
+    var cache = { messages: [], replies: [] };
+    function conversations(){
+      var byUser = {};
+      cache.messages.forEach(function(m){
+        if (!byUser[m.user_id])
+          byUser[m.user_id] = { userId: m.user_id, name: m.display_name || '',
+            messages: [], unread: 0 };
+        byUser[m.user_id].messages.push(m);
+        if (m.display_name) byUser[m.user_id].name = m.display_name;
+        if (!m.is_read) byUser[m.user_id].unread++;
+      });
+      return Object.keys(byUser).map(function(uid){
+        var convo = byUser[uid];
+        var ids = convo.messages.map(function(m){ return m.id; });
+        convo.replies = cache.replies.filter(function(r){
+          return ids.indexOf(r.message_id) !== -1;
+        });
+        var items = mergeThread(convo.messages, convo.replies, false);
+        convo.items = items;
+        convo.last = items[items.length - 1] || null;
+        return convo;
+      }).sort(function(a, b){
+        return Date.parse(b.last ? b.last.at : 0) -
+          Date.parse(a.last ? a.last.at : 0);
+      });
+    }
+    function renderList(){
+      container.textContent = '';
+      var convos = conversations();
+      if (!convos.length){
+        container.appendChild(el('p', 'admin-empty', at('noMessages')));
+        return;
+      }
+      var list = el('div', 'convo-list');
+      convos.forEach(function(convo){
+        var item = el('button', 'convo-item');
+        item.type = 'button';
+        var initial = (convo.name || '?').trim().charAt(0).toUpperCase() || '?';
+        item.appendChild(el('span', 'convo-avatar', initial));
+        var main = el('span', 'convo-main');
+        var nameRow = el('span', 'convo-name', convo.name || '—');
+        if (convo.unread)
+          nameRow.appendChild(el('span', 'auth-badge',
+            formatNumber(convo.unread)));
+        main.appendChild(nameRow);
+        var preview = convo.last
+          ? ((convo.last.own ? '↩ ' : '') +
+             (convo.last.body || convo.last.link ||
+              (convo.last.image ? '🖼' : '')))
+          : '';
+        main.appendChild(el('span', 'convo-preview', preview));
+        item.appendChild(main);
+        if (convo.last)
+          item.appendChild(el('span', 'convo-time', fmtTime(convo.last.at)));
+        item.addEventListener('click', function(){
+          openUserId = convo.userId;
+          renderThread(convo);
+          markConvoRead(convo);
+        });
+        list.appendChild(item);
+      });
+      container.appendChild(list);
+    }
+    function markConvoRead(convo){
+      if (!convo.unread) return;
+      sb.from('messages').update({ is_read: true })
+        .eq('user_id', convo.userId).eq('is_read', false)
         .then(function(res){
-          list.textContent = '';
-          if (res.error){
-            list.appendChild(el('p', 'admin-empty', res.error.message));
-            return null;
-          }
-          if (!res.data || !res.data.length){
-            list.appendChild(el('p', 'admin-empty', at('noMessages')));
-            return null;
-          }
-          var messages = res.data;
-          return fetchReplies(messages.map(function(m){ return m.id; }))
-            .then(function(r2){
-              var byMessage = groupReplies(r2.error ? [] : r2.data);
-              messages.forEach(function(m){
-                list.appendChild(messageCard(m, {
-                  showSender: true,
-                  canReply: hasPerm('read_messages'),
-                  replies: byMessage[m.id] || [],
-                  onMarkRead: function(){
-                    sb.from('messages').update({ is_read: true }).eq('id', m.id)
-                      .then(function(r){ if (!r.error){ refreshAdminBadge(); load(); } });
-                  }
-                }));
-              });
-              if (r2.error)
-                list.appendChild(el('p', 'admin-empty', r2.error.message));
-            });
-        })
-        .catch(function(err){
-          list.textContent = '';
-          list.appendChild(el('p', 'admin-empty',
-            err && err.message ? err.message : String(err)));
+          if (res.error) return;
+          cache.messages.forEach(function(m){
+            if (m.user_id === convo.userId) m.is_read = true;
+          });
+          refreshAdminBadge();
         });
     }
-    load();
+    function renderThread(convo){
+      container.textContent = '';
+      var wrap = el('div', 'admin-chat');
+      var head = el('div', 'row-actions');
+      head.style.cssText = 'display:flex;gap:10px;align-items:center;margin-bottom:12px';
+      var backBtn = el('button', 'ghost-btn', '← ' + at('backToList'));
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', function(){
+        openUserId = null;
+        renderList();
+      });
+      head.appendChild(backBtn);
+      head.appendChild(el('b', '', convo.name || '—'));
+      wrap.appendChild(head);
+      var thread = el('div', 'chat-thread');
+      thread.id = 'adminChatThread';
+      paintThread(thread, convo.items, at('noMessages'));
+      wrap.appendChild(thread);
+      var form = el('form', 'chat-composer');
+      var row = el('div', 'chat-input-row');
+      var area = document.createElement('textarea');
+      area.maxLength = 4000;
+      area.rows = 1;
+      area.placeholder = at('replyPh');
+      area.setAttribute('aria-label', at('replyPh'));
+      row.appendChild(area);
+      var sendBtn = el('button', 'chat-send', at('sendReply'));
+      sendBtn.type = 'submit';
+      row.appendChild(sendBtn);
+      form.appendChild(row);
+      var note = el('p', 'form-msg');
+      note.hidden = true;
+      form.appendChild(note);
+      area.addEventListener('keydown', function(event){
+        if (event.key === 'Enter' && !event.shiftKey){
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+      form.addEventListener('submit', function(event){
+        event.preventDefault();
+        var text = area.value.trim();
+        if (!text){
+          note.textContent = at('replyEmpty');
+          note.className = 'form-msg error';
+          note.hidden = false;
+          return;
+        }
+        var lastMessage = convo.messages[convo.messages.length - 1];
+        if (!lastMessage || !sb || !currentUser) return;
+        sendBtn.disabled = true;
+        sb.from('message_replies').insert({
+          message_id: lastMessage.id, admin_id: currentUser.id, body: text
+        }).then(function(res){
+          sendBtn.disabled = false;
+          if (res.error){
+            note.textContent = res.error.message;
+            note.className = 'form-msg error';
+            note.hidden = false;
+            return;
+          }
+          area.value = '';
+          note.hidden = true;
+          showToast(at('replySent'));
+          load(true);
+        }).catch(function(err){
+          sendBtn.disabled = false;
+          note.textContent = err && err.message ? err.message : String(err);
+          note.className = 'form-msg error';
+          note.hidden = false;
+        });
+      });
+      wrap.appendChild(form);
+      container.appendChild(wrap);
+      thread.scrollTop = thread.scrollHeight;
+    }
+    function load(keepThread){
+      if (!sb) return;
+      sb.from('messages').select('*')
+        .order('created_at', { ascending: true }).limit(500)
+        .then(function(res){
+          if (res.error){
+            container.textContent = '';
+            container.appendChild(el('p', 'admin-empty', res.error.message));
+            return null;
+          }
+          cache.messages = res.data || [];
+          return fetchReplies(cache.messages.map(function(m){ return m.id; }))
+            .then(function(r2){
+              cache.replies = r2.error ? [] : r2.data;
+              if (openUserId){
+                var convo = conversations().filter(function(c){
+                  return c.userId === openUserId;
+                })[0];
+                if (convo){
+                  var thread = document.getElementById('adminChatThread');
+                  if (thread && keepThread)
+                    paintThread(thread, convo.items, at('noMessages'));
+                  else renderThread(convo);
+                  return;
+                }
+                openUserId = null;
+              }
+              renderList();
+            });
+        }).catch(function(){});
+    }
+    load(false);
+    if (inboxPollTimer) clearInterval(inboxPollTimer);
+    inboxPollTimer = setInterval(function(){
+      if (document.getElementById('view-admin').hidden) return;
+      if (!document.body.contains(container)){
+        clearInterval(inboxPollTimer);
+        inboxPollTimer = null;
+        return;
+      }
+      load(true);
+    }, 10000);
     return sec;
   }
 
@@ -3206,6 +4451,31 @@
           }
           list.appendChild(el('p', 'admin-meta',
             at('subCount').replace('{n}', formatNumber(res.data.length))));
+          var csvBtn = el('button', 'ghost-btn', '⬇ ' + at('exportCsv'));
+          csvBtn.type = 'button';
+          csvBtn.addEventListener('click', function(){
+            var rows = [['email', 'created_at']].concat(res.data.map(function(sub){
+              return [sub.email || '', sub.created_at || ''];
+            }));
+            var csv = rows.map(function(r){
+              return r.map(function(v){
+                return '"' + String(v).replace(/"/g, '""') + '"';
+              }).join(',');
+            }).join('\n');
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'subscribers.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+            showToast(at('saved'));
+          });
+          var csvRow = el('div', 'row-actions');
+          csvRow.appendChild(csvBtn);
+          list.appendChild(csvRow);
           res.data.forEach(function(sub){
             var card = el('div', 'admin-card');
             card.appendChild(el('p', 'admin-body', sub.email || ''));
@@ -3231,87 +4501,7 @@
   }
   function publishSection(){
     var sec = adminSection(at('publish'));
-    var form = el('form', '');
-    var typeSel = document.createElement('select');
-    ['article', 'post', 'project', 'review'].forEach(function(type){
-      var opt = el('option', '', at('t_' + type));
-      opt.value = type;
-      typeSel.appendChild(opt);
-    });
-    form.appendChild(field(at('type'), typeSel));
-    var catSel = document.createElement('select');
-    ['', 'চিন্তা ও সমাজ', 'দ্বীন ও দাওয়াহ', 'বিজ্ঞান', 'বই ও পাঠ'].forEach(function(cat){
-      var opt = el('option', '', cat ? categoryLabel(cat) : '—');
-      opt.value = cat;
-      catSel.appendChild(opt);
-    });
-    form.appendChild(field(at('category'), catSel));
-    var titleIn = textInput(); titleIn.required = true; titleIn.maxLength = 300;
-    form.appendChild(field(at('title'), titleIn));
-    var excerptIn = document.createElement('textarea'); excerptIn.maxLength = 1000;
-    form.appendChild(field(at('excerpt'), excerptIn));
-    var bodyIn = document.createElement('textarea'); bodyIn.required = true;
-    bodyIn.style.minHeight = '220px';
-    form.appendChild(field(at('body'), bodyIn));
-    var coverIn = textInput('url');
-    form.appendChild(field(at('coverUrl'), coverIn));
-    var tagsIn = textInput();
-    form.appendChild(field(at('tags'), tagsIn));
-    var authorIn = textInput(); authorIn.maxLength = 200;
-    form.appendChild(field(at('author'), authorIn));
-    var ratingIn = textInput('number');
-    ratingIn.min = '0'; ratingIn.max = '5'; ratingIn.step = '0.5';
-    form.appendChild(field(at('ratingF'), ratingIn));
-    var btn = el('button', 'primary-btn', at('publishBtn'));
-    btn.type = 'submit';
-    form.appendChild(btn);
-    var msg = el('p', 'form-msg');
-    msg.setAttribute('role', 'status');
-    msg.hidden = true;
-    form.appendChild(msg);
-    form.addEventListener('submit', function(event){
-      event.preventDefault();
-      var cover = coverIn.value.trim() ? safeHttpUrl(coverIn.value) : '';
-      if (coverIn.value.trim() && !cover){
-        msg.textContent = at('badLink');
-        msg.className = 'form-msg error';
-        msg.hidden = false;
-        return;
-      }
-      var tags = tagsIn.value.split(',').map(function(s){ return s.trim(); })
-        .filter(Boolean);
-      var extra = {};
-      if (authorIn.value.trim()) extra.author = authorIn.value.trim();
-      if (ratingIn.value !== '') extra.rating = Number(ratingIn.value);
-      btn.disabled = true;
-      sb.from('posts').insert({
-        type: typeSel.value,
-        category: catSel.value || null,
-        title: { bn: titleIn.value.trim() },
-        excerpt: { bn: excerptIn.value.trim() },
-        body: { bn: bodyIn.value.trim() },
-        cover_url: cover || null,
-        tags: Object.keys(extra).length
-          ? { list: tags, author: extra.author || null,
-              rating: extra.rating != null ? extra.rating : null }
-          : tags,
-        author_id: currentUser.id
-      }).then(function(res){
-        btn.disabled = false;
-        if (res.error){
-          msg.textContent = res.error.message;
-          msg.className = 'form-msg error';
-          msg.hidden = false;
-        } else {
-          msg.textContent = at('published');
-          msg.className = 'form-msg';
-          msg.hidden = false;
-          form.reset();
-          loadDbPosts();
-        }
-      });
-    });
-    sec.appendChild(form);
+    sec.appendChild(buildPostForm('article', null, null));
     return sec;
   }
   function manageAdminsSection(){
@@ -3418,7 +4608,10 @@
     var titleObj = (row.title && typeof row.title === 'object') ? row.title : { bn: String(row.title || '') };
     var orig = ['bn', 'en', 'ar', 'ur'].filter(function(l){ return titleObj[l]; })[0] || 'bn';
     var item = {
-      dbId: row.id, _db: true, originalLang: orig,
+      dbId: row.id, _db: true, _row: row,
+      _status: row.status || 'published',
+      _publishAt: row.publish_at || null,
+      originalLang: orig,
       date: date, sortDate: date,
       title: titleObj,
       excerpt: (row.excerpt && typeof row.excerpt === 'object') ? row.excerpt : { bn: String(row.excerpt || '') },
@@ -3433,15 +4626,18 @@
       if (author) item.author = { bn: String(author) };
       if (rating != null) item.rating = rating;
     }
-    if (row.type === 'project' && row.category) item.tag = { bn: row.category };
+    if (row.type === 'project' && row.category)
+      item.tag = { bn: categoryLabel(row.category) };
     return item;
   }
   function loadDbPosts(){
-    if (!sb) return;
+    if (!sb){ dbLoaded = true; rerenderLists(); return; }
     sb.from('posts').select('*')
       .order('created_at', { ascending: false }).limit(200)
       .then(function(res){
-        if (res.error || !res.data) return;
+        dbLoaded = true;
+        if (res.error || !res.data){ rerenderLists(); return; }
+        DB_ROWS = res.data;
         [FEED_POSTS, ARTICLES, PROJECTS, REVIEWS].forEach(function(arr){
           for (var i = arr.length - 1; i >= 0; i--){
             if (arr[i]._db) arr.splice(i, 1);
@@ -3455,10 +4651,7 @@
         Array.prototype.unshift.apply(ARTICLES, buckets.article);
         Array.prototype.unshift.apply(PROJECTS, buckets.project);
         Array.prototype.unshift.apply(REVIEWS, buckets.review);
-        renderFeed();
-        renderArticles(activeCategory);
-        renderProjects();
-        renderReviews();
+        rerenderLists();
         renderSearch();
         fetchCounts();
         if (!document.getElementById('view-article').hidden) route(false);
@@ -3469,6 +4662,8 @@
   function refreshSession(user){
     currentUser = user || null;
     currentProfile = null;
+    if (!currentUser) adminView = false;
+    myBookmarks = {};
     unreadReplyCount = 0;
     unreadAdminCount = 0;
     myLikes = {};
@@ -3482,9 +4677,11 @@
     sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle()
       .then(function(res){
         currentProfile = res.data || null;
+        if (!anyPerm()) adminView = false;
         renderAuthBar();
         refreshAdminBadge();
         fetchCounts();
+        rerenderLists();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
         if (currentArticle &&
             !document.getElementById('view-article').hidden) route(false);
@@ -3494,6 +4691,7 @@
     applyAuthTexts();
     bindAuthForms();
     renderAuthBar();
+    loadCategories();
     loadDbPosts();
     if (!sb) return;
     sb.auth.getSession().then(function(res){
