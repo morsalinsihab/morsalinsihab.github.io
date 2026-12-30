@@ -931,6 +931,40 @@
     .toast{bottom:160px}
     footer{padding-bottom:8px}
   }
+
+  /* ——— upgrades 2026-12-30: skeleton, editor, cards, now ——— */
+  .skeleton-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:6px}
+  .sk-line{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--soft) 25%,var(--band) 50%,var(--soft) 75%);background-size:200% 100%;animation:skPulse 1.4s ease infinite;margin:10px 0}
+  .sk-cover{height:170px;border-radius:12px;margin:-4px 0 14px}
+  .sk-title{height:22px;width:72%}.sk-short{width:45%}
+  @keyframes skPulse{from{background-position:180% 0}to{background-position:-20% 0}}
+  @media (prefers-reduced-motion:reduce){.sk-line{animation:none}.view:not([hidden]){animation:none}}
+  .feed-card{box-shadow:0 2px 14px rgba(2,12,30,.06);transition:box-shadow .2s ease,transform .2s ease}
+  .feed-card:hover{box-shadow:0 8px 28px rgba(2,12,30,.13)}
+  .feed-card.has-cover h3{font-size:22px}
+  .feed-meta-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .feed-meta-line .feed-type{margin-bottom:0}
+  .feed-read{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+  .editor-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+  .editor-toolbar button{border:1px solid var(--soft-line);background:var(--soft);color:var(--soft-ink);border-radius:9px;padding:6px 12px;font-size:14px;font-weight:700}
+  .editor-toolbar button:hover{background:var(--band)}
+  .autosave-note{font-size:13px;color:var(--muted);margin:4px 0 0}
+  .cover-upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .cover-preview{width:120px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .cover-preview[hidden]{display:none}
+  .article-body h2{font-size:24px;margin:30px 0 10px}
+  .article-body h3{font-size:20px;margin:24px 0 8px}
+  .article-body blockquote{margin:20px 0;padding:6px 18px;border-inline-start:4px solid var(--soft-ink);background:var(--band);border-radius:0 12px 12px 0;color:var(--ink)}
+  [dir="rtl"] .article-body blockquote{border-radius:12px 0 0 12px}
+  .article-body ul,.article-body ol{padding-inline-start:26px;margin:14px 0}
+  .article-body li{margin:6px 0}
+  .md-figure{margin:22px 0}.md-figure img{width:100%;border-radius:14px;display:block}
+  .md-figure figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+  .now-sec{margin-top:44px;background:var(--band);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .now-sec[hidden]{display:none}
+  .now-sec h3{margin:0 0 6px;font-size:23px}
+  .now-updated{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .now-body p{margin:10px 0}
 </style>
 </head>
 <body>
@@ -1042,6 +1076,12 @@
         <p class="about-bio" id="aboutBio">মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।</p>
         <div class="about-body" id="aboutBody" hidden></div>
       </div>
+      <section class="now-sec" id="nowSec" hidden>
+        <h3 id="nowTitle">এখন</h3>
+        <p class="now-updated" id="nowUpdated" hidden></p>
+        <div class="admin-bar" id="nowAdminBar"></div>
+        <div class="now-body article-body" id="nowBody"></div>
+      </section>
     </section>
   </div>
 
@@ -1636,6 +1676,117 @@
   }
   /* body-র অনুচ্ছেদের মাঝে ছবি/embed: [[image:1]] / [[embed:1]]
      marker অথবা after:N দিয়ে জায়গা ঠিক করা যায়; বাকিগুলো শেষে। */
+
+  /* ——— নিরাপদ markdown: **bold**, [link](url), ## heading,
+     > quote, - list, 1. list, ![caption](image-url) — সব DOM
+     node দিয়ে, লেখা কখনো HTML হিসেবে ঢোকে না ——— */
+  function safeMdUrl(url){
+    var u = String(url || '').trim();
+    return /^https?:\/\/[^\s)]+$/i.test(u) ? u : '';
+  }
+  function appendInline(parent, text){
+    var rest = String(text);
+    var pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*)/;
+    while (rest){
+      var m = rest.match(pattern);
+      if (!m){ parent.appendChild(document.createTextNode(rest)); break; }
+      var idx = rest.indexOf(m[0]);
+      if (idx > 0) parent.appendChild(document.createTextNode(rest.slice(0, idx)));
+      var token = m[0];
+      if (token.slice(0, 2) === '**'){
+        var strong = document.createElement('strong');
+        appendInline(strong, token.slice(2, -2));
+        parent.appendChild(strong);
+      } else if (token.charAt(0) === '['){
+        var lm = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        var href = lm ? safeMdUrl(lm[2]) : '';
+        if (href){
+          var a = document.createElement('a');
+          a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          appendInline(a, lm[1]);
+          parent.appendChild(a);
+        } else parent.appendChild(document.createTextNode(token));
+      } else {
+        var em = document.createElement('em');
+        appendInline(em, token.slice(1, -1));
+        parent.appendChild(em);
+      }
+      rest = rest.slice(idx + token.length);
+    }
+  }
+  function renderMarkdownBlock(container, text){
+    var lines = String(text).split('\n');
+    var i = 0;
+    while (i < lines.length){
+      var line = lines[i].trim();
+      if (!line){ i++; continue; }
+      var imgM = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imgM && safeMdUrl(imgM[2])){
+        var fig = document.createElement('figure');
+        fig.className = 'md-figure';
+        var img = document.createElement('img');
+        img.src = safeMdUrl(imgM[2]); img.alt = imgM[1] || '';
+        img.loading = 'lazy'; img.decoding = 'async';
+        fig.appendChild(img);
+        if (imgM[1]){
+          var cap = document.createElement('figcaption');
+          cap.textContent = imgM[1];
+          fig.appendChild(cap);
+        }
+        container.appendChild(fig); i++; continue;
+      }
+      var hM = line.match(/^(#{2,3})\s+(.+)$/);
+      if (hM){
+        var h = document.createElement(hM[1].length === 2 ? 'h2' : 'h3');
+        appendInline(h, hM[2]);
+        container.appendChild(h); i++; continue;
+      }
+      if (/^>\s?/.test(line)){
+        var quoteLines = [];
+        while (i < lines.length && /^>\s?/.test(lines[i].trim())){
+          quoteLines.push(lines[i].trim().replace(/^>\s?/, '')); i++;
+        }
+        var bq = document.createElement('blockquote');
+        var qp = document.createElement('p');
+        appendInline(qp, quoteLines.join(' '));
+        bq.appendChild(qp);
+        container.appendChild(bq); continue;
+      }
+      if (/^[-*]\s+/.test(line) || /^\d+[.)]\s+/.test(line)){
+        var ordered = /^\d+[.)]\s+/.test(line);
+        var list = document.createElement(ordered ? 'ol' : 'ul');
+        while (i < lines.length){
+          var itemLine = lines[i].trim();
+          var itemM = ordered ? itemLine.match(/^\d+[.)]\s+(.+)$/)
+                              : itemLine.match(/^[-*]\s+(.+)$/);
+          if (!itemM) break;
+          var li = document.createElement('li');
+          appendInline(li, itemM[1]);
+          list.appendChild(li); i++;
+        }
+        container.appendChild(list); continue;
+      }
+      var paraLines = [line]; i++;
+      while (i < lines.length){
+        var next = lines[i].trim();
+        if (!next || /^(#{2,3})\s+/.test(next) || /^>\s?/.test(next) ||
+            /^[-*]\s+/.test(next) || /^\d+[.)]\s+/.test(next) ||
+            /^!\[[^\]]*\]\([^)]+\)$/.test(next)) break;
+        paraLines.push(next); i++;
+      }
+      var p = document.createElement('p');
+      paraLines.forEach(function(pl, n){
+        if (n) p.appendChild(document.createElement('br'));
+        appendInline(p, pl);
+      });
+      container.appendChild(p);
+    }
+  }
+  function renderMarkdownInto(container, text){
+    String(text || '').split(/\n\s*\n/).forEach(function(block){
+      if (block.trim()) renderMarkdownBlock(container, block);
+    });
+  }
   function appendBody(page, entry){
     var item = entry.item;
     var images = Array.isArray(item.images) ? item.images : [];
@@ -1682,9 +1833,7 @@
         return;
       }
       paragraphNumber++;
-      var p = document.createElement('p');
-      p.textContent = text;
-      body.appendChild(p);
+      renderMarkdownBlock(body, text);
       addAfter(paragraphNumber);
     });
     images.forEach(function(_, i){ addImage(i); });
@@ -1733,7 +1882,34 @@
     });
     return items.filter(function(entry){ return itemVisible(entry.item); });
   }
-  function readHash(entry){ return '#read/' + entry.kind + '/' + entry.index; }
+  function readHash(entry){
+    return entry.item && entry.item.dbId
+      ? '#post/' + entry.item.dbId
+      : '#read/' + entry.kind + '/' + entry.index;
+  }
+  function findEntryByDbId(id){
+    var found = null;
+    allItems().forEach(function(entry){
+      if (entry.item && String(entry.item.dbId) === String(id)) found = entry;
+    });
+    return found;
+  }
+  function skeletonCards(count, asDiv){
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++){
+      var li = document.createElement(asDiv ? 'div' : 'li');
+      li.className = 'skeleton-card';
+      li.setAttribute('aria-hidden', 'true');
+      ['sk-line sk-cover', 'sk-line sk-title', 'sk-line', 'sk-line sk-short']
+        .forEach(function(cls){
+          var d = document.createElement('div');
+          d.className = cls;
+          li.appendChild(d);
+        });
+      frag.appendChild(li);
+    }
+    return frag;
+  }
   function findEntry(kind, index){
     var found = null;
     allItems().forEach(function(entry){
@@ -1766,7 +1942,8 @@
     feedList.textContent = '';
     renderPopular();
     if (!feedItems.length){
-      feedList.appendChild(emptyState(dbLoaded ? at('emptyFeed') : at('loading')));
+      if (!dbLoaded) feedList.appendChild(skeletonCards(3));
+      else feedList.appendChild(emptyState(at('emptyFeed')));
     }
     feedItems.forEach(function(entry){
       var item = entry.item;
@@ -1784,7 +1961,7 @@
       var card = document.createElement('div');
       card.className = 'feed-card';
       var feedCover = coverLink(entry);
-      if (feedCover) card.appendChild(feedCover);
+      if (feedCover){ card.classList.add('has-cover'); card.appendChild(feedCover); }
       var type = document.createElement('span');
       type.className = 'feed-type';
       type.textContent = entry.typeLabel;
@@ -1794,7 +1971,17 @@
         setLocalizedText(typeTag, item.tag, item.originalLang);
         type.appendChild(typeTag);
       }
-      card.appendChild(type);
+      var metaLine = document.createElement('div');
+      metaLine.className = 'feed-meta-line';
+      metaLine.appendChild(type);
+      var readLbl = readingTimeLabel(item);
+      if (readLbl){
+        var readSpan = document.createElement('span');
+        readSpan.className = 'feed-read';
+        readSpan.textContent = readLbl;
+        metaLine.appendChild(readSpan);
+      }
+      card.appendChild(metaLine);
       if (localized(entry.title, item.originalLang)){
         var h = document.createElement('h3');
         titleLink(entry, h);
@@ -1880,8 +2067,10 @@
       li.appendChild(row);
       articleList.appendChild(li);
     });
-    if (!shown)
-      articleList.appendChild(emptyState(dbLoaded ? at('emptyWriting') : at('loading')));
+    if (!shown){
+      if (!dbLoaded) articleList.appendChild(skeletonCards(3));
+      else articleList.appendChild(emptyState(at('emptyWriting')));
+    }
     renderTagCloud();
   }
   function renderTagCloud(){
@@ -1943,8 +2132,10 @@
       card.appendChild(moreLink(entry));
       workGrid.appendChild(card);
     });
-    if (!shownProjects)
-      workGrid.appendChild(emptyState(dbLoaded ? at('emptyWork') : at('loading')));
+    if (!shownProjects){
+      if (!dbLoaded) workGrid.appendChild(skeletonCards(2, true));
+      else workGrid.appendChild(emptyState(at('emptyWork')));
+    }
   }
 
   /* ——— বুক রিভিউ ——— */
@@ -2003,8 +2194,10 @@
       li.appendChild(row);
       reviewList.appendChild(li);
     });
-    if (!shownReviews)
-      reviewList.appendChild(emptyState(dbLoaded ? at('emptyReviews') : at('loading')));
+    if (!shownReviews){
+      if (!dbLoaded) reviewList.appendChild(skeletonCards(3));
+      else reviewList.appendChild(emptyState(at('emptyReviews')));
+    }
   }
 
   /* ——— article detail page ——— */
@@ -2086,10 +2279,11 @@
     shareLabel.className = 'share-label';
     shareLabel.textContent = t('share');
     shareRow.appendChild(shareLabel);
+    var shareUrl = location.origin + location.pathname + readHash(entry);
     var shareText = localized(entry.title, item.originalLang) +
       (localized(entry.text, item.originalLang)
         ? '\n' + localized(entry.text, item.originalLang) : '') +
-      '\n— Morsalin Sihab';
+      '\n— Morsalin Sihab\n' + shareUrl;
     var note = document.createElement('span');
     note.className = 'share-note';
     note.setAttribute('role', 'status');
@@ -2101,7 +2295,7 @@
       shareBtn.addEventListener('click', function(){
         navigator.share({
           title: localized(entry.title, item.originalLang),
-          text: shareText
+          text: shareText, url: shareUrl
         }).catch(function(){ /* ব্যবহারকারী বাতিল করেছেন */ });
       });
       shareRow.appendChild(shareBtn);
@@ -2117,6 +2311,18 @@
       }
     });
     shareRow.appendChild(copyBtn);
+    var copyLinkBtn = document.createElement('button');
+    copyLinkBtn.type = 'button';
+    copyLinkBtn.className = 'share-btn copy-link-btn';
+    copyLinkBtn.textContent = at('copyLink');
+    copyLinkBtn.addEventListener('click', function(){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareUrl).then(function(){
+          note.textContent = at('linkCopied');
+        }).catch(function(){});
+      }
+    });
+    shareRow.appendChild(copyLinkBtn);
     shareRow.appendChild(note);
     page.appendChild(shareRow);
 
@@ -2158,6 +2364,7 @@
     setMeta('description', seoDesc, true);
     setMeta('og:description', seoDesc);
     setMeta('twitter:description', seoDesc, true);
+    setMeta('og:url', location.origin + location.pathname + readHash(entry));
     setMeta('og:image', coverSrc);
     setMeta('og:image:alt',
       coverSrc ? mediaAlt(coverOf(item), item, entry.title) : '');
@@ -2355,6 +2562,7 @@
     renderProjects();
     renderReviews();
     if (typeof renderAbout === 'function') renderAbout();
+    if (typeof renderNow === 'function') renderNow();
     renderSearch();
     if (typeof renderAuthBar === 'function') renderAuthBar();
     if (typeof applyAuthTexts === 'function') applyAuthTexts();
@@ -2412,9 +2620,21 @@
     if (typeof stopSpeaking === 'function') stopSpeaking();
     var hash = (location.hash || '').slice(1);
     var readMatch = hash.match(/^read\/(post|article|project|review)\/(\d+)$/);
+    var postMatch = hash.match(/^post\/([A-Za-z0-9][A-Za-z0-9-]*)$/);
     var active = 'feed';
     var navKey = 'feed';
-    if (readMatch){
+    if (postMatch){
+      var postEntry = findEntryByDbId(postMatch[1]);
+      active = 'article';
+      if (postEntry){
+        navKey = KIND_SECTION[postEntry.kind];
+        renderArticle(postEntry);
+      } else {
+        var ap = document.getElementById('articlePage');
+        ap.textContent = '';
+        ap.appendChild(skeletonCards(1, true));
+      }
+    } else if (readMatch){
       var entry = findEntry(readMatch[1], parseInt(readMatch[2], 10));
       if (entry){
         active = 'article';
@@ -2470,6 +2690,7 @@
   var adminView = false;
   var DB_ROWS = [];
   var PROFILE_ROW = null; /* posts-এর type='profile' row = পরিচিতি */
+  var NOW_ROW = null; /* posts-এর type='now' row = এখন */
   var dbLoaded = false;
   var DEFAULT_CATEGORIES = [
     { slug:'thought-society', sort:1, name:{bn:'চিন্তা ও সমাজ',en:'Thought & Society',ar:'الفكر والمجتمع',ur:'فکر اور معاشرہ'} },
@@ -2651,10 +2872,19 @@
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
       bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
   };
+
+  var NEW_STRINGS = {
+    bn:{now:'এখন',nowEdit:'এখন এডিট করুন',nowHint:'Admin view থেকে এখানে লিখুন এখন কী পড়ছেন/শিখছেন।',nowTitleF:'শিরোনাম (ঐচ্ছিক)',nowBodyF:'এখন কী পড়ছেন / শিখছেন',nowEmpty:'এখনো কিছু লেখা হয়নি।',updatedAt:'হালনাগাদ: {date}',bold:'গাঢ়',heading:'শিরোনাম',quote:'উদ্ধৃতি',list:'তালিকা',numberedList:'সংখ্যা তালিকা',insertImage:'ছবি বসান',imageCaption:'ছবির caption (ঐচ্ছিক)',coverUpload:'Phone থেকে cover ছবি বাছুন',uploadingImage:'ছবি upload হচ্ছে…',imageUploaded:'ছবি বসানো হয়েছে।',draftRestored:'আগের অসমাপ্ত খসড়া ফিরিয়ে আনা হয়েছে।',draftSaved:'খসড়া নিজে থেকে সংরক্ষিত হয়েছে।',clearDraft:'খসড়া মুছুন',copyLink:'Link কপি করুন',linkCopied:'Link কপি হয়েছে',notifications:'বিজ্ঞপ্তি',noNotifications:'কোনো বিজ্ঞপ্তি নেই।',notifNewPost:'নতুন লেখা প্রকাশিত হয়েছে',notifMessage:'নতুন বার্তা এসেছে',notifReply:'আপনার বার্তার উত্তর এসেছে',notifComment:'নতুন মন্তব্য এসেছে',notifCommentReply:'আপনার মন্তব্যের উত্তর এসেছে',markAllRead:'সব পড়া হয়েছে',typing:'লিখছেন…',pushTitle:'নতুন লেখার বিজ্ঞপ্তি',pushText:'নতুন লেখা প্রকাশিত হলে এই device-এ জানানো হবে।',pushEnable:'বিজ্ঞপ্তি চালু করুন',pushEnabled:'বিজ্ঞপ্তি চালু আছে',pushDisable:'বিজ্ঞপ্তি বন্ধ করুন',pushUnsupported:'এই browser-এ push বিজ্ঞপ্তি চলবে না।',pushDenied:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে।',pushSaved:'বিজ্ঞপ্তি চালু হয়েছে।',pushFailed:'বিজ্ঞপ্তি চালু করা যায়নি।'},
+    en:{now:'Now',nowEdit:'Edit Now',nowHint:'In Admin view, write here what you are reading/learning now.',nowTitleF:'Title (optional)',nowBodyF:'What you are reading / learning now',nowEmpty:'Nothing written yet.',updatedAt:'Updated: {date}',bold:'Bold',heading:'Heading',quote:'Quote',list:'List',numberedList:'Numbered list',insertImage:'Insert image',imageCaption:'Image caption (optional)',coverUpload:'Choose cover photo from phone',uploadingImage:'Uploading image…',imageUploaded:'Image inserted.',draftRestored:'Your unfinished draft was restored.',draftSaved:'Draft saved automatically.',clearDraft:'Clear draft',copyLink:'Copy link',linkCopied:'Link copied',notifications:'Notifications',noNotifications:'No notifications.',notifNewPost:'A new writing was published',notifMessage:'A new message arrived',notifReply:'You received a reply to your message',notifComment:'A new comment arrived',notifCommentReply:'Someone replied to your comment',markAllRead:'Mark all read',typing:'Typing…',pushTitle:'New-writing notifications',pushText:'Get notified on this device when a new writing is published.',pushEnable:'Enable notifications',pushEnabled:'Notifications are on',pushDisable:'Turn off notifications',pushUnsupported:'Push notifications are not supported in this browser.',pushDenied:'Notification permission is blocked in this browser.',pushSaved:'Notifications enabled.',pushFailed:'Notifications could not be enabled.'},
+    ur:{now:'ابھی',nowEdit:'ابھی میں ترمیم کریں',nowHint:'ایڈمن منظر سے یہاں لکھیں کہ ابھی کیا پڑھ/سیکھ رہے ہیں۔',nowTitleF:'عنوان (اختیاری)',nowBodyF:'ابھی کیا پڑھ / سیکھ رہے ہیں',nowEmpty:'ابھی کچھ نہیں لکھا گیا۔',updatedAt:'تازہ کاری: {date}',bold:'موٹا',heading:'عنوان',quote:'اقتباس',list:'فہرست',numberedList:'نمبر والی فہرست',insertImage:'تصویر لگائیں',imageCaption:'تصویر کا caption (اختیاری)',coverUpload:'فون سے سرورق تصویر منتخب کریں',uploadingImage:'تصویر اپ لوڈ ہو رہی ہے…',imageUploaded:'تصویر لگ گئی۔',draftRestored:'آپ کا ادھورا مسودہ واپس لایا گیا۔',draftSaved:'مسودہ خودکار طور پر محفوظ ہو گیا۔',clearDraft:'مسودہ مٹائیں',copyLink:'لنک کاپی کریں',linkCopied:'لنک کاپی ہو گیا',notifications:'اطلاعات',noNotifications:'کوئی اطلاع نہیں۔',notifNewPost:'نئی تحریر شائع ہوئی',notifMessage:'نیا پیغام آیا',notifReply:'آپ کے پیغام کا جواب آیا',notifComment:'نیا تبصرہ آیا',notifCommentReply:'آپ کے تبصرے کا جواب آیا',markAllRead:'سب پڑھا ہوا نشان لگائیں',typing:'لکھ رہے ہیں…',pushTitle:'نئی تحریر کی اطلاعات',pushText:'نئی تحریر شائع ہونے پر اس device پر اطلاع ملے گی۔',pushEnable:'اطلاعات فعال کریں',pushEnabled:'اطلاعات فعال ہیں',pushDisable:'اطلاعات بند کریں',pushUnsupported:'اس browser میں push اطلاعات نہیں چلتیں۔',pushDenied:'Browser میں اطلاع کی اجازت بند ہے۔',pushSaved:'اطلاعات فعال ہو گئیں۔',pushFailed:'اطلاعات فعال نہیں ہو سکیں۔'},
+    ar:{now:'الآن',nowEdit:'حرّر الآن',nowHint:'في عرض المشرف اكتب هنا ما تقرأه/تتعلمه الآن.',nowTitleF:'العنوان (اختياري)',nowBodyF:'ما تقرأه / تتعلمه الآن',nowEmpty:'لا شيء مكتوب بعد.',updatedAt:'آخر تحديث: {date}',bold:'عريض',heading:'عنوان',quote:'اقتباس',list:'قائمة',numberedList:'قائمة مرقمة',insertImage:'أدرج صورة',imageCaption:'تعليق الصورة (اختياري)',coverUpload:'اختر صورة الغلاف من الهاتف',uploadingImage:'جارٍ رفع الصورة…',imageUploaded:'تم إدراج الصورة.',draftRestored:'تمت استعادة مسودتك غير المكتملة.',draftSaved:'تم حفظ المسودة تلقائيًا.',clearDraft:'امسح المسودة',copyLink:'انسخ الرابط',linkCopied:'تم نسخ الرابط',notifications:'الإشعارات',noNotifications:'لا إشعارات.',notifNewPost:'نُشرت كتابة جديدة',notifMessage:'وصلت رسالة جديدة',notifReply:'وصلك رد على رسالتك',notifComment:'وصل تعليق جديد',notifCommentReply:'ردّ أحدهم على تعليقك',markAllRead:'وضع علامة مقروء على الكل',typing:'يكتب…',pushTitle:'إشعارات الكتابات الجديدة',pushText:'سيصلك إشعار على هذا الجهاز عند نشر كتابة جديدة.',pushEnable:'فعّل الإشعارات',pushEnabled:'الإشعارات مفعّلة',pushDisable:'أوقف الإشعارات',pushUnsupported:'إشعارات الدفع غير مدعومة في هذا المتصفح.',pushDenied:'إذن الإشعارات محظور في هذا المتصفح.',pushSaved:'تم تفعيل الإشعارات.',pushFailed:'تعذّر تفعيل الإشعارات.'}
+  };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
       (EXTRA_STRINGS[currentLang] && EXTRA_STRINGS[currentLang][key]) ||
-      AUTH_STRINGS.en[key] || EXTRA_STRINGS.en[key] || key;
+      (NEW_STRINGS[currentLang] && NEW_STRINGS[currentLang][key]) ||
+      AUTH_STRINGS.en[key] || EXTRA_STRINGS.en[key] ||
+      NEW_STRINGS.en[key] || key;
   }
   function el(tag, className, text){
     var node = document.createElement(tag);
@@ -4233,6 +4463,7 @@
   function rerenderLists(){
     renderAdminBars();
     renderAbout();
+    if (typeof renderNow === 'function') renderNow();
     renderFeed();
     renderArticles(activeCategory);
     renderProjects();
@@ -4874,6 +5105,131 @@
       modal.appendChild(form);
     });
   }
+
+  function uploadPostImage(file, done){
+    if (!sb || !currentUser){ done(new Error('login')); return; }
+    if (!isPhotoFile(file)){ done(new Error('format')); return; }
+    processAboutPhoto(file, function(perr, blob, ctype, ext){
+      if (perr){ done(perr); return; }
+      var path = currentUser.id + '/post-' + Date.now() + '-' +
+        Math.random().toString(36).slice(2, 8) + '.' +
+        (ext || 'jpg').replace(/[^a-z0-9]/g, '');
+      sb.storage.from('message-images')
+        .upload(path, blob, { contentType: ctype, upsert: false })
+        .then(function(res){
+          if (res.error){ done(res.error); return; }
+          var pub = sb.storage.from('message-images').getPublicUrl(path);
+          var url = pub && pub.data ? pub.data.publicUrl : '';
+          if (!url){ done(new Error('upload')); return; }
+          done(null, url);
+        }).catch(done);
+    });
+  }
+  function renderNow(){
+    var sec = document.getElementById('nowSec');
+    if (!sec) return;
+    var titleEl = document.getElementById('nowTitle');
+    var bodyEl = document.getElementById('nowBody');
+    var updEl = document.getElementById('nowUpdated');
+    var bar = document.getElementById('nowAdminBar');
+    var row = NOW_ROW;
+    var bodyEntry = row ? localizedEntry(row.body, 'bn')
+      : { text:'', lang:currentLang };
+    var titleEntry = row ? localizedEntry(row.title, 'bn')
+      : { text:'', lang:currentLang };
+    var hasContent = !!(bodyEntry.text.trim() || titleEntry.text.trim());
+    var admin = isAdminView() && hasPerm('publish');
+    sec.hidden = !(hasContent || admin);
+    if (sec.hidden) return;
+    titleEl.textContent = titleEntry.text || at('now');
+    titleEl.setAttribute('lang', titleEntry.text ? titleEntry.lang : currentLang);
+    titleEl.setAttribute('dir', langDir(titleEntry.text ? titleEntry.lang : currentLang));
+    bodyEl.textContent = '';
+    if (bodyEntry.text.trim()){
+      renderMarkdownInto(bodyEl, bodyEntry.text);
+      bodyEl.setAttribute('lang', bodyEntry.lang);
+      bodyEl.setAttribute('dir', langDir(bodyEntry.lang));
+    } else if (admin){
+      bodyEl.appendChild(el('p', 'admin-meta', at('nowEmpty')));
+    }
+    if (row && (row.updated_at || row.created_at)){
+      var d = dateEntry({}, String(row.updated_at || row.created_at).slice(0, 10));
+      updEl.textContent = at('updatedAt').replace('{date}', d.text);
+      updEl.hidden = !d.text;
+    } else updEl.hidden = true;
+    bar.textContent = '';
+    if (admin){
+      var editBtn = el('button', 'add-btn', '✎ ' + at('nowEdit'));
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', openNowEditor);
+      bar.appendChild(editBtn);
+      if (!hasContent) bar.appendChild(el('p', 'about-admin-hint', at('nowHint')));
+    }
+  }
+  function openNowEditor(){
+    if (!isAdminView() || !hasPerm('publish')) return;
+    var row = NOW_ROW;
+    openModal('✎ ' + at('nowEdit'), function(modal, close){
+      var form = el('form', '');
+      var langNames = { bn:'বাংলা', en:'English', ar:'العربية', ur:'اردو' };
+      form.appendChild(el('p', 'admin-meta',
+        at('aboutLangNote').replace('{lang}', langNames[currentLang])));
+      var titleIn = textInput();
+      titleIn.maxLength = 200;
+      if (row) titleIn.value = jsonbText(row.title);
+      form.appendChild(field(at('nowTitleF'), titleIn));
+      var bodyIn = document.createElement('textarea');
+      bodyIn.style.minHeight = '200px';
+      if (row) bodyIn.value = jsonbText(row.body);
+      form.appendChild(field(at('nowBodyF'), bodyIn));
+      var btn = el('button', 'primary-btn', at('save'));
+      btn.type = 'submit';
+      form.appendChild(btn);
+      var msg = el('p', 'form-msg');
+      msg.setAttribute('role', 'status');
+      msg.hidden = true;
+      form.appendChild(msg);
+      form.addEventListener('submit', function(event){
+        event.preventDefault();
+        if (!sb || !currentUser) return;
+        btn.disabled = true;
+        var payload = {
+          type: 'now', category: null,
+          title: mergeJsonb(row && row.title, titleIn.value.trim()),
+          excerpt: mergeJsonb(row && row.excerpt, ''),
+          body: mergeJsonb(row && row.body, bodyIn.value.trim()),
+          cover_url: null, tags: [], status: 'published',
+          publish_at: null
+        };
+        var query = row
+          ? sb.from('posts').update(payload).eq('id', row.id)
+          : sb.from('posts').insert(Object.assign(
+              { author_id: currentUser.id }, payload));
+        query.then(function(res){
+          btn.disabled = false;
+          if (res.error){
+            msg.textContent = res.error.message;
+            msg.className = 'form-msg error';
+            msg.hidden = false;
+            showToast(res.error.message);
+            return;
+          }
+          NOW_ROW = Object.assign({}, row || {}, payload,
+            { updated_at: new Date().toISOString() });
+          renderNow();
+          showToast(row ? at('updated') : at('saved'));
+          close();
+          loadDbPosts();
+        }).catch(function(err){
+          btn.disabled = false;
+          msg.textContent = err && err.message ? err.message : String(err);
+          msg.className = 'form-msg error';
+          msg.hidden = false;
+        });
+      });
+      modal.appendChild(form);
+    });
+  }
   function appendCardAdmin(container, entry){
     if (!isAdminView() || !hasPerm('publish') || !entry.item._db) return;
     var row = el('div', 'card-admin');
@@ -5109,10 +5465,78 @@
     bodyIn.required = true;
     bodyIn.style.minHeight = '220px';
     if (row) bodyIn.value = jsonbText(row.body);
-    form.appendChild(field(at('body'), bodyIn));
+    var bodyField = field(at('body'), bodyIn);
+    var toolbar = el('div', 'editor-toolbar');
+    function wrapSelection(before, after, placeholder){
+      var start = bodyIn.selectionStart || 0;
+      var end = bodyIn.selectionEnd || 0;
+      var selected = bodyIn.value.slice(start, end) || placeholder;
+      bodyIn.value = bodyIn.value.slice(0, start) + before + selected +
+        after + bodyIn.value.slice(end);
+      bodyIn.focus();
+      bodyIn.selectionStart = start + before.length;
+      bodyIn.selectionEnd = start + before.length + selected.length;
+      bodyIn.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+    function prefixLines(prefix){
+      var start = bodyIn.selectionStart || 0;
+      var end = bodyIn.selectionEnd || 0;
+      var selected = bodyIn.value.slice(start, end) || '…';
+      var replaced = selected.split('\n').map(function(line, n){
+        return (prefix === '1. ' ? (n + 1) + '. ' : prefix) + line;
+      }).join('\n');
+      bodyIn.value = bodyIn.value.slice(0, start) + replaced +
+        bodyIn.value.slice(end);
+      bodyIn.focus();
+      bodyIn.dispatchEvent(new Event('input', { bubbles:true }));
+    }
+    [['bold', 'B', function(){ wrapSelection('**', '**', at('bold')); }],
+     ['heading', 'H', function(){ prefixLines('## '); }],
+     ['quote', '❝', function(){ prefixLines('> '); }],
+     ['list', '•', function(){ prefixLines('- '); }],
+     ['numberedList', '1.', function(){ prefixLines('1. '); }]]
+      .forEach(function(spec){
+        var b = el('button', '', spec[1] + ' ' + at(spec[0]));
+        b.type = 'button';
+        b.setAttribute('aria-label', at(spec[0]));
+        b.addEventListener('click', spec[2]);
+        toolbar.appendChild(b);
+      });
+    var captionIn = textInput();
+    captionIn.placeholder = at('imageCaption');
+    captionIn.setAttribute('aria-label', at('imageCaption'));
+    var inlineFile = document.createElement('input');
+    inlineFile.type = 'file';
+    inlineFile.accept = 'image/*,.heic,.heif';
+    inlineFile.hidden = true;
+    var inlineBtn = el('button', '', '🖼 ' + at('insertImage'));
+    inlineBtn.type = 'button';
+    inlineBtn.addEventListener('click', function(){ inlineFile.click(); });
+    toolbar.appendChild(inlineBtn);
+    toolbar.appendChild(inlineFile);
+    bodyField.insertBefore(toolbar, bodyIn);
+    bodyField.appendChild(captionIn);
+    form.appendChild(bodyField);
     var coverIn = textInput('url');
     if (row) coverIn.value = row.cover_url || '';
-    form.appendChild(field(at('coverUrl'), coverIn));
+    var coverField = field(at('coverUrl'), coverIn);
+    var coverRow = el('div', 'cover-upload-row');
+    var coverPreview = document.createElement('img');
+    coverPreview.className = 'cover-preview';
+    coverPreview.alt = '';
+    if (coverIn.value && safeHttpUrl(coverIn.value)){
+      coverPreview.src = coverIn.value;
+    } else coverPreview.hidden = true;
+    var coverPick = el('label', 'about-photo-pick');
+    var coverFile = document.createElement('input');
+    coverFile.type = 'file';
+    coverFile.accept = 'image/*,.heic,.heif';
+    coverPick.appendChild(coverFile);
+    coverPick.appendChild(document.createTextNode(at('coverUpload')));
+    coverRow.appendChild(coverPreview);
+    coverRow.appendChild(coverPick);
+    coverField.appendChild(coverRow);
+    form.appendChild(coverField);
     var tagsIn = textInput();
     var oldTags = row ? row.tags : null;
     var oldList = Array.isArray(oldTags) ? oldTags
@@ -5155,6 +5579,116 @@
     msg.setAttribute('role', 'status');
     msg.hidden = true;
     form.appendChild(msg);
+    function formNote(text, isError){
+      msg.textContent = text;
+      msg.className = 'form-msg' + (isError ? ' error' : '');
+      msg.hidden = false;
+    }
+    inlineFile.addEventListener('change', function(){
+      var file = inlineFile.files && inlineFile.files[0];
+      inlineFile.value = '';
+      if (!file) return;
+      formNote(at('uploadingImage'));
+      uploadPostImage(file, function(err, url){
+        if (err){ formNote(at('aboutUploadFailed'), true); return; }
+        var caption = captionIn.value.trim().replace(/[\[\]]/g, '');
+        var marker = '\n\n![' + caption + '](' + url + ')\n\n';
+        var start = bodyIn.selectionStart != null
+          ? bodyIn.selectionStart : bodyIn.value.length;
+        bodyIn.value = bodyIn.value.slice(0, start) + marker +
+          bodyIn.value.slice(start);
+        captionIn.value = '';
+        bodyIn.focus();
+        bodyIn.dispatchEvent(new Event('input', { bubbles:true }));
+        formNote(at('imageUploaded'));
+      });
+    });
+    coverFile.addEventListener('change', function(){
+      var file = coverFile.files && coverFile.files[0];
+      coverFile.value = '';
+      if (!file) return;
+      formNote(at('uploadingImage'));
+      uploadPostImage(file, function(err, url){
+        if (err){ formNote(at('aboutUploadFailed'), true); return; }
+        coverIn.value = url;
+        coverPreview.src = url;
+        coverPreview.hidden = false;
+        coverIn.dispatchEvent(new Event('input', { bubbles:true }));
+        formNote(at('imageUploaded'));
+      });
+    });
+    coverIn.addEventListener('input', function(){
+      var v = safeHttpUrl(coverIn.value);
+      coverPreview.hidden = !v;
+      if (v) coverPreview.src = v;
+    });
+    /* Autosave: নতুন লেখার খসড়া localStorage-এ; publish/save হলে মুছে যায় */
+    var draftKey = row ? null
+      : 'ms-post-draft-' + (presetType || 'article');
+    var autosaveNote = el('p', 'autosave-note');
+    autosaveNote.setAttribute('role', 'status');
+    autosaveNote.hidden = true;
+    form.appendChild(autosaveNote);
+    function collectDraft(){
+      return {
+        type: typeSel.value, category: catSel.value,
+        title: titleIn.value, excerpt: excerptIn.value,
+        body: bodyIn.value, cover: coverIn.value,
+        tags: tagsIn.value, author: authorIn.value,
+        rating: ratingIn.value, status: statusSel.value,
+        publishAt: publishAtIn.value, savedAt: Date.now()
+      };
+    }
+    function clearDraft(){
+      if (!draftKey) return;
+      try { window.localStorage.removeItem(draftKey); } catch (e) {}
+      autosaveNote.hidden = true;
+    }
+    if (draftKey){
+      try {
+        var savedDraft = JSON.parse(
+          window.localStorage.getItem(draftKey) || 'null');
+        if (savedDraft && (savedDraft.title || savedDraft.body)){
+          typeSel.value = savedDraft.type || typeSel.value;
+          catSel.value = savedDraft.category || '';
+          titleIn.value = savedDraft.title || '';
+          excerptIn.value = savedDraft.excerpt || '';
+          bodyIn.value = savedDraft.body || '';
+          coverIn.value = savedDraft.cover || '';
+          tagsIn.value = savedDraft.tags || '';
+          authorIn.value = savedDraft.author || '';
+          ratingIn.value = savedDraft.rating || '';
+          statusSel.value = savedDraft.status || 'published';
+          publishAtIn.value = savedDraft.publishAt || '';
+          if (coverIn.value && safeHttpUrl(coverIn.value)){
+            coverPreview.src = coverIn.value;
+            coverPreview.hidden = false;
+          }
+          autosaveNote.textContent = at('draftRestored') + ' ';
+          var clearBtn = el('button', 'mini-btn', at('clearDraft'));
+          clearBtn.type = 'button';
+          clearBtn.addEventListener('click', function(){
+            clearDraft();
+            form.reset();
+            coverPreview.hidden = true;
+          });
+          autosaveNote.appendChild(clearBtn);
+          autosaveNote.hidden = false;
+        }
+      } catch (e) {}
+      var draftTimer = null;
+      form.addEventListener('input', function(){
+        if (draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(function(){
+          try {
+            window.localStorage.setItem(
+              draftKey, JSON.stringify(collectDraft()));
+            autosaveNote.textContent = at('draftSaved');
+            autosaveNote.hidden = false;
+          } catch (e) {}
+        }, 600);
+      });
+    }
     form.addEventListener('submit', function(event){
       event.preventDefault();
       var cover = coverIn.value.trim() ? safeHttpUrl(coverIn.value) : '';
@@ -5199,7 +5733,8 @@
         }
         showToast(row ? at('updated')
           : (statusSel.value === 'draft' ? at('saved') : at('published')));
-        if (!row) form.reset();
+        clearDraft();
+        if (!row){ form.reset(); coverPreview.hidden = true; }
         loadDbPosts();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
         if (onDone) onDone();
@@ -5940,8 +6475,11 @@
         PROFILE_ROW = res.data.filter(function(row){
           return row.type === 'profile';
         })[0] || null;
+        NOW_ROW = res.data.filter(function(row){
+          return row.type === 'now';
+        })[0] || null;
         DB_ROWS = res.data.filter(function(row){
-          return row.type !== 'profile';
+          return row.type !== 'profile' && row.type !== 'now';
         });
         [FEED_POSTS, ARTICLES, PROJECTS, REVIEWS].forEach(function(arr){
           for (var i = arr.length - 1; i >= 0; i--){
