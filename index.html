@@ -578,47 +578,140 @@
   .auth-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
   #messageModal .modal{max-width:640px}
 
-  /* ——— chat (Messenger-style) ——— */
-  #messageModal .modal{max-width:680px;height:min(92vh,780px);display:flex;flex-direction:column;padding:20px 20px 14px}
-  #messageModal h2{margin-bottom:10px}
-  .chat-thread{flex:1;overflow-y:auto;background:var(--soft);border:1px solid var(--soft-line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;min-height:200px}
-  .chat-row{display:flex}
+  /* ——— chat (modern Messenger-style) ——— */
+  #messageModal .modal{max-width:680px;height:min(92vh,780px);display:flex;flex-direction:column;padding:0;overflow:hidden}
+  @keyframes chatPanelUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+  @keyframes chatPanelIn{from{transform:translateX(34px);opacity:.4}to{transform:none;opacity:1}}
+  [dir="rtl"] #messageModal .modal{animation-name:chatPanelUp}
+  #messageModal:not([hidden]) .modal{animation:chatPanelUp .28s ease}
+  @media (min-width:1024px){
+    #messageModal:not([hidden]) .modal{animation:chatPanelIn .28s ease}
+    [dir="rtl"] #messageModal:not([hidden]) .modal{animation-name:chatPanelUp}
+  }
+  .chat-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+  .chat-head-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--soft-line);background:var(--soft)}
+  .chat-head-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;border:0}
+  .chat-head-main{flex:1;min-width:0}
+  .chat-head-main h2{font-size:19px;margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-head-status{margin:1px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .chat-head .modal-close{float:none;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px}
+  .chat-head .modal-close:hover{background:var(--soft);color:var(--ink)}
+  .chat-wrap{position:relative;flex:1;display:flex;min-height:0}
+  .chat-thread{flex:1;overflow-y:auto;background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 130px);padding:18px 16px 14px;display:flex;flex-direction:column;min-height:200px;scroll-behavior:smooth}
+  .chat-date-sep{align-self:center;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 14px;margin:14px 0 10px;box-shadow:0 2px 8px rgba(2,12,30,.06)}
+  .chat-date-sep:first-child{margin-top:0}
+  .chat-row{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
+  .chat-row.grouped{margin-top:3px}
   .chat-row.own{justify-content:flex-end}
   .chat-row.other{justify-content:flex-start}
-  .chat-bubble{max-width:78%;border-radius:18px;padding:9px 14px 7px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
-  .chat-row.own .chat-bubble{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);border-end-end-radius:5px}
-  .chat-row.other .chat-bubble{border-end-start-radius:5px}
+  @keyframes chatBubbleIn{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .chat-row.chat-new{animation:chatBubbleIn .3s ease}
+  .chat-avatar-slot{flex:none;width:30px;height:30px}
+  .chat-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;background:var(--soft);border:1.5px solid var(--soft-line)}
+  .chat-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:13.5px;border:0}
+  .chat-bubble{max-width:min(76%,440px);border-radius:20px;padding:10px 15px 8px;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 10px rgba(2,12,30,.07)}
+  .chat-row.own .chat-bubble{background:linear-gradient(135deg,var(--soft-ink),var(--accent));border-color:transparent;color:#fff;border-end-end-radius:6px}
+  :root[data-theme="dark"] .chat-row.own .chat-bubble{color:var(--accent-ink)}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .chat-row.own .chat-bubble{color:var(--accent-ink)}
+  }
+  .chat-row.other .chat-bubble{border-end-start-radius:6px}
+  .chat-row.grouped.own .chat-bubble{border-start-end-radius:8px}
+  .chat-row.grouped.other .chat-bubble{border-start-start-radius:8px}
+  .chat-row.group-mid.own .chat-bubble{border-end-end-radius:8px}
+  .chat-row.group-mid.other .chat-bubble{border-end-start-radius:8px}
   .chat-name{font-size:12.5px;font-weight:700;color:var(--soft-ink);margin-bottom:2px}
   .chat-text{margin:0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-  .chat-link{display:block;margin-top:4px;word-break:break-all;font-size:14.5px}
-  .chat-row.own .chat-link{color:var(--accent-ink)}
-  .chat-img{display:block;max-width:240px;width:100%;height:auto;border-radius:12px;margin-top:6px}
-  .chat-time{font-size:11.5px;opacity:.75;margin-top:4px;text-align:end}
-  .chat-empty{color:var(--muted);text-align:center;margin:auto;font-size:15.5px;max-width:340px}
-  .chat-composer{margin-top:12px}
+  .chat-link-chip{display:flex;align-items:center;gap:10px;margin-top:7px;padding:9px 13px;border-radius:14px;background:var(--soft);border:1px solid var(--soft-line);color:var(--ink);text-decoration:none;max-width:320px}
+  .chat-link-chip:hover{border-color:var(--soft-ink)}
+  .chat-row.own .chat-link-chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:inherit}
+  .chat-link-chip svg{margin:0;flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .chat-link-main{min-width:0}
+  .chat-link-host{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-link-path{display:block;font-size:12.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-img-btn{display:block;border:0;background:none;padding:0;margin-top:7px;cursor:zoom-in;max-width:260px}
+  .chat-img{display:block;max-width:260px;width:100%;height:auto;border-radius:16px}
+  .chat-time{font-size:11.5px;opacity:.78;margin-top:4px;text-align:end;display:flex;justify-content:flex-end;gap:5px;align-items:center}
+  .chat-ticks{font-size:12px;letter-spacing:-2px}
+  .chat-empty-wrap{margin:auto;text-align:center;max-width:340px;padding:26px 10px;color:var(--muted)}
+  .chat-empty-wrap svg{width:84px;height:84px;fill:none;stroke:var(--soft-ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .chat-empty{color:var(--ink);font-size:17px;font-weight:700;margin:14px 0 5px}
+  .chat-empty-hint{margin:0;font-size:15px;line-height:1.6}
+  .chat-new-pill{position:absolute;bottom:14px;inset-inline-start:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:999px;padding:8px 18px;background:var(--header-bg);color:#fff;font-size:14px;font-weight:700;box-shadow:0 8px 22px rgba(2,12,30,.35);white-space:nowrap}
+  [dir="rtl"] .chat-new-pill{transform:translateX(50%)}
+  .chat-new-pill[hidden]{display:none}
+  .chat-composer{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface);position:relative}
   .chat-input-row{display:flex;gap:9px;align-items:flex-end}
-  .chat-input-row textarea{flex:1;min-width:0;min-height:46px;max-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 15px}
-  .chat-input-row textarea:focus{outline:none;border-color:var(--soft-ink)}
-  .chat-send{flex:none;border:0;border-radius:999px;padding:11px 22px;min-height:46px;font-size:15.5px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
-  .chat-send:disabled{opacity:.55;cursor:wait}
-  .chat-attach-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:46px;height:46px;display:grid;place-items:center}
-  .chat-attach-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .chat-attach{margin-top:10px}
-  .chat-attach[hidden]{display:none}
-  .convo-list{display:grid;gap:9px}
-  .convo-item{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);min-height:64px}
-  .convo-item:hover{border-color:var(--soft-line);background:var(--soft)}
-  .convo-avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--header-bg);color:#cfe5fc;display:grid;place-items:center;font-weight:700;font-size:17px}
+  .chat-input-row textarea{flex:1;min-width:0;min-height:48px;max-height:128px;resize:none;overflow-y:auto;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:24px;padding:12px 18px}
+  .chat-input-row textarea:focus{outline:none;border-color:var(--soft-ink);background:var(--surface)}
+  .chat-send{flex:none;border:0;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(135deg,var(--soft-ink),var(--accent));color:#fff;box-shadow:0 6px 16px rgba(2,12,30,.25);transition:opacity .15s,transform .15s}
+  :root[data-theme="dark"] .chat-send{color:var(--accent-ink)}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .chat-send{color:var(--accent-ink)}
+  }
+  .chat-send svg{margin:0;width:21px;height:21px;fill:currentColor;stroke:none}
+  [dir="rtl"] .chat-send svg{transform:scaleX(-1)}
+  .chat-send:hover:not(:disabled){transform:scale(1.06)}
+  .chat-send:disabled{opacity:.38;cursor:default;box-shadow:none}
+  .chat-attach-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+  .chat-attach-btn:hover{color:var(--soft-ink);border-color:var(--soft-line);background:var(--soft)}
+  .chat-attach-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .chat-attach-menu{position:absolute;bottom:calc(100% + 6px);inset-inline-start:14px;z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(2,12,30,.28);padding:6px;display:grid;gap:2px;min-width:190px}
+  .chat-attach-menu[hidden]{display:none}
+  .chat-attach-menu button{display:flex;align-items:center;gap:11px;border:0;background:none;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;padding:11px 14px;border-radius:11px;min-height:48px}
+  .chat-attach-menu button:hover{background:var(--soft)}
+  .chat-attach-menu svg{width:21px;height:21px;fill:none;stroke:var(--soft-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .chat-chip-row{margin-bottom:10px}
+  .chat-chip-row[hidden]{display:none}
+  .chat-img-chip{display:inline-flex;align-items:center;gap:11px;background:var(--soft);border:1px solid var(--soft-line);border-radius:16px;padding:7px 10px 7px 7px;max-width:100%}
+  [dir="rtl"] .chat-img-chip{padding:7px 7px 7px 10px}
+  .chat-img-chip img{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:none}
+  .chat-chip-name{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+  .chat-chip-remove{flex:none;border:0;background:var(--surface);color:var(--muted);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+  .chat-chip-remove:hover{color:#c0392b}
+  .chat-link-row{display:flex;gap:9px;align-items:center}
+  .chat-link-row input{flex:1;min-width:0;font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:10px 17px;min-height:46px}
+  .chat-link-row input:focus{outline:none;border-color:var(--soft-ink)}
+  .chat-lightbox{position:fixed;inset:0;z-index:300;background:rgba(1,6,16,.92);display:grid;place-items:center;padding:22px}
+  .chat-lightbox[hidden]{display:none}
+  .chat-lightbox img{max-width:min(94vw,900px);max-height:88dvh;border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.55)}
+  .chat-lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:19px;display:grid;place-items:center}
+  .convo-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+  .convo-search{flex:1 1 220px;position:relative}
+  .convo-search input{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:11px 18px 11px 44px;min-height:48px}
+  [dir="rtl"] .convo-search input{padding:11px 44px 11px 18px}
+  .convo-search input:focus{outline:none;border-color:var(--soft-ink)}
+  .convo-search svg{margin:0;position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+  .convo-unread-toggle{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 19px;min-height:48px;font-size:14.5px;font-weight:700}
+  .convo-unread-toggle[aria-pressed="true"]{background:var(--soft);border-color:var(--soft-ink);color:var(--soft-ink)}
+  .convo-list{display:grid;gap:4px}
+  .convo-item{display:flex;gap:13px;align-items:center;width:100%;text-align:start;background:transparent;border:0;border-radius:16px;padding:12px 14px;color:var(--ink);min-height:72px;font:inherit}
+  .convo-item:hover{background:var(--soft)}
+  .convo-avatar{flex:none;width:50px;height:50px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}
   .convo-main{flex:1;min-width:0}
-  .convo-name{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
-  .convo-preview{display:block;color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .convo-time{color:var(--muted);font-size:12.5px;flex:none}
-  .admin-chat{display:flex;flex-direction:column;height:min(72vh,640px)}
-  .admin-chat .chat-thread{flex:1}
+  .convo-name{font-weight:700;font-size:16.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .convo-preview{display:block;color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .convo-item.has-unread .convo-preview{color:var(--ink);font-weight:700}
+  .convo-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .convo-time{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .convo-item.has-unread .convo-time{color:var(--soft-ink);font-weight:700}
+  .convo-badge{background:#c0392b;color:#fff;border-radius:999px;min-width:23px;height:23px;padding:0 7px;font-size:12.5px;font-weight:700;line-height:23px;text-align:center}
+  .admin-chat{display:flex;flex-direction:column;height:min(74vh,660px);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+  .admin-chat .chat-head{padding:11px 16px}
+  .admin-chat .chat-back-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:42px;padding:8px 16px;font-size:14.5px;font-weight:700}
+  .admin-chat .chat-back-btn:hover{background:var(--soft);color:var(--soft-ink)}
   @media (max-width:640px){
     #messageModal{padding:0}
-    #messageModal .modal{max-width:none;height:100dvh;border-radius:0;padding:16px 14px 12px}
-    .chat-bubble{max-width:86%}
+    #messageModal .modal{max-width:none;height:100dvh;border-radius:0}
+    .chat-bubble{max-width:82%}
+    .chat-thread{padding:16px 12px 12px}
+    .chat-head{padding:12px 14px}
+    .admin-chat{height:min(78dvh,660px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #messageModal:not([hidden]) .modal,.chat-row.chat-new{animation:none}
+    .chat-thread{scroll-behavior:auto}
+    .chat-send{transition:none}
   }
   .my-messages{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
   .my-messages[hidden]{display:none}
@@ -746,7 +839,6 @@
     .page{padding:34px 16px 4px}
     .article-page{padding:28px 16px 8px;max-width:100%}
     .brand b{font-size:16.5px}
-    .chat-send{padding:11px 15px}
     .newsletter-box{padding:26px 16px}
     .hadith-strip{padding:16px 38px 14px 16px}
     [dir="rtl"] .hadith-strip{padding:16px 16px 14px 38px}
@@ -997,22 +1089,42 @@
 
 <div class="modal-overlay" id="messageModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
-    <button type="button" class="modal-close" id="messageClose" aria-label="Close">✕</button>
-    <h2 id="messageTitle">Message Morsalin Sihab</h2>
-    <div class="chat-thread" id="chatThread" aria-live="polite"></div>
-    <p class="form-msg" id="messageMsg" role="status" hidden></p>
-    <form id="messageForm" class="chat-composer">
-      <div class="chat-attach" id="chatAttach" hidden>
-        <label class="field"><span data-at="linkOptional"></span><input type="url" id="messageLink" placeholder="https://…"></label>
-        <label class="field"><span data-at="imageOptional"></span><input type="file" id="messageImage" accept="image/*"></label>
+    <div class="chat-head">
+      <img class="chat-head-avatar" id="chatHeadAvatar" src="profile.jpg" alt="">
+      <div class="chat-head-main">
+        <h2 id="messageTitle">Message Morsalin Sihab</h2>
+        <p class="chat-head-status" data-at="chatStatus"></p>
       </div>
+      <button type="button" class="modal-close" id="messageClose" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+      <button type="button" class="chat-new-pill" id="chatNewPill" hidden></button>
+    </div>
+    <p class="form-msg" id="messageMsg" role="status" hidden style="padding:0 18px"></p>
+    <form id="messageForm" class="chat-composer">
+      <div class="chat-attach-menu" id="chatAttachMenu" hidden>
+        <button type="button" id="attachImageBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="M4.5 18.5l4.8-4.8 3.2 3.2 3.4-3.6 3.6 3.8"/></svg><span data-at="attachImage"></span></button>
+        <button type="button" id="attachLinkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg><span data-at="attachLink"></span></button>
+      </div>
+      <div class="chat-chip-row" id="chatImgChipRow" hidden>
+        <span class="chat-img-chip"><img id="chatImgChipThumb" alt=""><span class="chat-chip-name" id="chatImgChipName"></span><button type="button" class="chat-chip-remove" id="chatImgChipRemove" aria-label="Remove">✕</button></span>
+      </div>
+      <div class="chat-chip-row" id="chatLinkRow" hidden>
+        <div class="chat-link-row"><input type="url" id="messageLink" placeholder="https://…"><button type="button" class="chat-chip-remove" id="chatLinkRemove" aria-label="Remove">✕</button></div>
+      </div>
+      <input type="file" id="messageImage" accept="image/*" hidden>
       <div class="chat-input-row">
-        <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
+        <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Attach" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
         <textarea id="messageBody" maxlength="4000" rows="1"></textarea>
-        <button type="submit" class="chat-send" data-at="send"></button>
+        <button type="submit" class="chat-send" id="chatSendBtn" disabled aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z"/></svg></button>
       </div>
     </form>
   </div>
+</div>
+<div class="chat-lightbox" id="chatLightbox" hidden role="dialog" aria-modal="true">
+  <button type="button" class="chat-lightbox-close" id="chatLightboxClose" aria-label="Close">✕</button>
+  <img id="chatLightboxImg" alt="">
 </div>
 
 <footer>
@@ -2474,7 +2586,7 @@
       emptyHint:'শীঘ্রই নতুন লেখা আসবে, ইনশাআল্লাহ।',deleted:'মুছে ফেলা হয়েছে।',updated:'আপডেট হয়েছে।',
       waitComment:'একটু অপেক্ষা করুন — দুটি মন্তব্যের মাঝে অন্তত ২০ সেকেন্ড বিরতি দিন।',
       duplicateComment:'একই মন্তব্য আবার পাঠানো যাবে না।',
-      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।'},
+      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।',chatStatus:'সাধারণত দ্রুত উত্তর দেন',today:'আজ',yesterday:'গতকাল',newMessages:'নতুন বার্তা',attachImage:'ছবি',attachLink:'লিংক',removeAttach:'সরান',chatEmptyHint:'কিছু জানতে চাইলে প্রথম বার্তাটা লিখে পাঠান।',searchConvo:'নাম বা বার্তা খুঁজুন…',unreadOnly:'শুধু অপঠিত',noConvoFound:'কোনো কথোপকথন পাওয়া যায়নি।',photoMsg:'ছবি',relNow:'এখন',relMin:'{n} মি.',relHour:'{n} ঘণ্টা',viewImage:'ছবি বড় করে দেখুন',msgCount:'{n}টি বার্তা'},
     en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
       savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
       loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
@@ -2489,7 +2601,7 @@
       emptyHint:'New writings are coming soon, in shaa Allah.',deleted:'Deleted.',updated:'Updated.',
       waitComment:'Please wait — leave at least 20 seconds between comments.',
       duplicateComment:'The same comment cannot be sent again.',
-      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.'},
+      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.',chatStatus:'Usually replies soon',today:'Today',yesterday:'Yesterday',newMessages:'New messages',attachImage:'Photo',attachLink:'Link',removeAttach:'Remove',chatEmptyHint:'Write your first message below to start.',searchConvo:'Search name or message…',unreadOnly:'Unread only',noConvoFound:'No conversations found.',photoMsg:'Photo',relNow:'now',relMin:'{n}m',relHour:'{n}h',viewImage:'View image larger',msgCount:'{n} messages'},
     ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
       savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
       loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
@@ -2504,7 +2616,7 @@
       emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
       waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
       duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
-      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔'},
+      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغامات'},
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
@@ -2519,7 +2631,7 @@
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.'}
+      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'{n} رسالة'}
   };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
@@ -2541,7 +2653,12 @@
       sliders: [['line', { x1:'4', y1:'7', x2:'20', y2:'7' }],
                 ['circle', { cx:'9', cy:'7', r:'2.2' }],
                 ['line', { x1:'4', y1:'17', x2:'20', y2:'17' }],
-                ['circle', { cx:'15', cy:'17', r:'2.2' }]]
+                ['circle', { cx:'15', cy:'17', r:'2.2' }]],
+      link: [['path', { d:'M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5' }],
+             ['path', { d:'M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5' }]],
+      search: [['circle', { cx:'11', cy:'11', r:'7' }],
+               ['line', { x1:'16.5', y1:'16.5', x2:'21', y2:'21' }]],
+      send: [['path', { d:'M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z' }]]
     };
     var NS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(NS, 'svg');
@@ -2785,32 +2902,147 @@
     }
     return card;
   }
-  /* ——— chat thread UI (Messenger-style) ——— */
+  /* ——— chat thread UI (modern Messenger-style) ——— */
   var chatPollTimer = null;
   var inboxPollTimer = null;
-  function chatBubble(item){
-    var wrap = el('div', 'chat-row ' + (item.own ? 'own' : 'other'));
+  var AVATAR_COLORS = ['#1d5fa8', '#0e7a6d', '#7a4fa3', '#b3541e',
+    '#a83a5e', '#3f6d2e', '#31517d', '#8a6d1d'];
+  function avatarColor(name){
+    var s = String(name || '?'), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return AVATAR_COLORS[h % AVATAR_COLORS.length];
+  }
+  function initialAvatar(name, className){
+    var initial = (name || '?').trim().charAt(0).toUpperCase() || '?';
+    var node = el('span', className, initial);
+    node.style.background = avatarColor(name);
+    node.setAttribute('aria-hidden', 'true');
+    return node;
+  }
+  function morsalinPhoto(){
+    return (typeof aboutPhotoSrc === 'function')
+      ? aboutPhotoSrc(PROFILE_ROW) : 'profile.jpg';
+  }
+  function fmtClock(iso){
+    try {
+      return new Intl.DateTimeFormat(LOCALES[currentLang],
+        { hour:'numeric', minute:'2-digit' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+  function dayKeyOf(date){
+    return date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate();
+  }
+  function dateSepLabel(iso){
+    var d = new Date(iso), now = new Date();
+    var yesterday = new Date(now.getFullYear(), now.getMonth(),
+      now.getDate() - 1);
+    if (dayKeyOf(d) === dayKeyOf(now)) return at('today');
+    if (dayKeyOf(d) === dayKeyOf(yesterday)) return at('yesterday');
+    try {
+      return new Intl.DateTimeFormat(LOCALES[currentLang],
+        { day:'numeric', month:'long', year:'numeric' }).format(d);
+    } catch (e) { return ''; }
+  }
+  function relTime(iso){
+    var diff = Date.now() - Date.parse(iso);
+    if (isNaN(diff) || diff < 60000) return at('relNow');
+    if (diff < 3600000)
+      return at('relMin').replace('{n}',
+        formatNumber(Math.floor(diff / 60000)));
+    if (diff < 86400000)
+      return at('relHour').replace('{n}',
+        formatNumber(Math.floor(diff / 3600000)));
+    var d = new Date(iso), now = new Date();
+    var yesterday = new Date(now.getFullYear(), now.getMonth(),
+      now.getDate() - 1);
+    if (dayKeyOf(d) === dayKeyOf(yesterday)) return at('yesterday');
+    try {
+      return new Intl.DateTimeFormat(LOCALES[currentLang],
+        { day:'numeric', month:'short' }).format(d);
+    } catch (e) { return ''; }
+  }
+  function openChatLightbox(url){
+    var box = document.getElementById('chatLightbox');
+    var img = document.getElementById('chatLightboxImg');
+    if (!box || !img) return;
+    img.src = url;
+    box.hidden = false;
+    var close = document.getElementById('chatLightboxClose');
+    if (close) close.focus();
+  }
+  function closeChatLightbox(){
+    var box = document.getElementById('chatLightbox');
+    if (box) box.hidden = true;
+  }
+  function chatBubble(item, opts){
+    opts = opts || {};
+    var wrap = el('div', 'chat-row ' + (item.own ? 'own' : 'other') +
+      (opts.grouped ? ' grouped' : '') +
+      (opts.groupMid ? ' group-mid' : '') +
+      (opts.isNew ? ' chat-new' : ''));
+    if (!item.own){
+      var slot = el('span', 'chat-avatar-slot');
+      if (opts.groupEnd){
+        if (item.name === 'Morsalin Sihab'){
+          var av = document.createElement('img');
+          av.className = 'chat-avatar';
+          av.src = morsalinPhoto();
+          av.alt = '';
+          av.loading = 'lazy';
+          slot.appendChild(av);
+        } else {
+          slot.appendChild(initialAvatar(item.name,
+            'chat-avatar chat-avatar-initial'));
+        }
+      }
+      wrap.appendChild(slot);
+    }
     var bubble = el('div', 'chat-bubble');
-    if (!item.own && item.name)
+    if (!item.own && item.name && opts.showName)
       bubble.appendChild(el('div', 'chat-name', item.name));
     if (item.body) bubble.appendChild(el('p', 'chat-text', item.body));
     var link = safeHttpUrl(item.link);
     if (link){
-      var a = el('a', 'chat-link', link);
+      var a = el('a', 'chat-link-chip');
       a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.appendChild(svgIcon('link'));
+      var main = el('span', 'chat-link-main');
+      var host = link, path = '';
+      try {
+        var u = new URL(link);
+        host = u.hostname.replace(/^www\./, '');
+        path = (u.pathname === '/' ? '' : u.pathname) + u.search;
+      } catch (e) {}
+      main.appendChild(el('span', 'chat-link-host', host));
+      if (path) main.appendChild(el('span', 'chat-link-path', path));
+      a.appendChild(main);
       bubble.appendChild(a);
     }
     var imgUrl = safeHttpUrl(item.image);
     if (imgUrl){
+      var imgBtn = el('button', 'chat-img-btn');
+      imgBtn.type = 'button';
+      imgBtn.setAttribute('aria-label', at('viewImage'));
       var img = document.createElement('img');
       img.className = 'chat-img';
       img.src = imgUrl;
       img.alt = '';
       img.loading = 'lazy';
-      bubble.appendChild(img);
+      imgBtn.appendChild(img);
+      imgBtn.addEventListener('click', function(){
+        openChatLightbox(imgUrl);
+      });
+      bubble.appendChild(imgBtn);
     }
-    bubble.appendChild(el('div', 'chat-time',
-      fmtTime(item.at) + (item.status ? ' · ' + item.status : '')));
+    if (opts.groupEnd){
+      var time = el('div', 'chat-time');
+      time.appendChild(el('span', '', fmtClock(item.at)));
+      if (item.status){
+        time.appendChild(el('span', 'chat-ticks', item.status.ticks));
+        time.appendChild(el('span', '', item.status.label));
+      }
+      bubble.appendChild(time);
+    }
     wrap.appendChild(bubble);
     return wrap;
   }
@@ -2830,31 +3062,120 @@
     });
     return items;
   }
-  function paintThread(box, items, emptyText){
-    var nearBottom = box.scrollHeight - box.scrollTop -
-      box.clientHeight < 120;
+  function emptyChatNode(emptyText, emptyHint){
+    var wrap = el('div', 'chat-empty-wrap');
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    [['path', { d:'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z' }],
+     ['circle', { cx:'8.2', cy:'11.5', r:'.4', fill:'currentColor' }],
+     ['circle', { cx:'12', cy:'11.5', r:'.4', fill:'currentColor' }],
+     ['circle', { cx:'15.8', cy:'11.5', r:'.4', fill:'currentColor' }]
+    ].forEach(function(shape){
+      var node = document.createElementNS(NS, shape[0]);
+      Object.keys(shape[1]).forEach(function(attr){
+        node.setAttribute(attr, shape[1][attr]);
+      });
+      svg.appendChild(node);
+    });
+    wrap.appendChild(svg);
+    wrap.appendChild(el('p', 'chat-empty', emptyText));
+    if (emptyHint) wrap.appendChild(el('p', 'chat-empty-hint', emptyHint));
+    return wrap;
+  }
+  function scrollThreadBottom(box, smooth){
+    try {
+      box.scrollTo({ top: box.scrollHeight,
+        behavior: smooth ? 'smooth' : 'auto' });
+    } catch (e) { box.scrollTop = box.scrollHeight; }
+  }
+  function threadPill(box){
+    return box.parentNode
+      ? box.parentNode.querySelector('.chat-new-pill') : null;
+  }
+  function paintThread(box, items, emptyText, emptyHint){
+    var firstPaint = !box._chatPainted;
+    var prevCount = box._chatCount || 0;
+    var prevFirst = box._chatFirst || '';
+    var firstKey = items.length
+      ? String(items[0].at) + '|' + (items[0].body || '') : '';
+    var nearBottom = firstPaint || box.scrollHeight - box.scrollTop -
+      box.clientHeight < 140;
     var prevTop = box.scrollTop;
+    if (!box._chatScrollBound){
+      box._chatScrollBound = true;
+      box.addEventListener('scroll', function(){
+        var pill = threadPill(box);
+        if (pill && box.scrollHeight - box.scrollTop -
+            box.clientHeight < 140) pill.hidden = true;
+      });
+    }
     box.textContent = '';
+    box._chatPainted = true;
+    box._chatCount = items.length;
+    box._chatFirst = firstKey;
     if (!items.length){
-      box.appendChild(el('p', 'chat-empty', emptyText));
+      box.appendChild(emptyChatNode(emptyText, emptyHint));
       return;
     }
     var lastOwnIndex = -1;
     items.forEach(function(item, i){ if (item.own) lastOwnIndex = i; });
+    var newFrom = (prevCount > 0 && prevFirst === firstKey &&
+      items.length > prevCount) ? prevCount : items.length;
+    var prevDay = '';
     items.forEach(function(item, i){
+      var day = dayKeyOf(new Date(item.at));
+      if (day !== prevDay){
+        box.appendChild(el('div', 'chat-date-sep', dateSepLabel(item.at)));
+        prevDay = day;
+      }
+      var prev = items[i - 1], next = items[i + 1];
+      function sameGroup(a, b){
+        return !!a && !!b && a.own === b.own && a.name === b.name &&
+          dayKeyOf(new Date(a.at)) === dayKeyOf(new Date(b.at)) &&
+          Math.abs(Date.parse(b.at) - Date.parse(a.at)) < 5 * 60000;
+      }
+      var grouped = sameGroup(prev, item);
+      var groupEnd = !sameGroup(item, next);
       if (i === lastOwnIndex && item.kind === 'message')
-        item.status = item.isRead ? '✓✓ ' + at('seen') : '✓ ' + at('sent');
-      box.appendChild(chatBubble(item));
+        item.status = item.isRead
+          ? { ticks:'✓✓', label: at('seen') }
+          : { ticks:'✓', label: at('sent') };
+      box.appendChild(chatBubble(item, {
+        grouped: grouped,
+        groupMid: grouped && !groupEnd,
+        groupEnd: groupEnd,
+        showName: !grouped,
+        isNew: i >= newFrom
+      }));
     });
-    if (nearBottom || prevTop === 0) box.scrollTop = box.scrollHeight;
-    else box.scrollTop = prevTop;
+    var pill = threadPill(box);
+    if (nearBottom){
+      scrollThreadBottom(box, !firstPaint && newFrom < items.length);
+      if (pill) pill.hidden = true;
+    } else {
+      box.scrollTop = prevTop;
+      if (pill && newFrom < items.length){
+        pill.textContent = at('newMessages') + ' ↓';
+        pill.hidden = false;
+        pill.onclick = function(){
+          pill.hidden = true;
+          scrollThreadBottom(box, true);
+        };
+      }
+    }
+  }
+  function autoGrowTextarea(area){
+    area.style.height = 'auto';
+    area.style.height = Math.min(area.scrollHeight, 128) + 'px';
   }
   function renderChatThread(markSeen){
     var box = document.getElementById('chatThread');
     if (!box) return;
     if (!sb || !currentUser){
       box.textContent = '';
-      box.appendChild(el('p', 'chat-empty', at('loginToComment')));
+      box.appendChild(emptyChatNode(at('loginToComment'), ''));
       return;
     }
     var uid = currentUser.id;
@@ -2865,7 +3186,7 @@
         if (!currentUser || currentUser.id !== uid) return null;
         if (res.error){
           box.textContent = '';
-          box.appendChild(el('p', 'chat-empty', res.error.message));
+          box.appendChild(emptyChatNode(res.error.message, ''));
           return null;
         }
         var messages = res.data || [];
@@ -2874,7 +3195,7 @@
             if (!currentUser || currentUser.id !== uid) return;
             var replies = r2.error ? [] : r2.data;
             paintThread(box, mergeThread(messages, replies, true),
-              at('noMyMessages'));
+              at('noMyMessages'), at('chatEmptyHint'));
             var latest = 0;
             (replies || []).forEach(function(r){
               var t = Date.parse(r.created_at);
@@ -3066,6 +3387,34 @@
       tab === 'forgot' ? at('forgot') :
       tab === 'newpass' ? at('newPassword') : at('login');
   }
+  /* ——— modern chat composer (user side) ——— */
+  var chatImgObjectUrl = '';
+  function updateChatSendState(){
+    var btn = document.getElementById('chatSendBtn');
+    if (!btn) return;
+    var body = document.getElementById('messageBody').value.trim();
+    var link = document.getElementById('messageLink').value.trim();
+    var fileInput = document.getElementById('messageImage');
+    var hasFile = !!(fileInput.files && fileInput.files[0]);
+    btn.disabled = !(body || link || hasFile);
+    btn.setAttribute('aria-label', at('send'));
+  }
+  function resetChatComposer(){
+    var form = document.getElementById('messageForm');
+    if (form) form.reset();
+    document.getElementById('chatAttachMenu').hidden = true;
+    document.getElementById('chatAttachBtn')
+      .setAttribute('aria-expanded', 'false');
+    document.getElementById('chatImgChipRow').hidden = true;
+    document.getElementById('chatLinkRow').hidden = true;
+    if (chatImgObjectUrl){
+      try { URL.revokeObjectURL(chatImgObjectUrl); } catch (e) {}
+      chatImgObjectUrl = '';
+    }
+    var area = document.getElementById('messageBody');
+    area.style.height = '';
+    updateChatSendState();
+  }
   function openMessage(showMine){
     applyAuthTexts();
     showMsg('messageMsg', '');
@@ -3074,6 +3423,12 @@
     area.setAttribute('aria-label', at('typeMessage'));
     document.getElementById('chatAttachBtn')
       .setAttribute('aria-label', at('attach'));
+    document.getElementById('chatHeadAvatar').src = morsalinPhoto();
+    document.getElementById('chatImgChipRemove')
+      .setAttribute('aria-label', at('removeAttach'));
+    document.getElementById('chatLinkRemove')
+      .setAttribute('aria-label', at('removeAttach'));
+    updateChatSendState();
     document.getElementById('messageModal').hidden = false;
     renderChatThread(true);
     startChatPolling();
@@ -3109,8 +3464,63 @@
     document.getElementById('messageClose').addEventListener('click', closeMessage);
     document.getElementById('msgFab').addEventListener('click', openMessagesFromFab);
     document.getElementById('chatAttachBtn').addEventListener('click', function(){
-      var attach = document.getElementById('chatAttach');
-      attach.hidden = !attach.hidden;
+      var menu = document.getElementById('chatAttachMenu');
+      menu.hidden = !menu.hidden;
+      this.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+    });
+    document.getElementById('attachImageBtn').addEventListener('click', function(){
+      document.getElementById('chatAttachMenu').hidden = true;
+      document.getElementById('messageImage').click();
+    });
+    document.getElementById('attachLinkBtn').addEventListener('click', function(){
+      document.getElementById('chatAttachMenu').hidden = true;
+      document.getElementById('chatLinkRow').hidden = false;
+      document.getElementById('messageLink').focus();
+    });
+    document.getElementById('messageImage').addEventListener('change', function(){
+      var file = this.files && this.files[0];
+      if (!file){ updateChatSendState(); return; }
+      if (!/^image\//.test(file.type) || file.size > 5 * 1024 * 1024){
+        showMsg('messageMsg', at('badImage'), true);
+        this.value = '';
+        updateChatSendState();
+        return;
+      }
+      showMsg('messageMsg', '');
+      if (chatImgObjectUrl){
+        try { URL.revokeObjectURL(chatImgObjectUrl); } catch (e) {}
+      }
+      chatImgObjectUrl = URL.createObjectURL(file);
+      document.getElementById('chatImgChipThumb').src = chatImgObjectUrl;
+      document.getElementById('chatImgChipName').textContent = file.name;
+      document.getElementById('chatImgChipRow').hidden = false;
+      updateChatSendState();
+    });
+    document.getElementById('chatImgChipRemove').addEventListener('click', function(){
+      document.getElementById('messageImage').value = '';
+      document.getElementById('chatImgChipRow').hidden = true;
+      if (chatImgObjectUrl){
+        try { URL.revokeObjectURL(chatImgObjectUrl); } catch (e) {}
+        chatImgObjectUrl = '';
+      }
+      updateChatSendState();
+    });
+    document.getElementById('chatLinkRemove').addEventListener('click', function(){
+      document.getElementById('messageLink').value = '';
+      document.getElementById('chatLinkRow').hidden = true;
+      updateChatSendState();
+    });
+    document.getElementById('messageLink').addEventListener('input',
+      updateChatSendState);
+    document.getElementById('chatLightboxClose')
+      .addEventListener('click', closeChatLightbox);
+    document.getElementById('chatLightbox').addEventListener('click',
+      function(event){
+        if (event.target === this) closeChatLightbox();
+      });
+    document.getElementById('messageBody').addEventListener('input', function(){
+      autoGrowTextarea(this);
+      updateChatSendState();
     });
     document.getElementById('messageBody').addEventListener('keydown', function(event){
       if (event.key === 'Enter' && !event.shiftKey){
@@ -3129,6 +3539,10 @@
     });
     document.addEventListener('keydown', function(event){
       if (event.key === 'Escape'){
+        if (!document.getElementById('chatLightbox').hidden){
+          closeChatLightbox();
+          return;
+        }
         document.getElementById('authModal').hidden = true;
         closeMessage();
       }
@@ -3217,11 +3631,12 @@
           body: body || null, link_url: link || null, image_url: imageUrl || null
         }).then(function(res){
           busy(form, false);
-          if (res.error) showMsg('messageMsg', res.error.message, true);
-          else {
+          if (res.error){
+            showMsg('messageMsg', res.error.message, true);
+            updateChatSendState();
+          } else {
             showMsg('messageMsg', '');
-            form.reset();
-            document.getElementById('chatAttach').hidden = true;
+            resetChatComposer();
             renderChatThread(false);
           }
         });
@@ -3232,7 +3647,7 @@
         Math.random().toString(36).slice(2, 9) + '.' + ext;
       sb.storage.from('message-images').upload(path, file, { contentType: file.type })
         .then(function(res){
-          if (res.error){ busy(form, false); showMsg('messageMsg', res.error.message, true); return; }
+          if (res.error){ busy(form, false); showMsg('messageMsg', res.error.message, true); updateChatSendState(); return; }
           var pub = sb.storage.from('message-images').getPublicUrl(path);
           insert(pub && pub.data ? pub.data.publicUrl : '');
         });
@@ -4706,6 +5121,8 @@
     sec.appendChild(container);
     var openUserId = null;
     var cache = { messages: [], replies: [] };
+    var convoSearch = '';
+    var convoUnreadOnly = false;
     function conversations(){
       var byUser = {};
       cache.messages.forEach(function(m){
@@ -4732,41 +5149,88 @@
       });
     }
     function renderList(){
+      var active = document.activeElement;
+      var restoreSearch = active && active.id === 'convoSearchInput';
+      var selStart = restoreSearch ? active.selectionStart : null;
       container.textContent = '';
       var convos = conversations();
-      if (!convos.length){
-        container.appendChild(el('p', 'admin-empty', at('noMessages')));
-        return;
-      }
-      var list = el('div', 'convo-list');
-      convos.forEach(function(convo){
-        var item = el('button', 'convo-item');
-        item.type = 'button';
-        var initial = (convo.name || '?').trim().charAt(0).toUpperCase() || '?';
-        item.appendChild(el('span', 'convo-avatar', initial));
-        var main = el('span', 'convo-main');
-        var nameRow = el('span', 'convo-name', convo.name || '—');
-        if (convo.unread)
-          nameRow.appendChild(el('span', 'auth-badge',
-            formatNumber(convo.unread)));
-        main.appendChild(nameRow);
-        var preview = convo.last
-          ? ((convo.last.own ? '↩ ' : '') +
-             (convo.last.body || convo.last.link ||
-              (convo.last.image ? '🖼' : '')))
-          : '';
-        main.appendChild(el('span', 'convo-preview', preview));
-        item.appendChild(main);
-        if (convo.last)
-          item.appendChild(el('span', 'convo-time', fmtTime(convo.last.at)));
-        item.addEventListener('click', function(){
-          openUserId = convo.userId;
-          renderThread(convo);
-          markConvoRead(convo);
-        });
-        list.appendChild(item);
+      var toolbar = el('div', 'convo-toolbar');
+      var searchWrap = el('div', 'convo-search');
+      searchWrap.appendChild(svgIcon('search'));
+      var searchInput = document.createElement('input');
+      searchInput.type = 'search';
+      searchInput.id = 'convoSearchInput';
+      searchInput.placeholder = at('searchConvo');
+      searchInput.setAttribute('aria-label', at('searchConvo'));
+      searchInput.value = convoSearch;
+      searchInput.addEventListener('input', function(){
+        convoSearch = this.value;
+        renderList();
       });
-      container.appendChild(list);
+      searchWrap.appendChild(searchInput);
+      toolbar.appendChild(searchWrap);
+      var unreadBtn = el('button', 'convo-unread-toggle', at('unreadOnly'));
+      unreadBtn.type = 'button';
+      unreadBtn.setAttribute('aria-pressed',
+        convoUnreadOnly ? 'true' : 'false');
+      unreadBtn.addEventListener('click', function(){
+        convoUnreadOnly = !convoUnreadOnly;
+        renderList();
+      });
+      toolbar.appendChild(unreadBtn);
+      container.appendChild(toolbar);
+      var query = convoSearch.trim().toLowerCase();
+      var visible = convos.filter(function(convo){
+        if (convoUnreadOnly && !convo.unread) return false;
+        if (!query) return true;
+        if ((convo.name || '').toLowerCase().indexOf(query) !== -1)
+          return true;
+        return convo.items.some(function(item){
+          return ((item.body || '') + ' ' + (item.link || ''))
+            .toLowerCase().indexOf(query) !== -1;
+        });
+      });
+      if (!visible.length){
+        container.appendChild(el('p', 'admin-empty',
+          convos.length ? at('noConvoFound') : at('noMessages')));
+      } else {
+        var list = el('div', 'convo-list');
+        visible.forEach(function(convo){
+          var item = el('button', 'convo-item' +
+            (convo.unread ? ' has-unread' : ''));
+          item.type = 'button';
+          item.appendChild(initialAvatar(convo.name, 'convo-avatar'));
+          var main = el('span', 'convo-main');
+          main.appendChild(el('span', 'convo-name', convo.name || '—'));
+          var preview = convo.last
+            ? ((convo.last.own ? '↩ ' : '') +
+               (convo.last.body || convo.last.link ||
+                (convo.last.image ? at('photoMsg') : '')))
+            : '';
+          main.appendChild(el('span', 'convo-preview', preview));
+          item.appendChild(main);
+          var side = el('span', 'convo-side');
+          if (convo.last)
+            side.appendChild(el('span', 'convo-time',
+              relTime(convo.last.at)));
+          if (convo.unread)
+            side.appendChild(el('span', 'convo-badge',
+              formatNumber(convo.unread)));
+          item.appendChild(side);
+          item.addEventListener('click', function(){
+            openUserId = convo.userId;
+            renderThread(convo);
+            markConvoRead(convo);
+          });
+          list.appendChild(item);
+        });
+        container.appendChild(list);
+      }
+      if (restoreSearch){
+        searchInput.focus();
+        try { searchInput.setSelectionRange(selStart, selStart); }
+        catch (e) {}
+      }
     }
     function markConvoRead(convo){
       if (!convo.unread) return;
@@ -4783,21 +5247,33 @@
     function renderThread(convo){
       container.textContent = '';
       var wrap = el('div', 'admin-chat');
-      var head = el('div', 'row-actions');
-      head.style.cssText = 'display:flex;gap:10px;align-items:center;margin-bottom:12px';
-      var backBtn = el('button', 'ghost-btn', '← ' + at('backToList'));
+      var head = el('div', 'chat-head');
+      var backBtn = el('button', 'chat-back-btn', '← ' + at('backToList'));
       backBtn.type = 'button';
       backBtn.addEventListener('click', function(){
         openUserId = null;
         renderList();
       });
       head.appendChild(backBtn);
-      head.appendChild(el('b', '', convo.name || '—'));
+      head.appendChild(initialAvatar(convo.name,
+        'chat-head-avatar chat-head-avatar-initial'));
+      var headMain = el('div', 'chat-head-main');
+      headMain.appendChild(el('h2', '', convo.name || '—'));
+      headMain.appendChild(el('p', 'chat-head-status',
+        at('msgCount').replace('{n}',
+          formatNumber(convo.items.length))));
+      head.appendChild(headMain);
       wrap.appendChild(head);
+      var threadWrap = el('div', 'chat-wrap');
       var thread = el('div', 'chat-thread');
       thread.id = 'adminChatThread';
-      paintThread(thread, convo.items, at('noMessages'));
-      wrap.appendChild(thread);
+      paintThread(thread, convo.items, at('noMessages'), '');
+      threadWrap.appendChild(thread);
+      var pill = el('button', 'chat-new-pill');
+      pill.type = 'button';
+      pill.hidden = true;
+      threadWrap.appendChild(pill);
+      wrap.appendChild(threadWrap);
       var form = el('form', 'chat-composer');
       var row = el('div', 'chat-input-row');
       var area = document.createElement('textarea');
@@ -4806,13 +5282,21 @@
       area.placeholder = at('replyPh');
       area.setAttribute('aria-label', at('replyPh'));
       row.appendChild(area);
-      var sendBtn = el('button', 'chat-send', at('sendReply'));
+      var sendBtn = el('button', 'chat-send');
       sendBtn.type = 'submit';
+      sendBtn.disabled = true;
+      sendBtn.setAttribute('aria-label', at('sendReply'));
+      sendBtn.title = at('sendReply');
+      sendBtn.appendChild(svgIcon('send'));
       row.appendChild(sendBtn);
       form.appendChild(row);
       var note = el('p', 'form-msg');
       note.hidden = true;
       form.appendChild(note);
+      area.addEventListener('input', function(){
+        autoGrowTextarea(area);
+        sendBtn.disabled = !area.value.trim();
+      });
       area.addEventListener('keydown', function(event){
         if (event.key === 'Enter' && !event.shiftKey){
           event.preventDefault();
@@ -4834,14 +5318,16 @@
         sb.from('message_replies').insert({
           message_id: lastMessage.id, admin_id: currentUser.id, body: text
         }).then(function(res){
-          sendBtn.disabled = false;
           if (res.error){
+            sendBtn.disabled = false;
             note.textContent = res.error.message;
             note.className = 'form-msg error';
             note.hidden = false;
             return;
           }
           area.value = '';
+          area.style.height = '';
+          sendBtn.disabled = true;
           note.hidden = true;
           showToast(at('replySent'));
           load(true);
@@ -4854,7 +5340,7 @@
       });
       wrap.appendChild(form);
       container.appendChild(wrap);
-      thread.scrollTop = thread.scrollHeight;
+      scrollThreadBottom(thread, false);
     }
     function load(keepThread){
       if (!sb) return;
