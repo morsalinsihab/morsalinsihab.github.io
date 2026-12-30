@@ -4,6 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#020c1e" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Morsalin Sihab" />
 <meta name="description" id="metaDesc" content="Morsalin Sihab (মোরসালিন সিহাব) — ফিড, লেখাসমূহ, কাজ, বুক রিভিউ ও পরিচিতি।" />
 <meta name="author" content="Morsalin Sihab" />
 <meta name="robots" content="index, follow" />
@@ -561,6 +568,24 @@
   .perm-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:9px}
   .perm-row label{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;font-weight:500}
   .perm-email{color:var(--muted);font-size:14px}
+  .auth-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
+  #messageModal .modal{max-width:640px}
+  .my-messages{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+  .my-messages[hidden]{display:none}
+  .my-messages h3{font-size:19px;margin:0 0 12px}
+  .msg-link{margin:8px 0 0;word-break:break-all}
+  .replies{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);display:grid;gap:9px}
+  .replies:empty{display:none}
+  .reply{background:var(--soft);border:1px solid var(--soft-line);border-radius:12px;padding:10px 13px}
+  .reply-new{border-inline-start:4px solid var(--soft-ink)}
+  .reply-head{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+  .reply-name{font-weight:700;font-size:15px}
+  .reply-time{color:var(--muted);font-size:13px}
+  .reply-new-label{background:var(--soft-ink);color:var(--surface);border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:700;line-height:1.7}
+  .reply-body{margin:3px 0 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+  .reply-form{margin-top:12px}
+  .reply-form textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;min-height:76px;resize:vertical;margin-bottom:9px}
+  .reply-form textarea:focus{outline:none;border-color:var(--soft-ink)}
   @media (max-width:640px){.auth-bar{order:4}.modal{padding:22px 18px}}
 </style>
 </head>
@@ -594,6 +619,7 @@
       </div>
     </div>
     <div class="auth-bar" id="authBar"></div>
+    <button type="button" class="auth-btn" id="installBtn" hidden></button>
   </div>
 </header>
 
@@ -737,6 +763,10 @@
       <button type="submit" class="primary-btn" data-at="send"></button>
     </form>
     <p class="form-msg" id="messageMsg" role="status" hidden></p>
+    <div class="my-messages" id="myMessages" hidden>
+      <h3 data-at="myMessages"></h3>
+      <div id="myMessagesList"></div>
+    </div>
   </div>
 </div>
 
@@ -1895,6 +1925,8 @@
     renderSearch();
     if (typeof renderAuthBar === 'function') renderAuthBar();
     if (typeof applyAuthTexts === 'function') applyAuthTexts();
+    if (!document.getElementById('messageModal').hidden &&
+        typeof renderMyMessages === 'function') renderMyMessages(false);
     if (!document.getElementById('view-admin').hidden &&
         typeof renderAdmin === 'function') renderAdmin();
     if (currentArticle && !document.getElementById('view-article').hidden){
@@ -2011,7 +2043,7 @@
       msgSent:'বার্তা পাঠানো হয়েছে। ধন্যবাদ!',msgEmpty:'বার্তা, link বা ছবির যেকোনো একটি দিন।',
       badLink:'সঠিক http/https link দিন।',badImage:'শুধু ছবি (সর্বোচ্চ 5MB) দেওয়া যাবে।',
       inbox:'বার্তা (Inbox)',publish:'নতুন লেখা প্রকাশ',manageAdmins:'Admin power ব্যবস্থাপনা',
-      modComments:'মন্তব্য তদারকি',markRead:'পড়া হয়েছে',unread:'নতুন',noMessages:'কোনো বার্তা নেই।',
+      modComments:'মন্তব্য তদারকি',markRead:'পড়া হয়েছে',unread:'নতুন',noMessages:'কোনো বার্তা নেই।',myMessages:'আমার বার্তা',noMyMessages:'আপনি এখনো কোনো বার্তা পাঠাননি।',replyPh:'উত্তর লিখুন…',sendReply:'উত্তর পাঠান',replySent:'উত্তর পাঠানো হয়েছে।',replyEmpty:'উত্তর লিখুন।',newReply:'নতুন উত্তর',installApp:'অ্যাপ ইনস্টল করুন',
       type:'ধরন',category:'বিভাগ',title:'শিরোনাম',excerpt:'সারাংশ',body:'মূল লেখা',
       coverUrl:'Cover ছবির URL (ঐচ্ছিক)',tags:'ট্যাগ (কমা দিয়ে আলাদা)',author:'লেখক (বুক রিভিউতে)',
       ratingF:'রেটিং (বুক রিভিউতে, ০–৫)',publishBtn:'প্রকাশ করুন',published:'প্রকাশিত হয়েছে!',
@@ -2031,7 +2063,7 @@
       msgSent:'Message sent. Thank you!',msgEmpty:'Please add a message, a link, or an image.',
       badLink:'Please enter a valid http/https link.',badImage:'Only images up to 5MB are allowed.',
       inbox:'Messages (Inbox)',publish:'Publish new writing',manageAdmins:'Manage admin powers',
-      modComments:'Moderate comments',markRead:'Mark read',unread:'New',noMessages:'No messages.',
+      modComments:'Moderate comments',markRead:'Mark read',unread:'New',noMessages:'No messages.',myMessages:'My messages',noMyMessages:'You have not sent any messages yet.',replyPh:'Write a reply…',sendReply:'Send reply',replySent:'Reply sent.',replyEmpty:'Please write a reply.',newReply:'New reply',installApp:'Install app',
       type:'Type',category:'Category',title:'Title',excerpt:'Excerpt',body:'Body',
       coverUrl:'Cover image URL (optional)',tags:'Tags (comma separated)',author:'Author (for book review)',
       ratingF:'Rating (for book review, 0–5)',publishBtn:'Publish',published:'Published!',
@@ -2051,7 +2083,7 @@
       msgSent:'پیغام بھیج دیا گیا۔ شکریہ!',msgEmpty:'پیغام، لنک یا تصویر میں سے کچھ دیں۔',
       badLink:'درست http/https لنک دیں۔',badImage:'صرف 5MB تک کی تصاویر کی اجازت ہے۔',
       inbox:'پیغامات (Inbox)',publish:'نئی تحریر شائع کریں',manageAdmins:'ایڈمن اختیارات کی ترتیب',
-      modComments:'تبصروں کی نگرانی',markRead:'پڑھا ہوا نشان لگائیں',unread:'نیا',noMessages:'کوئی پیغام نہیں۔',
+      modComments:'تبصروں کی نگرانی',markRead:'پڑھا ہوا نشان لگائیں',unread:'نیا',noMessages:'کوئی پیغام نہیں۔',myMessages:'میرے پیغامات',noMyMessages:'آپ نے ابھی کوئی پیغام نہیں بھیجا۔',replyPh:'جواب لکھیں…',sendReply:'جواب بھیجیں',replySent:'جواب بھیج دیا گیا۔',replyEmpty:'جواب لکھیں۔',newReply:'نیا جواب',installApp:'ایپ انسٹال کریں',
       type:'قسم',category:'زمرہ',title:'عنوان',excerpt:'خلاصہ',body:'اصل تحریر',
       coverUrl:'سرورق تصویر کا URL (اختیاری)',tags:'ٹیگز (کوما سے الگ)',author:'مصنف (کتاب کے جائزے کے لیے)',
       ratingF:'درجہ بندی (کتاب کے جائزے کے لیے، 0–5)',publishBtn:'شائع کریں',published:'شائع ہو گیا!',
@@ -2071,7 +2103,7 @@
       msgSent:'تم إرسال الرسالة. شكرًا!',msgEmpty:'أضف رسالة أو رابطًا أو صورة.',
       badLink:'أدخل رابط http/https صحيحًا.',badImage:'يُسمح بالصور حتى 5MB فقط.',
       inbox:'الرسائل (Inbox)',publish:'نشر كتابة جديدة',manageAdmins:'إدارة صلاحيات المشرفين',
-      modComments:'الإشراف على التعليقات',markRead:'وضع علامة مقروء',unread:'جديد',noMessages:'لا رسائل.',
+      modComments:'الإشراف على التعليقات',markRead:'وضع علامة مقروء',unread:'جديد',noMessages:'لا رسائل.',myMessages:'رسائلي',noMyMessages:'لم ترسل أي رسالة بعد.',replyPh:'اكتب ردًا…',sendReply:'أرسل الرد',replySent:'تم إرسال الرد.',replyEmpty:'اكتب ردًا.',newReply:'رد جديد',installApp:'ثبّت التطبيق',
       type:'النوع',category:'الفئة',title:'العنوان',excerpt:'الملخص',body:'النص',
       coverUrl:'رابط صورة الغلاف (اختياري)',tags:'الوسوم (مفصولة بفواصل)',author:'المؤلف (لمراجعة كتاب)',
       ratingF:'التقييم (لمراجعة كتاب، 0–5)',publishBtn:'انشر',published:'تم النشر!',
@@ -2125,6 +2157,254 @@
     m.hidden = !text;
   }
 
+  /* ——— admin replies / my messages ———
+     উত্তর message_replies table-এ থাকে; RLS অনুযায়ী শুধু
+     read_messages power-ওয়ালা admin উত্তর দিতে পারে, আর মূল
+     বার্তা পাঠানো user নিজের thread-এর উত্তর দেখতে পারে। */
+  var unreadReplyCount = 0;
+  function repliesSeenKey(){
+    return currentUser ? 'ms-replies-seen-' + currentUser.id : '';
+  }
+  function lastSeenRepliesAt(){
+    try {
+      var raw = window.localStorage.getItem(repliesSeenKey());
+      var ms = raw ? Date.parse(raw) : 0;
+      return isNaN(ms) ? 0 : ms;
+    } catch (e) { return 0; }
+  }
+  function markRepliesSeen(iso){
+    try {
+      window.localStorage.setItem(repliesSeenKey(), iso || new Date().toISOString());
+    } catch (e) { /* badge শুধু এই session-এই মুছবে */ }
+    unreadReplyCount = 0;
+  }
+  function groupReplies(rows){
+    var byMessage = {};
+    (rows || []).forEach(function(reply){
+      if (!byMessage[reply.message_id]) byMessage[reply.message_id] = [];
+      byMessage[reply.message_id].push(reply);
+    });
+    return byMessage;
+  }
+  function fetchReplies(messageIds){
+    if (!sb || !messageIds.length) return Promise.resolve({ data: [] });
+    return sb.from('message_replies').select('*')
+      .in('message_id', messageIds)
+      .order('created_at', { ascending: false }).limit(500)
+      .then(function(res){
+        if (res.data) res.data.reverse();
+        return res;
+      });
+  }
+  function refreshUnreadReplies(){
+    if (!sb || !currentUser){ unreadReplyCount = 0; return; }
+    var uid = currentUser.id;
+    var seenAt = lastSeenRepliesAt();
+    sb.from('messages').select('id').eq('user_id', uid).limit(200)
+      .then(function(res){
+        if (!currentUser || currentUser.id !== uid) return null;
+        if (res.error || !res.data || !res.data.length){
+          unreadReplyCount = 0;
+          renderAuthBar();
+          return null;
+        }
+        var ids = res.data.map(function(m){ return m.id; });
+        var query = sb.from('message_replies')
+          .select('id,admin_id,created_at').in('message_id', ids).limit(500);
+        if (seenAt) query = query.gt('created_at', new Date(seenAt).toISOString());
+        return query;
+      })
+      .then(function(res){
+        if (!res || !currentUser || currentUser.id !== uid) return;
+        unreadReplyCount = res.error || !res.data ? 0 : res.data.filter(function(r){
+          return r.admin_id !== uid &&
+            (!seenAt || Date.parse(r.created_at) > seenAt);
+        }).length;
+        renderAuthBar();
+      })
+      .catch(function(){ /* table তৈরি না হলে badge ছাড়াই চলবে */ });
+  }
+  function replyNode(reply, highlightAfter){
+    var isNew = highlightAfter != null &&
+      Date.parse(reply.created_at) > highlightAfter &&
+      (!currentUser || reply.admin_id !== currentUser.id);
+    var node = el('div', 'reply' + (isNew ? ' reply-new' : ''));
+    var head = el('div', 'reply-head');
+    head.appendChild(el('span', 'reply-name', 'Morsalin Sihab'));
+    head.appendChild(el('span', 'reply-time', fmtTime(reply.created_at)));
+    if (isNew) head.appendChild(el('span', 'reply-new-label', at('newReply')));
+    node.appendChild(head);
+    node.appendChild(el('p', 'reply-body', reply.body || ''));
+    return node;
+  }
+  function renderRepliesInto(box, replies, highlightAfter){
+    box.textContent = '';
+    (replies || []).forEach(function(reply){
+      box.appendChild(replyNode(reply, highlightAfter));
+    });
+  }
+  /* একটি বার্তার card: মূল বার্তা + উত্তরগুলো;
+     options: {showSender, canReply, replies, highlightAfter, onMarkRead} */
+  function messageCard(m, options){
+    options = options || {};
+    var card = el('div', 'admin-card' +
+      (options.showSender && !m.is_read ? ' unread' : ''));
+    var meta = el('p', 'admin-meta',
+      (options.showSender ? (m.display_name || '') + ' · ' : '') +
+      fmtTime(m.created_at) +
+      (options.showSender && !m.is_read ? ' · ' + at('unread') : ''));
+    card.appendChild(meta);
+    if (m.body) card.appendChild(el('p', 'admin-body', m.body));
+    var link = safeHttpUrl(m.link_url);
+    if (link){
+      var p = el('p', 'msg-link');
+      var a = el('a', '', link);
+      a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      p.appendChild(a);
+      card.appendChild(p);
+    }
+    var imgUrl = safeHttpUrl(m.image_url);
+    if (imgUrl){
+      var img = document.createElement('img');
+      img.className = 'msg-img';
+      img.src = imgUrl;
+      img.alt = '';
+      img.loading = 'lazy';
+      card.appendChild(img);
+    }
+    var repliesBox = el('div', 'replies');
+    renderRepliesInto(repliesBox, options.replies, options.highlightAfter);
+    card.appendChild(repliesBox);
+    var markReadActions = null;
+    if (options.canReply){
+      var form = el('form', 'reply-form');
+      var area = document.createElement('textarea');
+      area.maxLength = 4000;
+      area.placeholder = at('replyPh');
+      area.setAttribute('aria-label', at('replyPh'));
+      form.appendChild(area);
+      var btn = el('button', 'primary-btn', at('sendReply'));
+      btn.type = 'submit';
+      form.appendChild(btn);
+      var note = el('p', 'form-msg');
+      note.setAttribute('role', 'status');
+      note.hidden = true;
+      form.appendChild(note);
+      form.addEventListener('submit', function(event){
+        event.preventDefault();
+        var text = area.value.trim();
+        if (!text){
+          note.textContent = at('replyEmpty');
+          note.className = 'form-msg error';
+          note.hidden = false;
+          return;
+        }
+        if (!sb || !currentUser) return;
+        btn.disabled = true;
+        sb.from('message_replies').insert({
+          message_id: m.id, admin_id: currentUser.id, body: text
+        }).then(function(res){
+          if (res.error){
+            btn.disabled = false;
+            note.textContent = res.error.message;
+            note.className = 'form-msg error';
+            note.hidden = false;
+            return;
+          }
+          area.value = '';
+          note.textContent = at('replySent');
+          note.className = 'form-msg';
+          note.hidden = false;
+          /* উত্তর দিলে বার্তাটা পড়া হিসেবে চিহ্নিত হয় */
+          sb.from('messages').update({ is_read: true }).eq('id', m.id)
+            .then(function(){
+              m.is_read = true;
+              card.classList.remove('unread');
+              meta.textContent = (options.showSender
+                ? (m.display_name || '') + ' · ' : '') + fmtTime(m.created_at);
+              if (markReadActions) markReadActions.hidden = true;
+            });
+          /* এই thread-এর উত্তরগুলো নতুন করে এনে দেখানো হয় */
+          fetchReplies([m.id]).then(function(r2){
+            btn.disabled = false;
+            if (!r2.error) renderRepliesInto(repliesBox, r2.data, null);
+          }).catch(function(){ btn.disabled = false; });
+        }).catch(function(err){
+          btn.disabled = false;
+          note.textContent = err && err.message ? err.message : String(err);
+          note.className = 'form-msg error';
+          note.hidden = false;
+        });
+      });
+      card.appendChild(form);
+    }
+    if (options.onMarkRead && !m.is_read){
+      var actions = el('div', 'row-actions');
+      markReadActions = actions;
+      var readBtn = el('button', 'ghost-btn', at('markRead'));
+      readBtn.type = 'button';
+      readBtn.addEventListener('click', function(){ options.onMarkRead(); });
+      actions.appendChild(readBtn);
+      card.appendChild(actions);
+    }
+    return card;
+  }
+  function renderMyMessages(markSeen){
+    var wrap = document.getElementById('myMessages');
+    var list = document.getElementById('myMessagesList');
+    if (!wrap || !list) return;
+    if (!sb || !currentUser){ wrap.hidden = true; return; }
+    wrap.hidden = false;
+    var uid = currentUser.id;
+    var seenAt = lastSeenRepliesAt();
+    list.textContent = '';
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sb.from('messages').select('*').eq('user_id', uid)
+      .order('created_at', { ascending: false }).limit(100)
+      .then(function(res){
+        if (!currentUser || currentUser.id !== uid) return null;
+        list.textContent = '';
+        if (res.error){
+          list.appendChild(el('p', 'admin-empty', res.error.message));
+          return null;
+        }
+        if (!res.data || !res.data.length){
+          list.appendChild(el('p', 'admin-empty', at('noMyMessages')));
+          if (markSeen){ markRepliesSeen(); renderAuthBar(); }
+          return null;
+        }
+        var messages = res.data;
+        return fetchReplies(messages.map(function(m){ return m.id; }))
+          .then(function(r2){
+            if (!currentUser || currentUser.id !== uid) return;
+            var byMessage = groupReplies(r2.error ? [] : r2.data);
+            var latestReplyAt = 0;
+            messages.forEach(function(m){
+              var replies = byMessage[m.id] || [];
+              replies.forEach(function(r){
+                var t = Date.parse(r.created_at);
+                if (!isNaN(t) && t > latestReplyAt) latestReplyAt = t;
+              });
+              list.appendChild(messageCard(m, {
+                replies: replies, highlightAfter: seenAt
+              }));
+            });
+            if (r2.error)
+              list.appendChild(el('p', 'admin-empty', r2.error.message));
+            if (markSeen){
+              markRepliesSeen(latestReplyAt
+                ? new Date(latestReplyAt).toISOString() : undefined);
+              renderAuthBar();
+            }
+          });
+      })
+      .catch(function(err){
+        list.textContent = '';
+        list.appendChild(el('p', 'admin-empty',
+          err && err.message ? err.message : String(err)));
+      });
+  }
+
   /* ——— header auth bar ——— */
   function renderAuthBar(){
     var bar = document.getElementById('authBar');
@@ -2142,8 +2422,20 @@
     bar.appendChild(name);
     var msgBtn = el('button', 'auth-btn', 'Message Morsalin Sihab');
     msgBtn.type = 'button';
-    msgBtn.addEventListener('click', openMessage);
+    msgBtn.addEventListener('click', function(){ openMessage(false); });
     bar.appendChild(msgBtn);
+    var myBtn = el('button', 'auth-btn');
+    myBtn.type = 'button';
+    myBtn.appendChild(document.createTextNode(at('myMessages')));
+    if (unreadReplyCount > 0){
+      myBtn.appendChild(el('span', 'auth-badge', formatNumber(unreadReplyCount)));
+      myBtn.title = at('newReply') + ': ' + formatNumber(unreadReplyCount);
+      myBtn.setAttribute('aria-label',
+        at('myMessages') + ' (' + at('newReply') + ': ' +
+        formatNumber(unreadReplyCount) + ')');
+    }
+    myBtn.addEventListener('click', function(){ openMessage(true); });
+    bar.appendChild(myBtn);
     if (anyPerm()){
       var adminBtn = el('button', 'auth-btn', at('admin'));
       adminBtn.type = 'button';
@@ -2168,6 +2460,46 @@
         ? 'login' : btn.getAttribute('data-auth-tab'));
     });
     document.getElementById('adminTitle').textContent = at('admin');
+    var installBtn = document.getElementById('installBtn');
+    if (installBtn) installBtn.textContent = at('installApp');
+  }
+
+  /* ——— PWA: installable app ——— */
+  var deferredInstallPrompt = null;
+  function isInstalledApp(){
+    return (window.matchMedia &&
+      window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+  function initPwa(){
+    if ('serviceWorker' in navigator){
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('sw.js').catch(function(){});
+      });
+    }
+    var btn = document.getElementById('installBtn');
+    if (!btn) return;
+    if (isInstalledApp()){ btn.hidden = true; return; }
+    window.addEventListener('beforeinstallprompt', function(event){
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (!isInstalledApp()) btn.hidden = false;
+    });
+    window.addEventListener('appinstalled', function(){
+      deferredInstallPrompt = null;
+      btn.hidden = true;
+    });
+    btn.addEventListener('click', function(){
+      if (!deferredInstallPrompt) return;
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      if (promptEvent.userChoice){
+        promptEvent.userChoice.then(function(choice){
+          if (choice && choice.outcome === 'accepted') btn.hidden = true;
+        }).catch(function(){});
+      }
+    });
   }
   function openAuth(tab){
     applyAuthTexts();
@@ -2191,10 +2523,16 @@
       tab === 'forgot' ? at('forgot') :
       tab === 'newpass' ? at('newPassword') : at('login');
   }
-  function openMessage(){
+  function openMessage(showMine){
     applyAuthTexts();
     showMsg('messageMsg', '');
     document.getElementById('messageModal').hidden = false;
+    renderMyMessages(!!showMine);
+    if (showMine){
+      var wrap = document.getElementById('myMessages');
+      if (wrap && wrap.scrollIntoView)
+        setTimeout(function(){ wrap.scrollIntoView({ block: 'start' }); }, 60);
+    }
   }
   function busy(form, on){
     form.querySelectorAll('button[type="submit"]').forEach(function(b){ b.disabled = on; });
@@ -2311,6 +2649,7 @@
           else {
             showMsg('messageMsg', at('msgSent'));
             form.reset();
+            renderMyMessages(false);
             setTimeout(function(){
               document.getElementById('messageModal').hidden = true;
             }, 1400);
@@ -2488,48 +2827,35 @@
           list.textContent = '';
           if (res.error){
             list.appendChild(el('p', 'admin-empty', res.error.message));
-            return;
+            return null;
           }
           if (!res.data || !res.data.length){
             list.appendChild(el('p', 'admin-empty', at('noMessages')));
-            return;
+            return null;
           }
-          res.data.forEach(function(m){
-            var card = el('div', 'admin-card' + (m.is_read ? '' : ' unread'));
-            card.appendChild(el('p', 'admin-meta',
-              (m.display_name || '') + ' · ' + fmtTime(m.created_at) +
-              (m.is_read ? '' : ' · ' + at('unread'))));
-            if (m.body) card.appendChild(el('p', 'admin-body', m.body));
-            var link = safeHttpUrl(m.link_url);
-            if (link){
-              var p = el('p', '');
-              var a = el('a', '', link);
-              a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-              p.appendChild(a);
-              card.appendChild(p);
-            }
-            var imgUrl = safeHttpUrl(m.image_url);
-            if (imgUrl){
-              var img = document.createElement('img');
-              img.className = 'msg-img';
-              img.src = imgUrl;
-              img.alt = '';
-              img.loading = 'lazy';
-              card.appendChild(img);
-            }
-            if (!m.is_read){
-              var actions = el('div', 'row-actions');
-              var btn = el('button', 'ghost-btn', at('markRead'));
-              btn.type = 'button';
-              btn.addEventListener('click', function(){
-                sb.from('messages').update({ is_read: true }).eq('id', m.id)
-                  .then(function(r){ if (!r.error) load(); });
+          var messages = res.data;
+          return fetchReplies(messages.map(function(m){ return m.id; }))
+            .then(function(r2){
+              var byMessage = groupReplies(r2.error ? [] : r2.data);
+              messages.forEach(function(m){
+                list.appendChild(messageCard(m, {
+                  showSender: true,
+                  canReply: hasPerm('read_messages'),
+                  replies: byMessage[m.id] || [],
+                  onMarkRead: function(){
+                    sb.from('messages').update({ is_read: true }).eq('id', m.id)
+                      .then(function(r){ if (!r.error) load(); });
+                  }
+                }));
               });
-              actions.appendChild(btn);
-              card.appendChild(actions);
-            }
-            list.appendChild(card);
-          });
+              if (r2.error)
+                list.appendChild(el('p', 'admin-empty', r2.error.message));
+            });
+        })
+        .catch(function(err){
+          list.textContent = '';
+          list.appendChild(el('p', 'admin-empty',
+            err && err.message ? err.message : String(err)));
         });
     }
     load();
@@ -2818,7 +3144,9 @@
   function refreshSession(user){
     currentUser = user || null;
     currentProfile = null;
+    unreadReplyCount = 0;
     renderAuthBar();
+    if (currentUser) refreshUnreadReplies();
     if (!currentUser || !sb){
       if (!document.getElementById('view-admin').hidden) renderAdmin();
       return;
@@ -2856,6 +3184,7 @@
   applyLang('bn');
   route(false);
   initAuth();
+  initPwa();
 })();
 </script>
 </body>

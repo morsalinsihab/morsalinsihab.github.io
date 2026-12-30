@@ -1,0 +1,74 @@
+/* Morsalin Sihab — service worker
+   - Navigation: network-first (fresh page when online, cache when offline)
+   - Same-origin static files: cache-first
+   - Supabase API/auth and every cross-origin request: never cached,
+     always straight to the network. */
+var CACHE = 'morsalin-sihab-v1';
+var PRECACHE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(function (cache) { return cache.addAll(PRECACHE); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (key) {
+        return key === CACHE ? null : caches.delete(key);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  if (request.method !== 'GET') return;
+
+  var url = new URL(request.url);
+
+  /* Never touch Supabase (API, auth, storage) or any cross-origin
+     request — no caching, no interception. */
+  if (url.origin !== self.location.origin) return;
+  if (url.hostname.indexOf('supabase.co') !== -1) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        var copy = response.clone();
+        caches.open(CACHE).then(function (cache) {
+          cache.put('./index.html', copy);
+        });
+        return response;
+      }).catch(function () {
+        return caches.match('./index.html')
+          .then(function (cached) { return cached || caches.match('./'); });
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(function (cached) {
+      if (cached) return cached;
+      return fetch(request).then(function (response) {
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put(request, copy);
+          });
+        }
+        return response;
+      });
+    })
+  );
+});
