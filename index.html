@@ -686,6 +686,10 @@
   .popular .pop-meta{color:var(--muted);font-size:13.5px}
   .about-profile{text-align:center;padding:14px 0 6px}
   .about-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--soft-line);display:block;margin:0 auto 18px;background:var(--soft)}
+  .about-photo-edit{display:flex;align-items:center;gap:16px;margin:4px 0 10px;flex-wrap:wrap}
+  .about-photo-preview{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--soft-line);background:var(--soft);flex:none}
+  .about-photo-pick{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;cursor:pointer}
+  .about-photo-pick input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
   .about-bio{font-size:19px;line-height:1.8;color:var(--ink);max-width:560px;margin:0 auto}
   .about-name{font-size:27px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
   .about-name[hidden]{display:none}
@@ -2467,7 +2471,7 @@
       emptyHint:'শীঘ্রই নতুন লেখা আসবে, ইনশাআল্লাহ।',deleted:'মুছে ফেলা হয়েছে।',updated:'আপডেট হয়েছে।',
       waitComment:'একটু অপেক্ষা করুন — দুটি মন্তব্যের মাঝে অন্তত ২০ সেকেন্ড বিরতি দিন।',
       duplicateComment:'একই মন্তব্য আবার পাঠানো যাবে না।',
-      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoHint:'ছবির link দিন, অথবা profile.jpg লিখলেই সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।'},
+      bio:'মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'Admin view থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।'},
     en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
       savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
       loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
@@ -2482,7 +2486,7 @@
       emptyHint:'New writings are coming soon, in shaa Allah.',deleted:'Deleted.',updated:'Updated.',
       waitComment:'Please wait — leave at least 20 seconds between comments.',
       duplicateComment:'The same comment cannot be sent again.',
-      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoHint:'Paste an image link, or write profile.jpg to keep the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.'},
+      bio:'Morsalin Sihab — physics student, seeker of knowledge.',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.'},
     ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
       savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
       loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
@@ -2497,7 +2501,7 @@
       emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
       waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
       duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
-      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔'},
+      bio:'مورسالین شہاب — طبیعیات کے طالب علم، علم کے متلاشی۔',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoHint:'تصویر کا لنک دیں، یا profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔'},
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
@@ -2512,7 +2516,7 @@
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.'}
+      bio:'مورسالين شهاب — طالب فيزياء، طالب للعلم.',rss:'خلاصة RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoHint:'ضع رابط صورة، أو اكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.'}
   };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
@@ -3931,6 +3935,41 @@
       var langNames = { bn:'বাংলা', en:'English', ar:'العربية', ur:'اردو' };
       form.appendChild(el('p', 'admin-meta',
         at('aboutLangNote').replace('{lang}', langNames[currentLang])));
+      /* ছবি: phone থেকে সরাসরি বাছা (প্রধান উপায়) অথবা URL */
+      var photoEdit = el('div', 'about-photo-edit');
+      var preview = document.createElement('img');
+      preview.className = 'about-photo-preview';
+      preview.alt = '';
+      preview.src = aboutPhotoSrc(row);
+      photoEdit.appendChild(preview);
+      var pick = el('label', 'about-photo-pick');
+      var fileIn = document.createElement('input');
+      fileIn.type = 'file';
+      fileIn.accept = 'image/*';
+      pick.appendChild(fileIn);
+      pick.appendChild(document.createTextNode(at('aboutPhotoUpload')));
+      photoEdit.appendChild(pick);
+      form.appendChild(photoEdit);
+      fileIn.addEventListener('change', function(){
+        var file = fileIn.files && fileIn.files[0];
+        if (!file) return;
+        if (!/^image\//.test(file.type) || file.size > 5 * 1024 * 1024){
+          fileIn.value = '';
+          msg.textContent = at('badImage');
+          msg.className = 'form-msg error';
+          msg.hidden = false;
+          showToast(at('badImage'));
+          return;
+        }
+        msg.hidden = true;
+        try {
+          preview.src = URL.createObjectURL(file);
+        } catch (e) {
+          var reader = new FileReader();
+          reader.onload = function(){ preview.src = reader.result; };
+          reader.readAsDataURL(file);
+        }
+      });
       var photoIn = textInput('text');
       photoIn.value = row && row.cover_url ? row.cover_url : 'profile.jpg';
       photoIn.placeholder = 'profile.jpg / https://…';
@@ -3960,62 +3999,93 @@
       form.addEventListener('submit', function(event){
         event.preventDefault();
         if (!sb || !currentUser) return;
-        var photoRaw = photoIn.value.trim();
-        var photo = '';
-        if (!photoRaw || photoRaw === 'profile.jpg' ||
-            photoRaw === './profile.jpg'){
-          photo = 'profile.jpg';
-        } else {
-          photo = safeHttpUrl(photoRaw);
-          if (!photo){
-            msg.textContent = at('badLink');
-            msg.className = 'form-msg error';
-            msg.hidden = false;
-            return;
-          }
-        }
-        /* প্রথমবার row তৈরি হলে নাম/bio-র চার ভাষার default seed
-           থাকে, যাতে অন্য ভাষায় গেলে অনুবাদ হারিয়ে না যায় */
-        var titleSeed = row ? row.title : ABOUT_DEFAULT_NAME;
-        var bioSeed = row ? row.excerpt : {
-          bn: EXTRA_STRINGS.bn.bio, en: EXTRA_STRINGS.en.bio,
-          ar: EXTRA_STRINGS.ar.bio, ur: EXTRA_STRINGS.ur.bio
-        };
-        var payload = {
-          type: 'profile',
-          category: null,
-          title: mergeJsonb(titleSeed, nameIn.value.trim()),
-          excerpt: mergeJsonb(bioSeed, bioIn.value.trim()),
-          body: mergeJsonb(row && row.body, bodyIn.value.trim()),
-          cover_url: photo,
-          tags: [],
-          status: 'published',
-          publish_at: null
-        };
-        btn.disabled = true;
-        var query = row
-          ? sb.from('posts').update(payload).eq('id', row.id)
-          : sb.from('posts').insert(Object.assign(
-              { author_id: currentUser.id }, payload));
-        query.then(function(res){
+        function fail(text){
           btn.disabled = false;
-          if (res.error){
-            msg.textContent = res.error.message;
-            msg.className = 'form-msg error';
-            msg.hidden = false;
-            return;
-          }
-          PROFILE_ROW = Object.assign({}, row || {}, payload);
-          renderAbout();
-          showToast(row ? at('updated') : at('saved'));
-          close();
-          loadDbPosts();
-        }).catch(function(err){
-          btn.disabled = false;
-          msg.textContent = err && err.message ? err.message : String(err);
+          msg.textContent = text;
           msg.className = 'form-msg error';
           msg.hidden = false;
-        });
+          showToast(text);
+        }
+        function save(photo){
+          /* প্রথমবার row তৈরি হলে নাম/bio-র চার ভাষার default seed
+             থাকে, যাতে অন্য ভাষায় গেলে অনুবাদ হারিয়ে না যায় */
+          var titleSeed = row ? row.title : ABOUT_DEFAULT_NAME;
+          var bioSeed = row ? row.excerpt : {
+            bn: EXTRA_STRINGS.bn.bio, en: EXTRA_STRINGS.en.bio,
+            ar: EXTRA_STRINGS.ar.bio, ur: EXTRA_STRINGS.ur.bio
+          };
+          var payload = {
+            type: 'profile',
+            category: null,
+            title: mergeJsonb(titleSeed, nameIn.value.trim()),
+            excerpt: mergeJsonb(bioSeed, bioIn.value.trim()),
+            body: mergeJsonb(row && row.body, bodyIn.value.trim()),
+            cover_url: photo,
+            tags: [],
+            status: 'published',
+            publish_at: null
+          };
+          var query = row
+            ? sb.from('posts').update(payload).eq('id', row.id)
+            : sb.from('posts').insert(Object.assign(
+                { author_id: currentUser.id }, payload));
+          query.then(function(res){
+            if (res.error){ fail(res.error.message); return; }
+            btn.disabled = false;
+            PROFILE_ROW = Object.assign({}, row || {}, payload);
+            renderAbout();
+            showToast(row ? at('updated') : at('saved'));
+            close();
+            loadDbPosts();
+          }).catch(function(err){
+            fail(err && err.message ? err.message : String(err));
+          });
+        }
+        var file = fileIn.files && fileIn.files[0];
+        btn.disabled = true;
+        msg.hidden = true;
+        if (file){
+          /* বাছা ছবি থাকলে সেটাই প্রাধান্য পায়: আগে upload,
+             সফল হলেই save — ব্যর্থ হলে কিছুই save হয় না */
+          if (!/^image\//.test(file.type) ||
+              file.size > 5 * 1024 * 1024){
+            fail(at('badImage'));
+            return;
+          }
+          msg.textContent = at('aboutUploading');
+          msg.className = 'form-msg';
+          msg.hidden = false;
+          var ext = (file.name.split('.').pop() || 'jpg').toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'jpg';
+          var path = currentUser.id + '/profile-' + Date.now() + '.' + ext;
+          sb.storage.from('message-images')
+            .upload(path, file, { contentType: file.type })
+            .then(function(res){
+              if (res.error){
+                fail(at('aboutUploadFailed') + ' (' +
+                  res.error.message + ')');
+                return;
+              }
+              var pub = sb.storage.from('message-images')
+                .getPublicUrl(path);
+              var url = pub && pub.data ? pub.data.publicUrl : '';
+              if (!url){ fail(at('aboutUploadFailed')); return; }
+              save(url);
+            }).catch(function(err){
+              fail(at('aboutUploadFailed') + ' (' +
+                (err && err.message ? err.message : String(err)) + ')');
+            });
+          return;
+        }
+        var photoRaw = photoIn.value.trim();
+        if (!photoRaw || photoRaw === 'profile.jpg' ||
+            photoRaw === './profile.jpg'){
+          save('profile.jpg');
+          return;
+        }
+        var photo = safeHttpUrl(photoRaw);
+        if (!photo){ fail(at('badLink')); return; }
+        save(photo);
       });
       modal.appendChild(form);
     });
