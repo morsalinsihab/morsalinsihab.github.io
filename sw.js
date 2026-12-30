@@ -9,7 +9,7 @@
    IMPORTANT: bump CACHE version on EVERY publish that changes
    index.html or other precached files, so installed apps purge
    the old cache and pick up the new version. */
-var CACHE = 'morsalin-sihab-v11';
+var CACHE = 'morsalin-sihab-v12';
 var PRECACHE = [
   './',
   './index.html',
@@ -48,15 +48,23 @@ self.addEventListener('fetch', function (event) {
   if (url.hostname.indexOf('supabase.co') !== -1) return;
 
   if (request.mode === 'navigate') {
+    /* Only home/index navigations may refresh the cached index.
+       privacy.html / 404 / any other page must never be stored
+       under the index key. */
+    var path = url.pathname;
+    var isHome = path === '/' || path === '/index.html';
     event.respondWith(
       fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then(function (response) {
-          var copy = response.clone();
-          caches.open(CACHE).then(function (cache) {
-            cache.put('./index.html', copy);
-          });
+          if (isHome && response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE).then(function (cache) {
+              cache.put('./index.html', copy);
+            });
+          }
           return response;
         }).catch(function () {
+          if (!isHome) return Response.error();
           return caches.match('./index.html')
             .then(function (cached) { return cached || caches.match('./'); });
         })

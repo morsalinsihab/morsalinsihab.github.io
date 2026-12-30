@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<!-- Static feed file: items are not generated automatically yet. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Morsalin Sihab</title>
 <link>https://morsalinsihab.github.io/</link>
+<atom:link href="https://morsalinsihab.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 <description>জ্ঞানের ছাত্র</description>
 <language>bn</language>
 </channel></rss>
