@@ -586,6 +586,31 @@
   .reply-form{margin-top:12px}
   .reply-form textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;min-height:76px;resize:vertical;margin-bottom:9px}
   .reply-form textarea:focus{outline:none;border-color:var(--soft-ink)}
+  .hadith-strip{position:relative;background:var(--soft);border:1px solid var(--soft-line);border-radius:16px;padding:18px 44px 16px 22px;margin:0 0 30px}
+  [dir="rtl"] .hadith-strip{padding:18px 22px 16px 44px}
+  .hadith-strip[hidden]{display:none}
+  .hadith-label{font-size:13px;font-weight:700;color:var(--soft-ink);margin:0 0 6px}
+  .hadith-text{font-size:18px;line-height:1.75;margin:0}
+  .hadith-source{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+  .hadith-close{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:var(--muted);font-size:16px;padding:4px}
+  .card-stats{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+  .engagement-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .like-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 20px;font-size:15.5px;font-weight:700}
+  .like-btn:hover{border-color:var(--soft-line);background:var(--soft)}
+  .like-btn.liked{background:var(--soft);border-color:var(--soft-ink);color:var(--soft-ink)}
+  .like-btn:disabled{opacity:.55;cursor:wait}
+  .views-count{color:var(--muted);font-size:15px;font-weight:600}
+  .engagement-note{color:var(--muted);font-size:14.5px}
+  .related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+  .related h2{font-size:22px;margin:0 0 14px}
+  .related-item{padding:12px 0;border-bottom:1px solid var(--line)}
+  .related-item h3{font-size:18px;margin:0 0 3px}
+  .related-item h3 a{color:var(--ink);text-decoration:none}
+  .related-item h3 a:hover{color:var(--soft-ink);text-decoration:underline}
+  .related-meta{color:var(--muted);font-size:13.5px;margin:0}
+  .google-btn{display:block;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 26px;font-size:16px;font-weight:700;margin:0 0 16px}
+  .google-btn:hover{border-color:var(--soft-line);background:var(--soft)}
+  .google-btn:disabled{opacity:.55;cursor:wait}
   @media (max-width:640px){.auth-bar{order:4}.modal{padding:22px 18px}}
 </style>
 </head>
@@ -646,6 +671,7 @@
   <div class="view" id="view-feed">
     <section class="feed-band">
       <div class="wrap">
+        <div class="hadith-strip" id="hadithStrip" hidden></div>
         <h2 data-i18n="feed">ফিড</h2>
         <ol class="feed-list" id="feedList"></ol>
       </div>
@@ -729,6 +755,7 @@
       <button type="button" data-auth-tab="signup" aria-pressed="false"></button>
       <button type="button" data-auth-tab="forgot" aria-pressed="false"></button>
     </div>
+    <button type="button" class="google-btn" id="googleBtn" data-at="googleLogin"></button>
     <form id="signinForm">
       <label class="field"><span data-at="email"></span><input type="email" id="signinEmail" autocomplete="email" required></label>
       <label class="field"><span data-at="password"></span><input type="password" id="signinPassword" autocomplete="current-password" required></label>
@@ -1412,6 +1439,7 @@
         card.appendChild(text);
       }
       appendTags(card, item);
+      appendStats(card, entry);
       card.appendChild(moreLink(entry));
       li.appendChild(card);
       feedList.appendChild(li);
@@ -1454,6 +1482,7 @@
         text.appendChild(excerpt);
       }
       appendTags(text, a);
+      appendStats(text, entry);
       text.appendChild(moreLink(entry));
       row.appendChild(text);
       var articleCover = coverLink(entry);
@@ -1523,6 +1552,7 @@
         card.appendChild(text);
       }
       appendTags(card, project);
+      appendStats(card, entry);
       card.appendChild(moreLink(entry));
       workGrid.appendChild(card);
     });
@@ -1573,6 +1603,7 @@
         text.appendChild(meta);
       }
       appendTags(text, review);
+      appendStats(text, entry);
       text.appendChild(moreLink(entry));
       row.appendChild(text);
       li.appendChild(row);
@@ -1716,6 +1747,8 @@
     authorCard.appendChild(aText);
     page.appendChild(authorCard);
 
+    appendEngagement(page, entry);
+    appendRelated(page, entry);
     appendComments(page, entry);
 
     var seoTitle = localized(entry.title, item.originalLang);
@@ -1918,6 +1951,7 @@
     document.getElementById('langCurrent').textContent =
       { bn:'বাংলা', en:'EN', ur:'اردو', ar:'العربية' }[currentLang];
     applySeo();
+    if (typeof renderHadith === 'function') renderHadith();
     renderFeed();
     renderArticles(activeCategory);
     renderProjects();
@@ -2050,7 +2084,7 @@
       save:'সংরক্ষণ',saved:'সংরক্ষিত হয়েছে।',rootAdmin:'মূল Admin',noAccess:'এই পাতায় প্রবেশের অনুমতি নেই।',
       perm_publish:'লেখা প্রকাশ',perm_moderate_comments:'মন্তব্য তদারকি',
       perm_read_messages:'বার্তা পড়া',perm_manage_admins:'Admin ব্যবস্থাপনা',loading:'লোড হচ্ছে…',
-      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ'},
+      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ',like:'পছন্দ',views:'বার পড়া হয়েছে',related:'সম্পর্কিত লেখা',dailyHadith:'আজকের হাদিস',googleLogin:'Google দিয়ে লগইন করুন',googleUnavailable:'Google login এখনো চালু হয়নি। Email দিয়ে লগইন করুন।',loginToLike:'পছন্দ করতে আগে লগইন করুন।',unreadMessages:'অপঠিত বার্তা'},
     en:{login:'Login',logout:'Logout',admin:'Admin',signup:'Sign up',forgot:'Forgot password?',
       email:'Email',password:'Password',password8:'Password (at least 8 characters)',name:'Name',
       sendReset:'Send reset link',newPassword:'New password',savePassword:'Save password',
@@ -2070,7 +2104,7 @@
       save:'Save',saved:'Saved.',rootAdmin:'Main Admin',noAccess:'You do not have access to this page.',
       perm_publish:'Publish writings',perm_moderate_comments:'Moderate comments',
       perm_read_messages:'Read messages',perm_manage_admins:'Manage admins',loading:'Loading…',
-      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review'},
+      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review',like:'Like',views:'views',related:'Related writings',dailyHadith:'Hadith of the day',googleLogin:'Log in with Google',googleUnavailable:'Google login is not enabled yet. Please log in with email.',loginToLike:'Please log in to like.',unreadMessages:'Unread messages'},
     ur:{login:'لاگ ان',logout:'لاگ آؤٹ',admin:'Admin',signup:'اکاؤنٹ بنائیں',forgot:'پاس ورڈ بھول گئے؟',
       email:'ای میل',password:'پاس ورڈ',password8:'پاس ورڈ (کم از کم 8 حروف)',name:'نام',
       sendReset:'ری سیٹ لنک بھیجیں',newPassword:'نیا پاس ورڈ',savePassword:'پاس ورڈ محفوظ کریں',
@@ -2090,7 +2124,7 @@
       save:'محفوظ کریں',saved:'محفوظ ہو گیا۔',rootAdmin:'مرکزی Admin',noAccess:'اس صفحے تک رسائی کی اجازت نہیں۔',
       perm_publish:'تحریریں شائع کرنا',perm_moderate_comments:'تبصروں کی نگرانی',
       perm_read_messages:'پیغامات پڑھنا',perm_manage_admins:'ایڈمن کی ترتیب',loading:'لوڈ ہو رہا ہے…',
-      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ'},
+      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ',like:'پسند',views:'بار پڑھا گیا',related:'متعلقہ تحریریں',dailyHadith:'آج کی حدیث',googleLogin:'Google سے لاگ ان کریں',googleUnavailable:'Google لاگ ان ابھی فعال نہیں۔ ای میل سے لاگ ان کریں۔',loginToLike:'پسند کرنے کے لیے پہلے لاگ ان کریں۔',unreadMessages:'ناخواندہ پیغامات'},
     ar:{login:'تسجيل الدخول',logout:'تسجيل الخروج',admin:'Admin',signup:'إنشاء حساب',forgot:'نسيت كلمة المرور؟',
       email:'البريد الإلكتروني',password:'كلمة المرور',password8:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم',
       sendReset:'أرسل رابط إعادة التعيين',newPassword:'كلمة مرور جديدة',savePassword:'احفظ كلمة المرور',
@@ -2110,7 +2144,7 @@
       save:'احفظ',saved:'تم الحفظ.',rootAdmin:'المشرف الرئيسي',noAccess:'ليس لديك صلاحية لهذه الصفحة.',
       perm_publish:'نشر الكتابات',perm_moderate_comments:'الإشراف على التعليقات',
       perm_read_messages:'قراءة الرسائل',perm_manage_admins:'إدارة المشرفين',loading:'جارٍ التحميل…',
-      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب'}
+      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدة',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة'}
   };
   function at(key){
     return (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
@@ -2319,6 +2353,7 @@
           sb.from('messages').update({ is_read: true }).eq('id', m.id)
             .then(function(){
               m.is_read = true;
+              refreshAdminBadge();
               card.classList.remove('unread');
               meta.textContent = (options.showSender
                 ? (m.display_name || '') + ' · ' : '') + fmtTime(m.created_at);
@@ -2437,8 +2472,16 @@
     myBtn.addEventListener('click', function(){ openMessage(true); });
     bar.appendChild(myBtn);
     if (anyPerm()){
-      var adminBtn = el('button', 'auth-btn', at('admin'));
+      var adminBtn = el('button', 'auth-btn');
       adminBtn.type = 'button';
+      adminBtn.appendChild(document.createTextNode(at('admin')));
+      if (unreadAdminCount > 0){
+        adminBtn.appendChild(el('span', 'auth-badge', formatNumber(unreadAdminCount)));
+        adminBtn.title = at('unreadMessages') + ': ' + formatNumber(unreadAdminCount);
+        adminBtn.setAttribute('aria-label',
+          at('admin') + ' (' + at('unreadMessages') + ': ' +
+          formatNumber(unreadAdminCount) + ')');
+      }
       adminBtn.addEventListener('click', function(){ location.hash = '#admin'; });
       bar.appendChild(adminBtn);
     }
@@ -2518,6 +2561,7 @@
     document.getElementById('signupForm').hidden = tab !== 'signup';
     document.getElementById('forgotForm').hidden = tab !== 'forgot';
     document.getElementById('newPassForm').hidden = tab !== 'newpass';
+    document.getElementById('googleBtn').hidden = tab === 'newpass';
     document.getElementById('authTitle').textContent =
       tab === 'signup' ? at('signup') :
       tab === 'forgot' ? at('forgot') :
@@ -2546,6 +2590,21 @@
       });
     });
     document.getElementById('authClose').addEventListener('click', closeAuth);
+    document.getElementById('googleBtn').addEventListener('click', function(){
+      if (!sb){ showMsg('authMsg', at('googleUnavailable'), true); return; }
+      var btn = document.getElementById('googleBtn');
+      btn.disabled = true;
+      sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: location.origin + location.pathname }
+      }).then(function(res){
+        btn.disabled = false;
+        if (res && res.error) showMsg('authMsg', at('googleUnavailable'), true);
+      }).catch(function(){
+        btn.disabled = false;
+        showMsg('authMsg', at('googleUnavailable'), true);
+      });
+    });
     document.getElementById('messageClose').addEventListener('click', function(){
       document.getElementById('messageModal').hidden = true;
     });
@@ -2777,6 +2836,269 @@
       });
   }
 
+  /* ——— likes / views / related / badges / daily hadith ———
+     likes ও post_views table-এর SQL supabase-schema.sql-এ আছে;
+     table তৈরি না থাকলে UI নীরবে ০ দেখায়, কিছু ভাঙে না। */
+  var likeCounts = {}, viewCounts = {}, myLikes = {};
+  var unreadAdminCount = 0;
+  function entryPostId(entry){
+    return entry.item.dbId ? String(entry.item.dbId)
+      : entry.kind + '-' + entry.index;
+  }
+  function appendStats(container, entry){
+    var pid = entryPostId(entry);
+    var p = el('p', 'card-stats',
+      '♥ ' + formatNumber(likeCounts[pid] || 0) +
+      ' · 👁 ' + formatNumber(viewCounts[pid] || 0));
+    container.appendChild(p);
+    return p;
+  }
+  function rerenderLists(){
+    renderFeed();
+    renderArticles(activeCategory);
+    renderProjects();
+    renderReviews();
+  }
+  function fetchCounts(){
+    if (!sb) return;
+    var uid = currentUser ? currentUser.id : null;
+    Promise.all([
+      sb.from('likes').select('post_id,user_id').limit(5000),
+      sb.from('post_views').select('post_id,views').limit(5000)
+    ]).then(function(results){
+      var likesRes = results[0], viewsRes = results[1];
+      if (!likesRes.error && likesRes.data){
+        likeCounts = {}; myLikes = {};
+        likesRes.data.forEach(function(row){
+          likeCounts[row.post_id] = (likeCounts[row.post_id] || 0) + 1;
+          if (uid && row.user_id === uid) myLikes[row.post_id] = true;
+        });
+      }
+      if (!viewsRes.error && viewsRes.data){
+        viewCounts = {};
+        viewsRes.data.forEach(function(row){
+          viewCounts[row.post_id] = Number(row.views) || 0;
+        });
+      }
+      rerenderLists();
+      if (currentArticle &&
+          !document.getElementById('view-article').hidden){
+        var fresh = findEntry(currentArticle.kind, currentArticle.index);
+        if (fresh) renderArticle(fresh);
+      }
+    }).catch(function(){ /* table না থাকলে counts ছাড়াই চলবে */ });
+  }
+  function refreshAdminBadge(){
+    if (!sb || !currentUser || !hasPerm('read_messages')){
+      if (unreadAdminCount !== 0){ unreadAdminCount = 0; renderAuthBar(); }
+      return;
+    }
+    sb.from('messages').select('id', { count: 'exact', head: true })
+      .eq('is_read', false)
+      .then(function(res){
+        var n = 0;
+        if (!res.error){
+          n = typeof res.count === 'number' ? res.count
+            : (res.data ? res.data.length : 0);
+        }
+        if (n !== unreadAdminCount){
+          unreadAdminCount = n;
+          renderAuthBar();
+        }
+      }).catch(function(){});
+  }
+  function appendEngagement(page, entry){
+    var pid = entryPostId(entry);
+    var row = el('div', 'engagement-row');
+    var liked = !!myLikes[pid];
+    var likeBtn = el('button', 'like-btn' + (liked ? ' liked' : ''));
+    likeBtn.type = 'button';
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    function paintLike(){
+      likeBtn.textContent = (myLikes[pid] ? '♥ ' : '♡ ') +
+        at('like') + ' · ' + formatNumber(likeCounts[pid] || 0);
+      likeBtn.classList.toggle('liked', !!myLikes[pid]);
+      likeBtn.setAttribute('aria-pressed', myLikes[pid] ? 'true' : 'false');
+    }
+    paintLike();
+    var note = el('span', 'engagement-note');
+    note.setAttribute('role', 'status');
+    likeBtn.addEventListener('click', function(){
+      if (!currentUser){
+        note.textContent = at('loginToLike');
+        openAuth('signin');
+        return;
+      }
+      if (!sb) return;
+      var wasLiked = !!myLikes[pid];
+      /* optimistic update, error হলে ফিরিয়ে নেওয়া হয় */
+      if (wasLiked){
+        delete myLikes[pid];
+        likeCounts[pid] = Math.max(0, (likeCounts[pid] || 1) - 1);
+      } else {
+        myLikes[pid] = true;
+        likeCounts[pid] = (likeCounts[pid] || 0) + 1;
+      }
+      paintLike();
+      likeBtn.disabled = true;
+      var query = wasLiked
+        ? sb.from('likes').delete()
+            .eq('post_id', pid).eq('user_id', currentUser.id)
+        : sb.from('likes').insert({ post_id: pid, user_id: currentUser.id });
+      query.then(function(res){
+        likeBtn.disabled = false;
+        if (res.error){
+          if (wasLiked){
+            myLikes[pid] = true;
+            likeCounts[pid] = (likeCounts[pid] || 0) + 1;
+          } else {
+            delete myLikes[pid];
+            likeCounts[pid] = Math.max(0, (likeCounts[pid] || 1) - 1);
+          }
+          paintLike();
+          note.textContent = res.error.message;
+        } else {
+          note.textContent = '';
+          rerenderLists();
+        }
+      }).catch(function(err){
+        likeBtn.disabled = false;
+        note.textContent = err && err.message ? err.message : String(err);
+      });
+    });
+    row.appendChild(likeBtn);
+    var views = el('span', 'views-count',
+      '👁 ' + formatNumber(viewCounts[pid] || 0) + ' ' + at('views'));
+    row.appendChild(views);
+    row.appendChild(note);
+    page.appendChild(row);
+
+    /* view count: এক session-এ এক post একবারই গোনা হয় */
+    if (sb){
+      var guardKey = 'ms-viewed-' + pid;
+      var counted = false;
+      try { counted = !!window.sessionStorage.getItem(guardKey); }
+      catch (e) { counted = false; }
+      if (!counted){
+        try { window.sessionStorage.setItem(guardKey, '1'); } catch (e) {}
+        sb.rpc('increment_view', { p: pid }).then(function(res){
+          if (!res.error && typeof res.data === 'number'){
+            viewCounts[pid] = res.data;
+          } else if (!res.error && res.data != null &&
+              !isNaN(Number(res.data))){
+            viewCounts[pid] = Number(res.data);
+          } else {
+            return sb.from('post_views').select('views')
+              .eq('post_id', pid).maybeSingle()
+              .then(function(r2){
+                if (!r2.error && r2.data)
+                  viewCounts[pid] = Number(r2.data.views) || 0;
+              });
+          }
+        }).then(function(){
+          views.textContent = '👁 ' + formatNumber(viewCounts[pid] || 0) +
+            ' ' + at('views');
+        }).catch(function(){});
+      }
+    }
+  }
+  function appendRelated(page, entry){
+    var item = entry.item;
+    var related = allItems().filter(function(other){
+      if (other.kind === entry.kind && other.index === entry.index)
+        return false;
+      if (item.dbId && other.item.dbId === item.dbId) return false;
+      if (item.category && other.item.category)
+        return other.item.category === item.category;
+      return other.kind === entry.kind;
+    }).sort(function(a, b){
+      return String(b.sortDate).localeCompare(String(a.sortDate));
+    }).slice(0, 3);
+    if (!related.length) return;
+    var section = el('section', 'related');
+    section.appendChild(el('h2', '', at('related')));
+    related.forEach(function(other){
+      var div = el('div', 'related-item');
+      var h = document.createElement('h3');
+      titleLink(other, h);
+      div.appendChild(h);
+      var metaParts = [other.typeLabel,
+        dateEntry(other.item, other.sortDate).text].filter(Boolean);
+      div.appendChild(el('p', 'related-meta', metaParts.join(' · ')));
+      section.appendChild(div);
+    });
+    page.appendChild(section);
+  }
+
+  /* ——— আজকের হাদিস: বছরের দিন অনুযায়ী ঘোরে ——— */
+  var HADITHS = [
+    {bn:'সকল কাজ নিয়তের উপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করেছে।',en:'Actions are but by intentions, and every person shall have only that which he intended.',ar:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',src:{bn:'সহীহ বুখারী: ১',en:'Sahih al-Bukhari 1',ar:'صحيح البخاري: ١'}},
+    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং শেখায়।',en:'The best among you are those who learn the Quran and teach it.',ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',src:{bn:'সহীহ বুখারী: ৫০২৭',en:'Sahih al-Bukhari 5027',ar:'صحيح البخاري: ٥٠٢٧'}},
+    {bn:'পবিত্রতা ঈমানের অর্ধেক।',en:'Purity is half of faith.',ar:'الطُّهُورُ شَطْرُ الْإِيمَانِ',src:{bn:'সহীহ মুসলিম: ২২৩',en:'Sahih Muslim 223',ar:'صحيح مسلم: ٢٢٣'}},
+    {bn:'তোমাদের কেউ ততক্ষণ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তাই পছন্দ করে যা নিজের জন্য পছন্দ করে।',en:'None of you truly believes until he loves for his brother what he loves for himself.',ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',src:{bn:'সহীহ বুখারী: ১৩',en:'Sahih al-Bukhari 13',ar:'صحيح البخاري: ١٣'}},
+    {bn:'সহজ করো, কঠিন করো না; সুসংবাদ দাও, বিতৃষ্ণা সৃষ্টি করো না।',en:'Make things easy and do not make them difficult; give glad tidings and do not repel people.',ar:'يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا',src:{bn:'সহীহ বুখারী: ৬৯',en:'Sahih al-Bukhari 69',ar:'صحيح البخاري: ٦٩'}},
+    {bn:'প্রকৃত মুসলিম সে, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।',en:'A Muslim is one from whose tongue and hand other Muslims are safe.',ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ',src:{bn:'সহীহ বুখারী: ১০',en:'Sahih al-Bukhari 10',ar:'صحيح البخاري: ١٠'}},
+    {bn:'দ্বীন হলো কল্যাণকামিতা।',en:'Religion is sincerity.',ar:'الدِّينُ النَّصِيحَةُ',src:{bn:'সহীহ মুসলিম: ৫৫',en:'Sahih Muslim 55',ar:'صحيح مسلم: ٥٥'}},
+    {bn:'একজন ব্যক্তির ইসলামের সৌন্দর্য হলো অনর্থক বিষয় পরিত্যাগ করা।',en:'Part of the excellence of a person\u2019s Islam is leaving what does not concern him.',ar:'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ',src:{bn:'জামে তিরমিজী: ২৩১৭',en:'Jami at-Tirmidhi 2317',ar:'جامع الترمذي: ٢٣١٧'}},
+    {bn:'শক্তিশালী মুমিন দুর্বল মুমিনের চেয়ে উত্তম এবং আল্লাহর কাছে অধিক প্রিয়; তবে উভয়ের মধ্যেই কল্যাণ রয়েছে।',en:'The strong believer is better and more beloved to Allah than the weak believer, though there is good in both.',ar:'الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ',src:{bn:'সহীহ মুসলিম: ২৬৬৪',en:'Sahih Muslim 2664',ar:'صحيح مسلم: ٢٦٦٤'}},
+    {bn:'আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।',en:'The most beloved deeds to Allah are the most consistent, even if small.',ar:'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',src:{bn:'সহীহ বুখারী: ৬৪৬৪',en:'Sahih al-Bukhari 6464',ar:'صحيح البخاري: ٦٤٦٤'}},
+    {bn:'যে ব্যক্তি আল্লাহ ও শেষ দিনের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।',en:'Whoever believes in Allah and the Last Day, let him speak good or remain silent.',ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',src:{bn:'সহীহ বুখারী: ৬০১৮',en:'Sahih al-Bukhari 6018',ar:'صحيح البخاري: ٦٠١٨'}},
+    {bn:'লজ্জা ঈমানের একটি শাখা।',en:'Modesty is a branch of faith.',ar:'الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ',src:{bn:'সহীহ বুখারী: ৯',en:'Sahih al-Bukhari 9',ar:'صحيح البخاري: ٩'}},
+    {bn:'তোমাদের মধ্যে সর্বোত্তম সে, যার চরিত্র সবচেয়ে ভালো।',en:'The best among you are those with the best character.',ar:'إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا',src:{bn:'সহীহ বুখারী: ৩৫৫৯',en:'Sahih al-Bukhari 3559',ar:'صحيح البخاري: ٣٥٥٩'}},
+    {bn:'আল্লাহ কোমল, তিনি কোমলতাকে ভালোবাসেন।',en:'Allah is Gentle and loves gentleness.',ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ',src:{bn:'সহীহ মুসলিম: ২৫৯৩',en:'Sahih Muslim 2593',ar:'صحيح مسلم: ٢٥٩٣'}},
+    {bn:'দুটি নিয়ামতের ব্যাপারে অনেক মানুষ ক্ষতিগ্রস্ত: সুস্থতা ও অবসর সময়।',en:'Two blessings which many people lose: health and free time.',ar:'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ',src:{bn:'সহীহ বুখারী: ৬৪১২',en:'Sahih al-Bukhari 6412',ar:'صحيح البخاري: ٦٤١٢'}},
+    {bn:'দোয়াই ইবাদত।',en:'Supplication is worship.',ar:'الدُّعَاءُ هُوَ الْعِبَادَةُ',src:{bn:'জামে তিরমিজী: ২৯৬৯',en:'Jami at-Tirmidhi 2969',ar:'جامع الترمذي: ٢٩٦٩'}},
+    {bn:'বান্দা তার রবের সবচেয়ে নিকটবর্তী হয় সিজদার অবস্থায়।',en:'The closest a servant is to his Lord is while prostrating.',ar:'أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ',src:{bn:'সহীহ মুসলিম: ৪৮২',en:'Sahih Muslim 482',ar:'صحيح مسلم: ٤٨٢'}},
+    {bn:'ভালো কথা সদকা।',en:'A good word is charity.',ar:'الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ',src:{bn:'সহীহ বুখারী: ২৯৮৯',en:'Sahih al-Bukhari 2989',ar:'صحيح البخاري: ٢٩٨٩'}},
+    {bn:'তোমার ভাইয়ের মুখের দিকে তোমার হাসি সদকা।',en:'Your smile in the face of your brother is charity.',ar:'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',src:{bn:'জামে তিরমিজী: ১৯৫৬',en:'Jami at-Tirmidhi 1956',ar:'جامع الترمذي: ١٩٥٦'}},
+    {bn:'আল্লাহ তোমাদের আকৃতি ও সম্পদের দিকে তাকান না; তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।',en:'Allah does not look at your forms or wealth, but at your hearts and deeds.',ar:'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',src:{bn:'সহীহ মুসলিম: ২৫৬৪',en:'Sahih Muslim 2564',ar:'صحيح مسلم: ٢٥٦٤'}},
+    {bn:'রাগ করো না।',en:'Do not get angry.',ar:'لَا تَغْضَبْ',src:{bn:'সহীহ বুখারী: ৬১১৬',en:'Sahih al-Bukhari 6116',ar:'صحيح البخاري: ٦١١٦'}},
+    {bn:'যে ব্যক্তি কোনো কল্যাণের দিকে পথ দেখায়, সে তার সম্পাদনকারীর সমান সওয়াব পায়।',en:'Whoever guides to good will have a reward like the one who does it.',ar:'مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ',src:{bn:'সহীহ মুসলিম: ১৮৯৩',en:'Sahih Muslim 1893',ar:'صحيح مسلم: ١٨٩٣'}},
+    {bn:'দুনিয়াতে এমনভাবে থাকো যেন তুমি একজন অপরিচিত বা পথচারী।',en:'Be in this world as if you were a stranger or a traveller.',ar:'كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ',src:{bn:'সহীহ বুখারী: ৬৪১৬',en:'Sahih al-Bukhari 6416',ar:'صحيح البخاري: ٦٤١٦'}},
+    {bn:'তোমরা কুরআন তিলাওয়াত করো, কেননা কিয়ামতের দিন তা তার পাঠকারীদের জন্য সুপারিশকারী হয়ে আসবে।',en:'Recite the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.',ar:'اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ',src:{bn:'সহীহ মুসলিম: ৮০৪',en:'Sahih Muslim 804',ar:'صحيح مسلم: ٨٠٤'}},
+    {bn:'রোজা ঢালস্বরূপ।',en:'Fasting is a shield.',ar:'الصِّيَامُ جُنَّةٌ',src:{bn:'সহীহ বুখারী: ১৮৯৪',en:'Sahih al-Bukhari 1894',ar:'صحيح البخاري: ١٨٩٤'}},
+    {bn:'সদকায় সম্পদ কমে না।',en:'Charity does not decrease wealth.',ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',src:{bn:'সহীহ মুসলিম: ২৫৮৮',en:'Sahih Muslim 2588',ar:'صحيح مسلم: ٢٥٨٨'}},
+    {bn:'সত্যবাদিতা পুণ্যের দিকে পথ দেখায়, আর পুণ্য জান্নাতের দিকে পথ দেখায়।',en:'Truthfulness leads to righteousness, and righteousness leads to Paradise.',ar:'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ',src:{bn:'সহীহ বুখারী: ৬০৯৪',en:'Sahih al-Bukhari 6094',ar:'صحيح البخاري: ٦٠٩٤'}},
+    {bn:'ধারণা থেকে বেঁচে থাকো, কেননা ধারণা সবচেয়ে মিথ্যা কথা।',en:'Beware of suspicion, for suspicion is the falsest of speech.',ar:'إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ',src:{bn:'সহীহ বুখারী: ৬০৬৬',en:'Sahih al-Bukhari 6066',ar:'صحيح البخاري: ٦٠٦٦'}},
+    {bn:'ফজরের দুই রাকাত দুনিয়া ও তার মধ্যে যা আছে তার চেয়ে উত্তম।',en:'The two rakahs of Fajr are better than the world and all it contains.',ar:'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا',src:{bn:'সহীহ মুসলিম: ৭২৫',en:'Sahih Muslim 725',ar:'صحيح مسلم: ٧٢٥'}},
+    {bn:'যে ব্যক্তি জ্ঞান অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।',en:'Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.',ar:'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',src:{bn:'সহীহ মুসলিম: ২৬৯৯',en:'Sahih Muslim 2699',ar:'صحيح مسلم: ٢٦٩٩'}},
+    {bn:'যে দয়া করে না, তাকে দয়া করা হয় না।',en:'Whoever does not show mercy will not be shown mercy.',ar:'مَنْ لَا يَرْحَمْ لَا يُرْحَمْ',src:{bn:'সহীহ বুখারী: ৫৯৯৭',en:'Sahih al-Bukhari 5997',ar:'صحيح البخاري: ٥٩٩٧'}},
+    {bn:'দুটি বাক্য জিহ্বায় হালকা, মিজানে ভারী, দয়াময়ের কাছে প্রিয়: সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আজীম।',en:'Two words light on the tongue, heavy in the scale, beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil Azeem.',ar:'كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',src:{bn:'সহীহ বুখারী: ৬৬৮২',en:'Sahih al-Bukhari 6682',ar:'صحيح البخاري: ٦٦٨٢'}}
+  ];
+  function renderHadith(){
+    var strip = document.getElementById('hadithStrip');
+    if (!strip) return;
+    var now = new Date();
+    var today = now.getFullYear() + '-' +
+      String(now.getMonth() + 1).padStart(2, '0') + '-' +
+      String(now.getDate()).padStart(2, '0');
+    var dismissed = '';
+    try { dismissed = window.localStorage.getItem('ms-hadith-dismissed') || ''; }
+    catch (e) { dismissed = ''; }
+    if (dismissed === today){ strip.hidden = true; strip.textContent = ''; return; }
+    var start = new Date(now.getFullYear(), 0, 0);
+    var dayOfYear = Math.floor((now - start) / 86400000);
+    var hadith = HADITHS[dayOfYear % HADITHS.length];
+    strip.textContent = '';
+    var close = el('button', 'hadith-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', t('close'));
+    close.addEventListener('click', function(){
+      try { window.localStorage.setItem('ms-hadith-dismissed', today); }
+      catch (e) {}
+      strip.hidden = true;
+    });
+    strip.appendChild(close);
+    strip.appendChild(el('p', 'hadith-label', at('dailyHadith')));
+    var text = el('p', 'hadith-text');
+    setLocalizedText(text, hadith, 'bn');
+    strip.appendChild(text);
+    var source = el('p', 'hadith-source');
+    setLocalizedText(source, hadith.src, 'bn');
+    strip.appendChild(source);
+    strip.hidden = false;
+  }
+
   /* ——— admin panel ——— */
   function adminSection(title){
     var sec = el('section', 'admin-sec');
@@ -2796,6 +3118,7 @@
   }
   function renderAdmin(){
     applyAuthTexts();
+    refreshAdminBadge();
     var box = document.getElementById('adminContent');
     if (!box) return;
     box.textContent = '';
@@ -2844,7 +3167,7 @@
                   replies: byMessage[m.id] || [],
                   onMarkRead: function(){
                     sb.from('messages').update({ is_read: true }).eq('id', m.id)
-                      .then(function(r){ if (!r.error) load(); });
+                      .then(function(r){ if (!r.error){ refreshAdminBadge(); load(); } });
                   }
                 }));
               });
@@ -3136,6 +3459,7 @@
         renderProjects();
         renderReviews();
         renderSearch();
+        fetchCounts();
         if (!document.getElementById('view-article').hidden) route(false);
       });
   }
@@ -3145,7 +3469,10 @@
     currentUser = user || null;
     currentProfile = null;
     unreadReplyCount = 0;
+    unreadAdminCount = 0;
+    myLikes = {};
     renderAuthBar();
+    fetchCounts();
     if (currentUser) refreshUnreadReplies();
     if (!currentUser || !sb){
       if (!document.getElementById('view-admin').hidden) renderAdmin();
@@ -3155,6 +3482,8 @@
       .then(function(res){
         currentProfile = res.data || null;
         renderAuthBar();
+        refreshAdminBadge();
+        fetchCounts();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
         if (currentArticle &&
             !document.getElementById('view-article').hidden) route(false);
