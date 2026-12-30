@@ -1245,6 +1245,51 @@
   .react-picker button{border:0;background:transparent;font-size:21px;cursor:pointer;border-radius:50%;width:38px;height:38px;line-height:1;padding:0}
   .react-picker button:hover,.react-picker button:focus-visible{background:rgba(127,160,220,.2)}
 
+  /* Messenger-style bubbles + WhatsApp voice (2026-12-30) */
+  .chat-thread{padding:14px 12px 12px}
+  .chat-row{margin-top:2px;gap:6px;align-items:flex-end}
+  .chat-row.grouped{margin-top:2px}
+  .chat-row.has-reactions{margin-bottom:13px}
+  .chat-avatar-slot{width:28px;height:28px}
+  .chat-avatar{width:28px;height:28px}
+  .chat-bubble-wrap{position:relative;max-width:min(74%,430px);min-width:0}
+  .chat-bubble{max-width:100%;border-radius:18px;padding:7px 12px}
+  .chat-text{line-height:1.45}
+  .chat-meta{flex:none;font-size:10.5px;color:var(--muted);opacity:0;transition:opacity .15s;padding-bottom:3px;white-space:nowrap}
+  .chat-row:hover .chat-meta,.chat-row.show-meta .chat-meta,.chat-row:focus-within .chat-meta{opacity:.85}
+  .chat-meta .chat-ticks{margin-inline-start:3px}
+  .react-btn{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;background:var(--surface);border:1px solid var(--line);color:var(--muted);box-shadow:0 3px 10px rgba(2,12,30,.14);opacity:0;pointer-events:none;transition:opacity .15s;z-index:4}
+  .chat-row.own .react-btn{inset-inline-end:calc(100% + 6px)}
+  .chat-row.other .react-btn{inset-inline-start:calc(100% + 6px)}
+  .chat-row:hover .react-btn,.chat-row.show-meta .react-btn,.chat-row:focus-within .react-btn{opacity:1;pointer-events:auto}
+  @media (hover:none){.react-btn{width:36px;height:36px}}
+  .react-chips{position:absolute;bottom:-11px;inset-inline-end:2px;z-index:3;display:flex;gap:3px}
+  .react-chip{background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 3px 10px rgba(2,12,30,.16);padding:1px 7px;font-size:12.5px;line-height:1.45}
+  .react-picker{position:absolute;bottom:calc(100% + 6px);z-index:40}
+  .chat-row.own .react-picker{inset-inline-end:0}
+  .chat-row.other .react-picker{inset-inline-start:0}
+  .voice-player{min-width:min(205px,58vw);gap:8px;padding:1px 0}
+  .voice-play{width:34px;height:34px}
+  .voice-wave{flex:1;display:flex;align-items:center;gap:2px;height:26px;min-width:80px}
+  .voice-wave i{flex:1;border-radius:99px;background:currentColor;opacity:.32;min-height:3px}
+  .voice-wave i.on{opacity:.95}
+  .voice-dur{font-size:11.5px}
+  .chat-mic-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;z-index:7}
+  .chat-mic-btn.holding{transform:scale(1.55);background:linear-gradient(135deg,var(--soft-ink),var(--accent));color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(2,12,30,.35)}
+  .voice-rec-row{align-items:center;gap:9px;padding:9px 6px;flex-wrap:nowrap}
+  .voice-rec-hint{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .voice-rec-wave{flex:1;display:flex;align-items:center;gap:2.5px;height:28px;min-width:50px;overflow:hidden}
+  .voice-rec-wave i{flex:1;border-radius:99px;background:#c0392b;min-height:3px;transition:height .09s}
+  .voice-lock-hint{position:absolute;bottom:calc(100% + 58px);inset-inline-end:16px;z-index:8;width:38px;height:52px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 22px rgba(2,12,30,.22);display:grid;place-items:center;color:var(--muted)}
+  .voice-lock-hint svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;animation:lockBob 1.1s ease-in-out infinite}
+  @keyframes lockBob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+  .voice-rec-btn{flex:none;border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);color:var(--ink);cursor:pointer}
+  .voice-rec-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .voice-rec-btn.send{background:linear-gradient(135deg,var(--soft-ink),var(--accent));color:#fff}
+  .voice-rec-btn.delete{color:#c0392b}
+  .voice-rec-row audio{flex:1;min-width:120px;height:38px}
+  @media (prefers-reduced-motion:reduce){.voice-lock-hint svg{animation:none}.chat-meta,.react-btn{transition:none}}
+
   /* desktop-mode on phone (2026-12-30 better): 1024 viewport instead of
      1280 (less shrink on ~390px screen: scale ~0.38 vs ~0.30), larger
      text + touch targets, wider chat/notif, no bottom nav. Scoped to
@@ -3471,10 +3516,10 @@ function startSite(){
   };
 
   var VOICE_STRINGS = {
-    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।'},
-    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.'},
-    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔'},
-    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.'}
+    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস পাঠাতে mic চেপে ধরে রাখুন, ছাড়লেই যাবে',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন'},
+    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Hold the mic to record, release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again'},
+    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'آواز بھیجنے کے لیے mic دبائے رکھیں، چھوڑتے ہی جائے گا',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں'},
+    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط مطولًا على الميكروفون للتسجيل، واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا'}
   };
   function friendlyError(err){
     if (err && typeof console !== 'undefined' && console.error)
@@ -3572,6 +3617,9 @@ function startSite(){
               ['path', { d:'M8.5 14.5a4.5 4.5 0 0 0 7 0' }],
               ['circle', { cx:'9', cy:'9.5', r:'0.6', fill:'currentColor' }],
               ['circle', { cx:'15', cy:'9.5', r:'0.6', fill:'currentColor' }]],
+      trash: [['path', { d:'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6' }]],
+      lock: [['rect', { x:'5', y:'11', width:'14', height:'9', rx:'2' }],
+             ['path', { d:'M8 11V8a4 4 0 0 1 8 0v3' }]],
       info: [['circle', { cx:'12', cy:'12', r:'9' }],
              ['line', { x1:'12', y1:'11', x2:'12', y2:'16' }],
              ['circle', { cx:'12', cy:'8', r:'0.6', fill:'currentColor' }]]
@@ -4130,9 +4178,21 @@ function startSite(){
     btn.type = 'button';
     btn.setAttribute('aria-label', at('playVoice'));
     btn.appendChild(svgIcon('play'));
-    var track = el('span', 'voice-track');
-    var fill = el('span', 'voice-fill');
-    track.appendChild(fill);
+    var track = el('span', 'voice-wave');
+    track.setAttribute('aria-hidden', 'true');
+    var bars = [];
+    for (var bi = 0; bi < 26; bi++){
+      var bar = document.createElement('i');
+      bar.style.height = (5 + Math.round(17 *
+        Math.abs(Math.sin(bi * 1.7) * .7 + Math.sin(bi * .6) * .3))) + 'px';
+      bars.push(bar);
+      track.appendChild(bar);
+    }
+    function paintWave(frac){
+      bars.forEach(function(b, i){
+        b.className = (i / bars.length <= frac) ? 'on' : '';
+      });
+    }
     var durEl = el('span', 'voice-dur', fmtDur(voice.dur));
     var audio = document.createElement('audio');
     audio.preload = 'metadata';
@@ -4153,13 +4213,12 @@ function startSite(){
       var total = isFinite(audio.duration) && audio.duration > 0
         ? audio.duration : voice.dur;
       if (total > 0)
-        fill.style.width = Math.min(100,
-          audio.currentTime / total * 100) + '%';
+        paintWave(Math.min(1, audio.currentTime / total));
       durEl.textContent = fmtDur(audio.currentTime) +
         ' / ' + fmtDur(total);
     });
     audio.addEventListener('ended', function(){
-      fill.style.width = '0';
+      paintWave(0);
       durEl.textContent = fmtDur(voice.dur);
       paintBtn();
     });
@@ -4196,75 +4255,230 @@ function startSite(){
     }
     return '';
   }
-  /* Shared recorder UI. opts: {micBtn, row, onSend(blob,dur,ext,
-     mime)->Promise, onError(text)} */
+  /* WhatsApp-style voice recorder: press-and-hold mic to record,
+     slide up to lock, slide left to cancel, release to send.
+     Locked: pause/resume, delete, send. Keyboard click = locked
+     recording (accessibility fallback). opts: {micBtn, row,
+     onSend(blob,dur,ext,mime)->Promise, onError(text)} */
   function setupVoiceRecorder(opts){
     var micBtn = opts.micBtn, row = opts.row;
     if (!micBtn || !row || micBtn.dataset.voiceBound) return;
     micBtn.dataset.voiceBound = '1';
     micBtn.textContent = '';
     micBtn.appendChild(svgIcon('mic'));
-    micBtn.setAttribute('aria-label', at('recordVoice'));
-    micBtn.title = at('recordVoice');
+    micBtn.setAttribute('aria-label', at('holdToRecord'));
+    micBtn.title = at('holdToRecord');
     var recorder = null, stream = null, chunks = [];
-    var startedAt = 0, timer = null, previewUrl = '';
+    var state = 'idle'; /* idle|starting|holding|locked|paused|preview|sending */
+    var startedAt = 0, elapsedBase = 0, timer = null;
+    var startX = 0, startY = 0, dragX = 0, dragY = 0;
+    var pointerId = null, suppressClick = false, wantLock = false;
+    var pendingAction = ''; /* send|cancel|preview after stop */
+    var previewUrl = '', analyser = null, audioCtx = null;
+    var lockHint = null, timeEl = null, waveEl = null, hintEl = null;
+    function elapsed(){
+      return elapsedBase + (state === 'holding' || state === 'locked'
+        ? (Date.now() - startedAt) / 1000 : 0);
+    }
     function stopStream(){
       if (stream){
         stream.getTracks().forEach(function(t){ t.stop(); });
         stream = null;
+      }
+      if (audioCtx){ try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+      analyser = null;
+    }
+    function clearRow(){
+      row.hidden = true;
+      row.textContent = '';
+      timeEl = waveEl = hintEl = null;
+      if (lockHint){ lockHint.remove(); lockHint = null; }
+      if (previewUrl){
+        try { URL.revokeObjectURL(previewUrl); } catch (e) {}
+        previewUrl = '';
       }
     }
     function reset(){
       if (timer){ clearInterval(timer); timer = null; }
       stopStream();
       recorder = null;
-      micBtn.classList.remove('recording');
-      row.hidden = true;
-      row.textContent = '';
-      if (previewUrl){
-        try { URL.revokeObjectURL(previewUrl); } catch (e) {}
-        previewUrl = '';
+      state = 'idle';
+      elapsedBase = 0;
+      micBtn.classList.remove('recording', 'holding');
+      micBtn.style.transform = '';
+      clearRow();
+    }
+    function makeWave(){
+      var w = el('span', 'voice-rec-wave');
+      w.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 22; i++){
+        var b = document.createElement('i');
+        b.style.height = '4px';
+        w.appendChild(b);
+      }
+      return w;
+    }
+    function paintWave(){
+      if (!waveEl) return;
+      var data = null;
+      if (analyser){
+        data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+      }
+      Array.prototype.forEach.call(waveEl.children, function(b, i){
+        var v = data
+          ? data[Math.floor(i / waveEl.children.length * data.length)] / 255
+          : .25 + .55 * Math.abs(Math.sin(Date.now() / 180 + i * 1.3));
+        b.style.height = Math.max(3, Math.round(v * 26)) + 'px';
+      });
+    }
+    function tick(){
+      if (timeEl) timeEl.textContent = fmtDur(elapsed());
+      paintWave();
+      if (elapsed() >= 120 && recorder &&
+          recorder.state === 'recording'){
+        if (opts.onError) opts.onError(at('voiceTooLong'));
+        finishRecording(state === 'locked' ? 'preview' : 'send');
       }
     }
+    function startTimer(){
+      if (timer) clearInterval(timer);
+      timer = setInterval(tick, 120);
+      tick();
+    }
+    function recButton(icon, label, cls, fn){
+      var b = el('button', 'voice-rec-btn ' + (cls || ''));
+      b.type = 'button';
+      b.setAttribute('aria-label', label);
+      b.title = label;
+      b.appendChild(svgIcon(icon));
+      b.addEventListener('click', fn);
+      return b;
+    }
+    function paintHolding(){
+      row.textContent = '';
+      row.hidden = false;
+      row.appendChild(el('span', 'voice-rec-dot'));
+      timeEl = el('span', 'voice-rec-time', fmtDur(elapsed()));
+      row.appendChild(timeEl);
+      waveEl = makeWave();
+      row.appendChild(waveEl);
+      hintEl = el('span', 'voice-rec-hint',
+        dragX < -28 ? at('slideToCancel') + ' ‹' : '‹ ' + at('slideToCancel'));
+      row.appendChild(hintEl);
+      if (!lockHint){
+        lockHint = el('span', 'voice-lock-hint');
+        lockHint.setAttribute('aria-hidden', 'true');
+        lockHint.appendChild(svgIcon('lock'));
+        row.parentNode.appendChild(lockHint);
+      }
+    }
+    function paintLocked(){
+      if (lockHint){ lockHint.remove(); lockHint = null; }
+      row.textContent = '';
+      row.hidden = false;
+      row.appendChild(recButton('trash', at('deleteRecord'), 'delete',
+        function(){ discard(); }));
+      row.appendChild(el('span', 'voice-rec-dot'));
+      timeEl = el('span', 'voice-rec-time', fmtDur(elapsed()));
+      row.appendChild(timeEl);
+      waveEl = makeWave();
+      row.appendChild(waveEl);
+      row.appendChild(recButton('pause', at('pauseRecord'), '',
+        function(){ pauseRecording(); }));
+      row.appendChild(recButton('send', at('sendVoice'), 'send',
+        function(){ finishRecording('send'); }));
+    }
+    function discard(){
+      pendingAction = 'cancel';
+      if (recorder && recorder.state !== 'inactive'){
+        try { recorder.stop(); } catch (e) { reset(); }
+      } else reset();
+    }
+    function pauseRecording(){
+      if (!recorder) return;
+      elapsedBase = elapsed();
+      if (recorder.state === 'recording' && recorder.pause){
+        try { recorder.pause(); } catch (e) {}
+        state = 'paused';
+        if (timer){ clearInterval(timer); timer = null; }
+        paintPaused();
+      } else {
+        finishRecording('preview');
+      }
+    }
+    function paintPaused(){
+      row.textContent = '';
+      row.hidden = false;
+      row.appendChild(recButton('trash', at('deleteRecord'), 'delete',
+        function(){ discard(); }));
+      timeEl = el('span', 'voice-rec-time', fmtDur(elapsedBase));
+      row.appendChild(timeEl);
+      waveEl = makeWave();
+      row.appendChild(waveEl);
+      row.appendChild(recButton('mic', at('resumeRecord'), '',
+        function(){
+          if (recorder && recorder.state === 'paused'){
+            try { recorder.resume(); } catch (e) {}
+            state = 'locked';
+            startedAt = Date.now();
+            paintLocked();
+            startTimer();
+          }
+        }));
+      row.appendChild(recButton('send', at('sendVoice'), 'send',
+        function(){ finishRecording('send'); }));
+    }
     function showPreview(blob, dur, ext, mime){
+      state = 'preview';
       row.textContent = '';
       row.hidden = false;
       previewUrl = URL.createObjectURL(blob);
       var audio = document.createElement('audio');
       audio.controls = true;
       audio.src = previewUrl;
+      row.appendChild(recButton('trash', at('deleteRecord'), 'delete',
+        function(){ reset(); }));
       row.appendChild(audio);
       row.appendChild(el('span', 'voice-rec-time', fmtDur(dur)));
-      var sendBtn = el('button', 'primary-btn', at('sendVoice'));
-      sendBtn.type = 'button';
-      var cancelBtn = el('button', 'ghost-btn', at('cancelRecord'));
-      cancelBtn.type = 'button';
-      cancelBtn.addEventListener('click', reset);
-      sendBtn.addEventListener('click', function(){
-        sendBtn.disabled = true;
-        cancelBtn.disabled = true;
-        Promise.resolve(opts.onSend(blob, dur, ext, mime))
-          .then(reset)
-          .catch(function(err){
-            sendBtn.disabled = false;
-            cancelBtn.disabled = false;
-            if (opts.onError) opts.onError(friendlyError(err));
-          });
-      });
+      var sendBtn = recButton('send', at('sendVoice'), 'send',
+        function(){ doSend(blob, dur, ext, mime, sendBtn); });
       row.appendChild(sendBtn);
-      row.appendChild(cancelBtn);
     }
-    micBtn.addEventListener('click', function(){
-      if (recorder && recorder.state === 'recording'){
-        recorder.stop();
+    function doSend(blob, dur, ext, mime, btn){
+      if (state === 'sending') return;
+      state = 'sending';
+      if (btn) btn.disabled = true;
+      Promise.resolve(opts.onSend(blob, dur, ext, mime))
+        .then(reset)
+        .catch(function(err){
+          state = 'preview';
+          if (btn) btn.disabled = false;
+          if (opts.onError) opts.onError(friendlyError(err));
+        });
+    }
+    function finishRecording(action){
+      if (!recorder || recorder.state === 'inactive'){
+        if (action === 'cancel') reset();
         return;
       }
+      pendingAction = action;
+      try { recorder.stop(); } catch (e) { reset(); }
+    }
+    function begin(lockImmediately){
+      if (state !== 'idle') return;
       if (!voiceSupported()){
         if (opts.onError) opts.onError(at('voiceUnsupported'));
         return;
       }
+      state = 'starting';
+      wantLock = !!lockImmediately;
       navigator.mediaDevices.getUserMedia({ audio: true })
         .then(function(s){
+          if (state !== 'starting'){ /* released already */
+            s.getTracks().forEach(function(t){ t.stop(); });
+            return;
+          }
           stream = s;
           var mime = pickVoiceMime();
           try {
@@ -4276,66 +4490,117 @@ function startSite(){
             mime = recorder.mimeType || '';
           }
           chunks = [];
+          elapsedBase = 0;
           startedAt = Date.now();
           recorder.addEventListener('dataavailable', function(ev){
             if (ev.data && ev.data.size) chunks.push(ev.data);
           });
           recorder.addEventListener('stop', function(){
-            var dur = Math.min(120,
-              (Date.now() - startedAt) / 1000);
+            var dur = Math.min(120, elapsed());
             var type = (recorder && recorder.mimeType) || mime ||
               'audio/webm';
             var blob = new Blob(chunks, { type: type });
             var ext = type.indexOf('mp4') !== -1 ? 'm4a'
               : type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+            var action = pendingAction || 'preview';
+            pendingAction = '';
             if (timer){ clearInterval(timer); timer = null; }
             stopStream();
             recorder = null;
-            micBtn.classList.remove('recording');
-            if (!blob.size){ reset(); return; }
+            micBtn.classList.remove('recording', 'holding');
+            micBtn.style.transform = '';
+            if (action === 'cancel' || !blob.size){ reset(); return; }
+            if (dur < 0.6){
+              reset();
+              if (opts.onError) opts.onError(at('voiceTooShort'));
+              return;
+            }
+            if (action === 'send'){ doSend(blob, dur, ext, type, null); return; }
             showPreview(blob, dur, ext, type);
           });
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC){
+              audioCtx = new AC();
+              analyser = audioCtx.createAnalyser();
+              analyser.fftSize = 64;
+              audioCtx.createMediaStreamSource(s).connect(analyser);
+            }
+          } catch (e) { analyser = null; }
           recorder.start(250);
           micBtn.classList.add('recording');
-          micBtn.setAttribute('aria-label', at('stopRecord'));
-          row.textContent = '';
-          row.hidden = false;
-          row.appendChild(el('span', 'voice-rec-dot'));
-          row.appendChild(el('span', '', at('recording')));
-          var timeEl = el('span', 'voice-rec-time', fmtDur(0));
-          row.appendChild(timeEl);
-          var stopBtn = el('button', 'primary-btn', at('stopRecord'));
-          stopBtn.type = 'button';
-          stopBtn.addEventListener('click', function(){
-            if (recorder && recorder.state === 'recording')
-              recorder.stop();
-          });
-          var cancelBtn = el('button', 'ghost-btn',
-            at('cancelRecord'));
-          cancelBtn.type = 'button';
-          cancelBtn.addEventListener('click', function(){
-            chunks = [];
-            if (recorder && recorder.state === 'recording'){
-              recorder.addEventListener('stop', function(){}, { once: true });
-              try { recorder.stop(); } catch (e) {}
-            }
-            reset();
-          });
-          row.appendChild(stopBtn);
-          row.appendChild(cancelBtn);
-          timer = setInterval(function(){
-            var sec = (Date.now() - startedAt) / 1000;
-            timeEl.textContent = fmtDur(sec);
-            if (sec >= 120){
-              if (opts.onError) opts.onError(at('voiceTooLong'));
-              if (recorder && recorder.state === 'recording')
-                recorder.stop();
-            }
-          }, 250);
+          if (wantLock){
+            state = 'locked';
+            paintLocked();
+          } else {
+            state = 'holding';
+            micBtn.classList.add('holding');
+            paintHolding();
+          }
+          startTimer();
         })
         .catch(function(){
+          state = 'idle';
+          micBtn.classList.remove('recording', 'holding');
+          micBtn.style.transform = '';
+          clearRow();
           if (opts.onError) opts.onError(at('micDenied'));
         });
+    }
+    micBtn.addEventListener('pointerdown', function(ev){
+      if (state !== 'idle') return;
+      ev.preventDefault();
+      suppressClick = true;
+      pointerId = ev.pointerId;
+      startX = ev.clientX; startY = ev.clientY;
+      dragX = 0; dragY = 0;
+      try { micBtn.setPointerCapture(ev.pointerId); } catch (e) {}
+      begin(false);
+    });
+    micBtn.addEventListener('pointermove', function(ev){
+      if (ev.pointerId !== pointerId || state !== 'holding') return;
+      dragX = ev.clientX - startX;
+      dragY = ev.clientY - startY;
+      if (dragY < -72){ /* slide up: lock */
+        state = 'locked';
+        micBtn.classList.remove('holding');
+        micBtn.style.transform = '';
+        paintLocked();
+        return;
+      }
+      var tx = Math.max(-90, Math.min(0, dragX));
+      var ty = Math.max(-72, Math.min(0, dragY));
+      micBtn.style.transform =
+        'translate(' + tx + 'px,' + ty + 'px) scale(1.55)';
+      if (hintEl) hintEl.textContent = dragX < -55
+        ? at('slideToCancel') + ' ✕'
+        : '‹ ' + at('slideToCancel');
+      row.style.opacity = dragX < -80 ? '.45' : '1';
+    });
+    function endPointer(ev){
+      if (ev.pointerId !== pointerId) return;
+      pointerId = null;
+      row.style.opacity = '1';
+      if (state === 'starting'){ state = 'idle'; clearRow(); return; }
+      if (state !== 'holding') return;
+      micBtn.classList.remove('holding');
+      micBtn.style.transform = '';
+      finishRecording(dragX < -80 ? 'cancel' : 'send');
+    }
+    micBtn.addEventListener('pointerup', endPointer);
+    micBtn.addEventListener('pointercancel', function(ev){
+      if (ev.pointerId !== pointerId) return;
+      pointerId = null;
+      if (state === 'holding') finishRecording('cancel');
+      else if (state === 'starting'){ state = 'idle'; clearRow(); }
+    });
+    micBtn.addEventListener('click', function(){
+      if (suppressClick){ suppressClick = false; return; }
+      /* keyboard / assistive click: locked recording */
+      if (state === 'idle') begin(true);
+    });
+    micBtn.addEventListener('contextmenu', function(ev){
+      ev.preventDefault();
     });
   }
   function uploadVoice(blob, dur, ext, mime){
@@ -4439,9 +4704,10 @@ function startSite(){
       refreshOpenThreads();
     }).catch(function(err){ showToast(friendlyError(err)); });
   }
-  function reactionRowNode(item){
-    var row = el('div', 'chat-react-row');
+  function reactionChipsNode(item){
     var rows = reactionCache[reactionKey(item.kind, item.id)] || [];
+    if (!rows.length) return null;
+    var wrap = el('span', 'react-chips');
     var byEmoji = {};
     rows.forEach(function(r){
       if (!byEmoji[r.emoji]) byEmoji[r.emoji] = [];
@@ -4454,17 +4720,21 @@ function startSite(){
         return r.user_id === currentUser.id;
       });
       var chip = el('button', 'react-chip' + (mine ? ' mine' : ''),
-        emoji + ' ' + formatNumber(list.length));
+        emoji + (list.length > 1 ? ' ' + formatNumber(list.length) : ''));
       chip.type = 'button';
       chip.title = list.map(function(r){
         var pub = publicProfileOf(r.user_id);
         return (pub && pub.display_name) || '';
       }).filter(Boolean).join(', ');
-      chip.addEventListener('click', function(){
+      chip.addEventListener('click', function(ev){
+        ev.stopPropagation();
         toggleReaction(item, emoji);
       });
-      row.appendChild(chip);
+      wrap.appendChild(chip);
     });
+    return wrap;
+  }
+  function reactButtonNode(item, bubbleWrap){
     var btn = el('button', 'react-btn');
     btn.type = 'button';
     btn.setAttribute('aria-label', at('react'));
@@ -4472,33 +4742,35 @@ function startSite(){
     btn.appendChild(svgIcon('smile'));
     btn.addEventListener('click', function(event){
       event.stopPropagation();
-      var old = row.querySelector('.react-picker');
-      if (old){ old.remove(); return; }
-      document.querySelectorAll('.react-picker').forEach(function(n){
-        n.remove();
-      });
-      var picker = el('div', 'react-picker');
-      REACTION_EMOJIS.forEach(function(emoji){
-        var b = el('button', '', emoji);
-        b.type = 'button';
-        b.setAttribute('aria-label', at('react') + ' ' + emoji);
-        b.addEventListener('click', function(ev){
-          ev.stopPropagation();
-          picker.remove();
-          toggleReaction(item, emoji);
-        });
-        picker.appendChild(b);
-      });
-      row.appendChild(picker);
-      setTimeout(function(){
-        document.addEventListener('click', function closePicker(){
-          picker.remove();
-          document.removeEventListener('click', closePicker);
-        });
-      }, 0);
+      openReactionPicker(item, bubbleWrap);
     });
-    row.appendChild(btn);
-    return row;
+    return btn;
+  }
+  function openReactionPicker(item, bubbleWrap){
+    var old = bubbleWrap.querySelector('.react-picker');
+    if (old){ old.remove(); return; }
+    document.querySelectorAll('.react-picker').forEach(function(n){
+      n.remove();
+    });
+    var picker = el('div', 'react-picker');
+    REACTION_EMOJIS.forEach(function(emoji){
+      var b = el('button', '', emoji);
+      b.type = 'button';
+      b.setAttribute('aria-label', at('react') + ' ' + emoji);
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        picker.remove();
+        toggleReaction(item, emoji);
+      });
+      picker.appendChild(b);
+    });
+    bubbleWrap.appendChild(picker);
+    setTimeout(function(){
+      document.addEventListener('click', function closePicker(){
+        picker.remove();
+        document.removeEventListener('click', closePicker);
+      });
+    }, 0);
   }
   function chatBubble(item, opts){
     opts = opts || {};
@@ -4523,6 +4795,7 @@ function startSite(){
       }
       wrap.appendChild(slot);
     }
+    var bubbleWrap = el('div', 'chat-bubble-wrap');
     var bubble = el('div', 'chat-bubble');
     if (!item.own && item.name && opts.showName){
       var chatName = el('div', 'chat-name',
@@ -4575,33 +4848,57 @@ function startSite(){
       });
       bubble.appendChild(imgBtn);
     }
+    bubbleWrap.appendChild(bubble);
+    if (item.id && currentUser){
+      var chips = reactionChipsNode(item);
+      if (chips){
+        wrap.classList.add('has-reactions');
+        bubbleWrap.appendChild(chips);
+      }
+      bubbleWrap.appendChild(reactButtonNode(item, bubbleWrap));
+    }
+    var meta = null;
     if (opts.groupEnd){
-      var time = el('div', 'chat-time');
-      time.appendChild(el('span', '', fmtClock(item.at)));
+      meta = el('span', 'chat-meta', fmtClock(item.at));
       if (item.status){
-        time.appendChild(el('span', 'chat-ticks', item.status.ticks));
-        time.appendChild(el('span', '', item.status.label));
+        meta.appendChild(el('span', 'chat-ticks',
+          item.status.ticks));
+        meta.title = item.status.label;
       }
-      bubble.appendChild(time);
     }
-    if (item.id && currentUser)
-      bubble.appendChild(reactionRowNode(item));
-    wrap.appendChild(bubble);
-    if (item.own && opts.groupEnd){
-      var ownSlot = el('span', 'chat-avatar-slot');
-      if (item.name === 'Morsalin Sihab' && !item.avatarUrl){
-        var ownAv = document.createElement('img');
-        ownAv.className = 'chat-avatar';
-        ownAv.src = morsalinPhoto();
-        ownAv.alt = '';
-        ownAv.loading = 'lazy';
-        ownSlot.appendChild(ownAv);
-      } else {
-        ownSlot.appendChild(userAvatar(item.name, item.avatarUrl,
-          'chat-avatar', 'chat-avatar chat-avatar-initial'));
-      }
-      wrap.appendChild(ownSlot);
+    if (item.own){
+      if (meta) wrap.appendChild(meta);
+      wrap.appendChild(bubbleWrap);
+    } else {
+      wrap.appendChild(bubbleWrap);
+      if (meta) wrap.appendChild(meta);
     }
+    /* tap bubble: show time + react; long-press: reactions */
+    var pressTimer = null, longPressed = false;
+    bubble.addEventListener('pointerdown', function(ev){
+      if (ev.target.closest('a,button')) return;
+      longPressed = false;
+      pressTimer = setTimeout(function(){
+        longPressed = true;
+        wrap.classList.add('show-meta');
+        if (item.id && currentUser)
+          openReactionPicker(item, bubbleWrap);
+      }, 480);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(t){
+      bubble.addEventListener(t, function(){
+        if (pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+      });
+    });
+    bubble.addEventListener('click', function(ev){
+      if (ev.target.closest('a,button') || longPressed) return;
+      document.querySelectorAll('.chat-row.show-meta')
+        .forEach(function(r){ if (r !== wrap) r.classList.remove('show-meta'); });
+      wrap.classList.toggle('show-meta');
+    });
+    bubble.addEventListener('contextmenu', function(ev){
+      ev.preventDefault();
+    });
     return wrap;
   }
   function mergeThread(messages, replies, ownIsSender){
