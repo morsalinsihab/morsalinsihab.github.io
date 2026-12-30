@@ -423,6 +423,7 @@
 
   /* ——— newsletter ——— */
   .newsletter{margin-top:64px}
+  .newsletter[hidden]{display:none}
   .newsletter-box{
     background:var(--band);border:1px solid var(--line);border-radius:18px;
     padding:34px 30px;text-align:center;
@@ -1510,7 +1511,7 @@
 
   <!-- updates: login/account + push notification (email subscribe
        box removed 2026-12-30 at his request; subscribers data kept) -->
-  <section class="wrap newsletter" aria-label="নতুন লেখার আপডেট পেতে লগইন করুন" data-i18n-aria="newsletterTitle">
+  <section class="wrap newsletter" id="updatesSection" hidden aria-label="নতুন লেখার আপডেট পেতে লগইন করুন" data-i18n-aria="newsletterTitle">
     <div class="newsletter-box" id="updatesBox"></div>
   </section>
 </main>
@@ -5624,6 +5625,7 @@ function startSite(){
     if (typeof enablePush === 'function' && pushSupported() &&
         Notification.permission !== 'denied'){
       enablePush().then(function(){
+        if (typeof renderUpdatesBox === 'function') renderUpdatesBox();
         showToast(at('pushSaved'));
       }).catch(function(){ /* panel explains next time */ });
     }
@@ -9178,7 +9180,11 @@ function startSite(){
         });
       });
     }).then(function(sub){
-      return savePushSubscription(sub).then(function(){ return sub; });
+      return savePushSubscription(sub).then(function(){
+        pushSubscriptionKnown = true;
+        pushSubscribed = true;
+        return sub;
+      });
     });
   }
   function pushErrorText(err){
@@ -9194,13 +9200,78 @@ function startSite(){
     return at('pushFailed');
   }
   /* Updates box (replaces email subscribe, 2026-12-30): logged out
-     = login/create-account prompt; logged in = push enable/state
-     via the existing pushBox flow. */
+     = login/create-account prompt; logged in but not subscribed =
+     push enable option; logged in AND subscribed = whole section
+     removed (his 23:20 request). Section starts hidden and stays
+     hidden until auth (and, when logged in, subscription) state is
+     known, so a subscribed user never sees it flash on load. */
+  var updatesAuthKnown = false;
+  var pushSubscriptionKnown = false;
+  var pushSubscribed = false;
+  var pushCheckPending = false;
+  var pushCheckSeq = 0;
+  function checkPushSubscription(force){
+    if (pushCheckPending) return;
+    if (!force && pushSubscriptionKnown) return;
+    if (!pushSupported()){
+      pushSubscriptionKnown = true;
+      pushSubscribed = false;
+      return;
+    }
+    pushCheckPending = true;
+    var seq = ++pushCheckSeq;
+    var ready = navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription();
+    });
+    /* If ready resolves after the timeout below, still sync. */
+    ready.then(function(sub){
+      if (seq === pushCheckSeq && pushSubscriptionKnown &&
+          !!sub !== pushSubscribed){
+        pushSubscribed = !!sub;
+        renderUpdatesBox();
+      }
+    }).catch(function(){});
+    var timedOut = new Promise(function(resolve){
+      setTimeout(function(){ resolve(null); }, 3000);
+    });
+    Promise.race([ready, timedOut]).then(function(sub){
+      if (seq !== pushCheckSeq) return;
+      pushCheckPending = false;
+      pushSubscriptionKnown = true;
+      pushSubscribed = !!sub;
+      renderUpdatesBox();
+    }).catch(function(){
+      if (seq !== pushCheckSeq) return;
+      pushCheckPending = false;
+      pushSubscriptionKnown = true;
+      pushSubscribed = false;
+      renderUpdatesBox();
+    });
+  }
   function renderUpdatesBox(){
     var box = document.getElementById('updatesBox');
     if (!box) return;
-    box.textContent = '';
+    var section = document.getElementById('updatesSection') ||
+      box.parentNode;
     var loggedIn = (typeof currentUser !== 'undefined' && !!currentUser);
+    if (!updatesAuthKnown){
+      if (section) section.hidden = true;
+      box.textContent = '';
+      return;
+    }
+    if (loggedIn && pushSupported() && !pushSubscriptionKnown){
+      if (section) section.hidden = true;
+      box.textContent = '';
+      checkPushSubscription(false);
+      return;
+    }
+    if (loggedIn && pushSubscribed){
+      if (section) section.hidden = true;
+      box.textContent = '';
+      return;
+    }
+    if (section) section.hidden = false;
+    box.textContent = '';
     box.appendChild(el('h2', '',
       t(loggedIn ? 'updatesOnTitle' : 'newsletterTitle')));
     box.appendChild(el('p', '',
@@ -9242,6 +9313,8 @@ function startSite(){
       return box;
     }
     function paint(sub){
+      pushSubscriptionKnown = true;
+      pushSubscribed = !!sub;
       btn.textContent = sub ? at('pushDisable') : at('pushEnable');
       note.textContent = sub ? at('pushEnabled')
         : (Notification.permission === 'denied'
@@ -9261,6 +9334,7 @@ function startSite(){
           var endpoint = sub.endpoint;
           return sub.unsubscribe().catch(function(){}).then(function(){
             paint(null);
+            renderUpdatesBox();
             if (sb){
               sb.from('push_subscriptions').delete()
                 .eq('endpoint', endpoint)
@@ -9270,6 +9344,7 @@ function startSite(){
         }
         return enablePush().then(function(newSub){
           paint(newSub);
+          renderUpdatesBox();
           showToast(at('pushSaved'));
         });
       }).catch(function(err){
@@ -9435,7 +9510,9 @@ function startSite(){
   }
   /* ——— session ——— */
   function refreshSession(user){
+    updatesAuthKnown = true;
     currentUser = user || null;
+    checkPushSubscription(true);
     currentProfile = null;
     if (!currentUser) adminView = false;
     myBookmarks = {};
@@ -9476,11 +9553,11 @@ function startSite(){
     renderAuthBar();
     loadCategories();
     loadDbPosts();
-    if (!sb) return;
+    if (!sb){ refreshSession(null); return; }
     sb.auth.getSession().then(function(res){
       refreshSession(res.data && res.data.session
         ? res.data.session.user : null);
-    });
+    }).catch(function(){ refreshSession(null); });
     sb.auth.onAuthStateChange(function(event, session){
       if (event === 'PASSWORD_RECOVERY'){
         refreshSession(session ? session.user : null);
