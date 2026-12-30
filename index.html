@@ -57,17 +57,19 @@
     --band:#03101f;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Hind Siliguri",system-ui,sans-serif;
     font-size:17.5px; line-height:1.8;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;max-width:100%;
   }
+  img,video,iframe,svg{max-width:100%}
   h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.35}
   a{color:var(--ink)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
   button{font-family:inherit;cursor:pointer}
   .view[hidden]{display:none}
   :focus-visible{outline:2px solid var(--soft-ink);outline-offset:2px;border-radius:4px}
@@ -89,8 +91,8 @@
     color:var(--header-ink);
     border-bottom:1px solid var(--header-bg);
   }
-  .top-in{display:flex;align-items:center;gap:14px;min-height:60px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--header-ink);flex:none;padding:8px 0}
+  .top-in{display:flex;align-items:center;gap:10px 14px;min-height:60px;flex-wrap:wrap;max-width:760px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--header-ink);flex:0 1 auto;min-width:0;padding:8px 0}
   .brand .mono{
     width:36px;height:36px;border-radius:50%;flex:none;
     border:1.5px solid rgba(143,193,242,.75);
@@ -99,7 +101,7 @@
     background:rgba(143,193,242,.14);
   }
   .brand b{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:700;white-space:nowrap}
-  nav.main{display:flex;gap:2px;margin-inline-start:auto}
+  nav.main{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap;min-width:0}
   nav.main a{
     color:var(--header-muted);text-decoration:none;font-size:15.5px;font-weight:500;
     padding:10px 11px;white-space:nowrap;border-bottom:2px solid transparent;
@@ -320,7 +322,7 @@
     display:inline-block;background:var(--soft);color:var(--ink);
     padding:6px 20px;border-radius:999px;font-size:22px;
   }
-  .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:4px}
+  .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px;margin-top:4px}
   .work-grid:empty{min-height:130px;border:1.5px dashed var(--soft-line);border-radius:16px}
   .work-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
   .work-card .tag{font-size:13.5px;font-weight:700;color:var(--soft-ink)}
@@ -437,7 +439,7 @@
   /* back to top */
   #toTop{
     position:fixed;inset-inline-end:18px;z-index:80;
-    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     width:46px;height:46px;border-radius:50%;
     border:1px solid var(--soft-line);background:var(--surface);color:var(--soft-ink);
     font-size:19px;box-shadow:0 6px 20px rgba(2,12,30,.18);
@@ -525,13 +527,13 @@
     #toTop,#progress{transition:none}
   }
   /* ——— login / comments / message / admin ——— */
-  .auth-bar{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap}
-  .auth-btn{border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);color:#cfe5fc;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;line-height:1.5}
+  .auth-bar{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end}
+  .auth-btn{border:1px solid rgba(143,193,242,.55);background:rgba(143,193,242,.12);color:#cfe5fc;border-radius:999px;padding:4px 12px;min-height:32px;font-size:13px;font-weight:600;line-height:1.5;max-width:100%;white-space:normal;text-align:center}
   .auth-btn:hover{color:#fff;background:rgba(143,193,242,.22)}
   .auth-name{color:#fff;font-size:13.5px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(1,8,19,.62);display:grid;place-items:center;padding:18px}
   .modal-overlay[hidden]{display:none}
-  .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(2,12,30,.35)}
+  .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:100%;max-width:min(460px,calc(100vw - 36px));max-height:92vh;overflow:auto;padding:26px 26px 22px;box-shadow:0 18px 50px rgba(2,12,30,.35)}
   .modal h2{font-size:23px;margin:0 0 14px}
   .modal .modal-close{float:inline-end;border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:4px}
   .auth-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
@@ -591,7 +593,7 @@
   .chat-empty{color:var(--muted);text-align:center;margin:auto;font-size:15.5px;max-width:340px}
   .chat-composer{margin-top:12px}
   .chat-input-row{display:flex;gap:9px;align-items:flex-end}
-  .chat-input-row textarea{flex:1;min-height:46px;max-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 15px}
+  .chat-input-row textarea{flex:1;min-width:0;min-height:46px;max-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 15px}
   .chat-input-row textarea:focus{outline:none;border-color:var(--soft-ink)}
   .chat-send{flex:none;border:0;border-radius:999px;padding:11px 22px;min-height:46px;font-size:15.5px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
   .chat-send:disabled{opacity:.55;cursor:wait}
@@ -603,8 +605,8 @@
   .convo-item:hover{border-color:var(--soft-line);background:var(--soft)}
   .convo-avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--header-bg);color:#cfe5fc;display:grid;place-items:center;font-weight:700;font-size:17px}
   .convo-main{flex:1;min-width:0}
-  .convo-name{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
-  .convo-preview{color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .convo-name{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+  .convo-preview{display:block;color:var(--muted);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .convo-time{color:var(--muted);font-size:12.5px;flex:none}
   .admin-chat{display:flex;flex-direction:column;height:min(72vh,640px)}
   .admin-chat .chat-thread{flex:1}
@@ -654,7 +656,7 @@
   .google-btn{display:block;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 26px;font-size:16px;font-weight:700;margin:0 0 16px}
   .google-btn:hover{border-color:var(--soft-line);background:var(--soft)}
   .google-btn:disabled{opacity:.55;cursor:wait}
-  @media (max-width:640px){.auth-bar{order:4}.modal{padding:22px 18px}}
+  @media (max-width:640px){.auth-bar{order:5;flex:1 1 100%;width:100%;justify-content:flex-start;padding-bottom:10px}.auth-name{max-width:100%}.auth-btn{flex:0 1 auto}#installBtn{order:6;margin-bottom:10px}.modal{padding:22px 18px}}
 
   /* ——— admin view / bookmarks / polish ——— */
   .admin-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 18px}
@@ -689,11 +691,11 @@
   .reply-box{margin-top:10px}
   .cat-wrap{display:inline-flex;align-items:center;gap:5px}
   .cat-wrap .mini-btn{min-height:34px;padding:2px 11px;font-size:13px}
-  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
   .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
   .stat-card b{display:block;font-size:27px;color:var(--soft-ink)}
   .stat-card span{color:var(--muted);font-size:14px;font-weight:600}
-  .toast{position:fixed;inset-inline:0;bottom:26px;z-index:200;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+  .toast{position:fixed;inset-inline:0;bottom:96px;z-index:200;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
   .toast[hidden]{display:none}
   .toast span{background:var(--header-bg);color:#fff;border:1px solid var(--soft-line);border-radius:999px;padding:11px 24px;font-size:15.5px;font-weight:600;box-shadow:0 12px 34px rgba(2,12,30,.35);text-align:center}
   .saved-item{padding:13px 0;border-bottom:1px solid var(--line)}
@@ -705,6 +707,102 @@
     .mini-btn,.ghost-btn,.share-btn,.like-btn{min-height:44px}
     .comment-actions .mini-btn,.cat-wrap .mini-btn{min-height:38px}
     .about-photo{width:120px;height:120px}
+  }
+
+  /* ——— floating round message button (bottom-right) ——— */
+  .msg-fab{
+    position:fixed;right:18px;z-index:110;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(143,193,242,.8);
+    background:var(--header-bg);color:#cfe5fc;display:grid;place-items:center;
+    box-shadow:0 10px 28px rgba(2,12,30,.38);padding:0;
+  }
+  .msg-fab:hover{color:#fff;background:#06204a}
+  .msg-fab svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .msg-fab-badge{
+    position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;
+    background:#c0392b;color:#fff;border:2px solid var(--bg);border-radius:999px;
+    font-size:12.5px;font-weight:700;line-height:20px;text-align:center;padding:0 6px;
+  }
+  .msg-fab-badge[hidden]{display:none}
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .page{padding:34px 16px 4px}
+    .article-page{padding:28px 16px 8px;max-width:100%}
+    .brand b{font-size:16.5px}
+    .chat-send{padding:11px 15px}
+    .newsletter-box{padding:26px 16px}
+    .hadith-strip{padding:16px 38px 14px 16px}
+    [dir="rtl"] .hadith-strip{padding:16px 16px 14px 38px}
+    .author-card{flex-wrap:wrap}
+    .options button{padding:9px 16px}
+  }
+
+  /* ——— bottom navigation (phone app view) ——— */
+  nav.bottom-nav{display:none}
+  /* ——— Desktop view (>=1024px): wide column, one-row header, 2-col cards ——— */
+  @media (min-width:1024px){
+    :root{--reading:720px}
+    .wrap{max-width:1040px;padding:0 28px}
+    .top-in{max-width:1040px;flex-wrap:nowrap;gap:8px;min-height:64px}
+    .brand{gap:8px}
+    .brand .mono{width:34px;height:34px}
+    .brand b{font-size:16px}
+    nav.main{flex-wrap:nowrap;gap:0}
+    nav.main a{padding:9px 7px;font-size:14px}
+    .icon-btn{width:34px;height:34px}
+    .lang-toggle{padding:3px 8px;font-size:12px}
+    .auth-bar{flex:0 1 auto;justify-content:flex-end;gap:6px}
+    .auth-btn{padding:3px 9px;font-size:12px;min-height:30px}
+    .auth-name{max-width:92px;font-size:12.5px}
+    #installBtn{flex:none}
+    .feed-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-inline-start:0}
+    .feed-list::before,.feed-item::before{display:none}
+    .feed-item{padding:0;min-width:0}
+    .feed-card{height:100%;margin-top:0}
+    .articles{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+    .articles li{min-width:0}
+    .reviews{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+    .reviews li{min-width:0}
+    .work-grid{grid-template-columns:repeat(3,1fr)}
+    .stat-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+    #messageModal{place-items:stretch end;padding:0}
+    #messageModal .modal{width:min(460px,100vw);max-width:460px;height:100dvh;max-height:100dvh;border-radius:0;border-inline-start:1px solid var(--line)}
+  }
+  /* ——— Tablet (769-1023px): single column ——— */
+  @media (min-width:769px) and (max-width:1023px){
+    .wrap{max-width:760px}
+    .feed-list,.articles,.reviews{grid-template-columns:1fr}
+  }
+  /* ——— Phone view (<=768px): app-like, bottom nav ——— */
+  @media (max-width:768px){
+    body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+    nav.main{display:none}
+    .top-in{gap:4px 10px;padding-top:6px}
+    .brand b{font-size:16.5px}
+    .icon-btn{margin-inline-start:auto}
+    .auth-bar{order:5;flex:1 1 100%;width:100%;justify-content:flex-start;padding-bottom:10px}
+    #installBtn{order:6;margin-bottom:10px}
+    .feed-list,.articles,.reviews{grid-template-columns:1fr}
+    .work-grid{grid-template-columns:1fr}
+    nav.bottom-nav{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:100;
+      background:var(--header-bg);border-top:1px solid rgba(143,193,242,.4);
+      padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+      box-shadow:0 -6px 24px rgba(2,12,30,.28);
+    }
+    nav.bottom-nav a{
+      flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;
+      color:var(--header-muted);text-decoration:none;font-size:11.5px;font-weight:600;
+      line-height:1.35;padding:5px 2px;border-radius:12px;text-align:center;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    nav.bottom-nav a .bn-icon{font-size:19px;line-height:1.2}
+    nav.bottom-nav a[aria-current="page"]{color:#ffffff;background:rgba(143,193,242,.2)}
+    .msg-fab{bottom:calc(82px + env(safe-area-inset-bottom,0px));right:16px;width:56px;height:56px}
+    #toTop{bottom:calc(150px + env(safe-area-inset-bottom,0px));inset-inline-end:21px}
+    .toast{bottom:160px}
+    footer{padding-bottom:8px}
   }
 </style>
 </head>
@@ -811,7 +909,7 @@
     <section class="wrap page about">
       <h2 data-i18n="about">পরিচিতি</h2>
       <div class="about-profile">
-        <img class="about-photo" src="https://github.com/morsalinsihab.png" alt="Morsalin Sihab" width="150" height="150" loading="lazy" decoding="async">
+        <img class="about-photo" src="profile.jpg" alt="Morsalin Sihab" width="150" height="150" loading="lazy" decoding="async">
         <p class="about-bio" data-at="bio">মোরসালিন সিহাব — পদার্থবিজ্ঞানের ছাত্র, জ্ঞানের অন্বেষী।</p>
       </div>
     </section>
@@ -917,6 +1015,14 @@
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="প্রধান নেভিগেশন" data-i18n-aria="mainNav">
+  <a href="#feed" data-nav="feed"><span class="bn-icon" aria-hidden="true">📰</span><span data-i18n="feed">ফিড</span></a>
+  <a href="#writing" data-nav="writing"><span class="bn-icon" aria-hidden="true">📚</span><span data-i18n="writing">লেখাসমূহ</span></a>
+  <a href="#work" data-nav="work"><span class="bn-icon" aria-hidden="true">💼</span><span data-i18n="work">কাজ</span></a>
+  <a href="#reviews" data-nav="reviews"><span class="bn-icon" aria-hidden="true">⭐</span><span data-i18n="reviews">বুক রিভিউ</span></a>
+  <a href="#about" data-nav="about"><span class="bn-icon" aria-hidden="true">👤</span><span data-i18n="about">পরিচিতি</span></a>
+</nav>
+<button type="button" class="msg-fab" id="msgFab" aria-label="Message Morsalin Sihab" title="Message Morsalin Sihab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span class="msg-fab-badge" id="msgFabBadge" aria-hidden="true" hidden></span></button>
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span></div>
 <button type="button" id="toTop" aria-label="উপরে যান" data-i18n-aria="backToTop">↑</button>
 
@@ -2146,7 +2252,7 @@
     article: document.getElementById('view-article'),
     admin: document.getElementById('view-admin')
   };
-  var navLinks = document.querySelectorAll('nav.main a');
+  var navLinks = document.querySelectorAll('nav.main a, nav.bottom-nav a');
   var progress = document.getElementById('progress');
 
   function route(scroll){
@@ -2751,6 +2857,30 @@
     document.getElementById('messageModal').hidden = true;
   }
   /* ——— header auth bar ——— */
+  /* floating round message button: normal user -> own chat thread;
+     admin (read_messages) -> conversation list first, then reply */
+  function renderMsgFab(){
+    var badge = document.getElementById('msgFabBadge');
+    if (!badge) return;
+    var n = 0;
+    if (currentUser)
+      n = hasPerm('read_messages') ? unreadAdminCount : unreadReplyCount;
+    badge.hidden = !(n > 0);
+    badge.textContent = n > 0 ? formatNumber(n) : '';
+  }
+  function openMessagesFromFab(){
+    if (!currentUser){ openAuth('signin'); return; }
+    if (hasPerm('read_messages')){
+      if (location.hash === '#admin') renderAdmin();
+      else location.hash = '#admin';
+      setTimeout(function(){
+        var inbox = document.getElementById('adminInbox');
+        if (inbox) inbox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return;
+    }
+    openMessage(true);
+  }
   function renderAuthBar(){
     var bar = document.getElementById('authBar');
     if (!bar) return;
@@ -2760,27 +2890,12 @@
       loginBtn.type = 'button';
       loginBtn.addEventListener('click', function(){ openAuth('signin'); });
       bar.appendChild(loginBtn);
+      renderMsgFab();
       return;
     }
     var name = el('span', 'auth-name', displayNameOf(currentUser, currentProfile));
     name.title = currentUser.email || '';
     bar.appendChild(name);
-    var msgBtn = el('button', 'auth-btn', 'Message Morsalin Sihab');
-    msgBtn.type = 'button';
-    msgBtn.addEventListener('click', function(){ openMessage(false); });
-    bar.appendChild(msgBtn);
-    var myBtn = el('button', 'auth-btn');
-    myBtn.type = 'button';
-    myBtn.appendChild(document.createTextNode(at('myMessages')));
-    if (unreadReplyCount > 0){
-      myBtn.appendChild(el('span', 'auth-badge', formatNumber(unreadReplyCount)));
-      myBtn.title = at('newReply') + ': ' + formatNumber(unreadReplyCount);
-      myBtn.setAttribute('aria-label',
-        at('myMessages') + ' (' + at('newReply') + ': ' +
-        formatNumber(unreadReplyCount) + ')');
-    }
-    myBtn.addEventListener('click', function(){ openMessage(true); });
-    bar.appendChild(myBtn);
     var savedBtn = el('button', 'auth-btn', '🔖 ' + at('savedItems'));
     savedBtn.type = 'button';
     savedBtn.addEventListener('click', openSaved);
@@ -2821,6 +2936,7 @@
       if (sb) sb.auth.signOut();
     });
     bar.appendChild(outBtn);
+    renderMsgFab();
   }
 
   /* ——— login panel ——— */
@@ -2938,6 +3054,7 @@
       });
     });
     document.getElementById('messageClose').addEventListener('click', closeMessage);
+    document.getElementById('msgFab').addEventListener('click', openMessagesFromFab);
     document.getElementById('chatAttachBtn').addEventListener('click', function(){
       var attach = document.getElementById('chatAttach');
       attach.hidden = !attach.hidden;
@@ -4220,10 +4337,10 @@
       }
       return;
     }
+    if (hasPerm('read_messages')) box.appendChild(inboxSection());
     box.appendChild(dashboardSection());
     if (hasPerm('publish')) box.appendChild(managePostsSection());
     if (hasPerm('publish')) box.appendChild(reportSection());
-    if (hasPerm('read_messages')) box.appendChild(inboxSection());
     if (hasPerm('read_messages')) box.appendChild(subscribersSection());
     if (hasPerm('publish')) box.appendChild(publishSection());
     if (isRoot()) box.appendChild(manageAdminsSection());
@@ -4231,6 +4348,7 @@
   }
   function inboxSection(){
     var sec = adminSection(at('inbox'));
+    sec.id = 'adminInbox';
     var container = el('div', '');
     container.appendChild(el('p', 'admin-empty', at('loading')));
     sec.appendChild(container);
