@@ -1056,6 +1056,23 @@
   .liker-name{display:block;font-weight:700;overflow-wrap:anywhere}
   .liker-time{display:block;color:var(--muted);font-size:13px}
   .likers-btn{flex:none}
+  .video-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  @media (max-width:560px){.video-options{grid-template-columns:1fr}}
+  .video-option{border:1.5px solid var(--soft-line);border-radius:14px;padding:14px;background:var(--band)}
+  .video-option h4{margin:0 0 6px;font-size:15.5px}
+  .video-option p{margin:0 0 10px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .video-guide{color:var(--muted);font-size:14px;line-height:1.65;margin:6px 0 0}
+  .video-preview{width:100%;max-height:320px;border-radius:14px;background:#000;margin-top:12px;display:block}
+  .video-preview[hidden]{display:none}
+  .upload-progress{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:12px}
+  .upload-progress[hidden]{display:none}
+  .upload-progress-bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+  .card-video{margin:-16px -18px 14px}
+  .card-video .embed{margin:0}
+  .card-video .embed-frame{border-radius:0}
+  .post-card .card-video{margin:0 0 14px}
+  .post-card .card-video .embed-frame{border-radius:14px}
+  .embed-fallback{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600}
   .push-box{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
   .email-toggle{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
   .email-toggle input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
@@ -2202,13 +2219,21 @@ function startSite(){
         var video = document.createElement('video');
         video.src = url;
         video.controls = true;
-        video.preload = 'none';
+        video.preload = 'metadata';
         video.playsInline = true;
         if (typeof embed === 'object' && embed.poster) video.poster = embed.poster;
         if (title) video.setAttribute('aria-label', title);
         frame.appendChild(video);
       }
       wrap.appendChild(frame);
+      if (frameSrc && /youtube/.test(frameSrc)){
+        /* কিছু video-র মালিক embed বন্ধ রাখেন — তখন সরাসরি link */
+        var ytLink = el('a', 'embed-fallback', at('watchOnYoutube'));
+        ytLink.href = url;
+        ytLink.target = '_blank';
+        ytLink.rel = 'noopener noreferrer';
+        wrap.appendChild(ytLink);
+      }
       var cap = captionEl(embed, item);
       if (cap) wrap.appendChild(cap);
     } else {
@@ -2504,7 +2529,7 @@ function startSite(){
   function makeCardOpenable(card, entry){
     card.addEventListener('click', function(ev){
       if (ev.target && ev.target.closest &&
-          ev.target.closest('a,button,input,select,textarea,label')) return;
+          ev.target.closest('a,button,input,select,textarea,label,video,iframe')) return;
       var sel = window.getSelection ? window.getSelection() : null;
       if (sel && String(sel).length) return;
       location.hash = readHash(entry);
@@ -2517,6 +2542,16 @@ function startSite(){
   }
 
   /* ——— পোস্ট view: আলাদা nav পেজ, শুধু পোস্ট ——— */
+  function cardVideo(entry){
+    var item = entry.item;
+    if (!item.video || !item.video.url) return null;
+    var node = embedElement({ type:'video', url:item.video.url,
+      poster: coverOf(item) || '' }, item);
+    if (!node) return null;
+    var wrap = el('div', 'card-video');
+    wrap.appendChild(node);
+    return wrap;
+  }
   function renderPosts(){
     var list = document.getElementById('postsList');
     var heading = document.getElementById('postsHeading');
@@ -2536,7 +2571,9 @@ function startSite(){
       var li = document.createElement('li');
       var card = document.createElement('div');
       card.className = 'post-card';
-      var cover = coverLink(entry);
+      var cardVid = cardVideo(entry);
+      var cover = cardVid ? null : coverLink(entry);
+      if (cardVid) card.appendChild(cardVid);
       if (cover) card.appendChild(cover);
       var d = dateEntry(item, entry.sortDate);
       if (d.text){
@@ -2592,7 +2629,9 @@ function startSite(){
       }
       var card = document.createElement('div');
       card.className = 'feed-card';
-      var feedCover = coverLink(entry);
+      var feedVid = cardVideo(entry);
+      var feedCover = feedVid ? null : coverLink(entry);
+      if (feedVid){ card.classList.add('has-cover'); card.appendChild(feedVid); }
       if (feedCover){ card.classList.add('has-cover'); card.appendChild(feedCover); }
       var type = document.createElement('span');
       type.className = 'feed-type';
@@ -2878,8 +2917,9 @@ function startSite(){
     }
 
     appendArticleTools(page, entry);
-    var coverFigure = mediaFigure(coverOf(item), item, entry.title,
-      'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
+    var coverFigure = item.video ? null
+      : mediaFigure(coverOf(item), item, entry.title,
+        'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
     if (coverFigure) page.appendChild(coverFigure);
 
     if (localized(entry.text, item.originalLang)){
@@ -3432,7 +3472,7 @@ function startSite(){
       inbox:'বার্তা',publish:'নতুন লেখা প্রকাশ',manageAdmins:'অ্যাডমিন ক্ষমতা ব্যবস্থাপনা',
       modComments:'মন্তব্য তদারকি',markRead:'পড়া হয়েছে',unread:'নতুন',noMessages:'কোনো বার্তা নেই।',myMessages:'আমার বার্তা',noMyMessages:'আপনি এখনো কোনো বার্তা পাঠাননি।',replyPh:'উত্তর লিখুন…',sendReply:'উত্তর পাঠান',replySent:'উত্তর পাঠানো হয়েছে।',replyEmpty:'উত্তর লিখুন।',newReply:'নতুন উত্তর',installApp:'অ্যাপ ইনস্টল করুন',
       type:'ধরন',category:'বিভাগ',title:'শিরোনাম',excerpt:'সারাংশ',body:'মূল লেখা',
-      coverUrl:'Cover ছবির URL (ঐচ্ছিক)',tags:'ট্যাগ (কমা দিয়ে আলাদা)',author:'লেখক (বুক রিভিউতে)',
+      coverUrl:'Cover ছবির URL (ঐচ্ছিক)',videoF:'Video (ঐচ্ছিক)',videoGuide:'ছোট video হলে সরাসরি upload করুন। বড় video হলে YouTube-এ দিয়ে link বসান—video website-এর ভেতরেই চলবে।',videoUploadTitle:'ছোট video — সরাসরি upload',videoUploadHint:'MP4, WebM বা MOV, সর্বোচ্চ 50MB।',videoPick:'Video বাছুন',videoYtTitle:'বড় video — YouTube link',videoYtHint:'YouTube link বসালে video এই website-এর ভেতরেই চলবে, YouTube-এ যেতে হবে না।',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'Video upload হচ্ছে…',videoUploaded:'Video upload হয়েছে।',videoTooBig:'Video-টা 50MB-এর বেশি। এত বড় video YouTube-এ দিয়ে উপরের YouTube link-এর ঘরে link বসান।',videoBadType:'এই file চলবে না—MP4, WebM বা MOV video বাছুন।',videoUploadFailed:'Video upload হয়নি। আবার চেষ্টা করুন।',videoRemove:'Video সরান',videoWaitUpload:'Video upload শেষ হওয়া পর্যন্ত অপেক্ষা করুন।',watchOnYoutube:'YouTube-এ দেখুন',tags:'ট্যাগ (কমা দিয়ে আলাদা)',author:'লেখক (বুক রিভিউতে)',
       ratingF:'রেটিং (বুক রিভিউতে, ০–৫)',publishBtn:'প্রকাশ করুন',published:'প্রকাশিত হয়েছে!',
       save:'সংরক্ষণ',saved:'সংরক্ষিত হয়েছে।',rootAdmin:'মূল অ্যাডমিন',noAccess:'এই পাতায় প্রবেশের অনুমতি নেই।',
       perm_publish:'লেখা প্রকাশ',perm_moderate_comments:'মন্তব্য তদারকি',
@@ -3452,7 +3492,7 @@ function startSite(){
       inbox:'Inbox',publish:'Publish new writing',manageAdmins:'Manage admin powers',
       modComments:'Moderate comments',markRead:'Mark read',unread:'New',noMessages:'No messages.',myMessages:'My messages',noMyMessages:'You have not sent any messages yet.',replyPh:'Write a reply…',sendReply:'Send reply',replySent:'Reply sent.',replyEmpty:'Please write a reply.',newReply:'New reply',installApp:'Install app',
       type:'Type',category:'Category',title:'Title',excerpt:'Excerpt',body:'Body',
-      coverUrl:'Cover image URL (optional)',tags:'Tags (comma separated)',author:'Author (for book review)',
+      coverUrl:'Cover image URL (optional)',videoF:'Video (optional)',videoGuide:'For a small video, upload it directly. For a big video, put it on YouTube and paste the link — it will play inside this website.',videoUploadTitle:'Small video — direct upload',videoUploadHint:'MP4, WebM or MOV, up to 50MB.',videoPick:'Choose video',videoYtTitle:'Big video — YouTube link',videoYtHint:'With a YouTube link the video plays inside this website, no need to go to YouTube.',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'Uploading video…',videoUploaded:'Video uploaded.',videoTooBig:'This video is over 50MB. Put such a big video on YouTube and paste the link in the YouTube link box.',videoBadType:'This file will not work — choose an MP4, WebM or MOV video.',videoUploadFailed:'Video upload failed. Please try again.',videoRemove:'Remove video',videoWaitUpload:'Please wait for the video upload to finish.',watchOnYoutube:'Watch on YouTube',tags:'Tags (comma separated)',author:'Author (for book review)',
       ratingF:'Rating (for book review, 0–5)',publishBtn:'Publish',published:'Published!',
       save:'Save',saved:'Saved.',rootAdmin:'Main Admin',noAccess:'You do not have access to this page.',
       perm_publish:'Publish writings',perm_moderate_comments:'Moderate comments',
@@ -3472,7 +3512,7 @@ function startSite(){
       inbox:'پیغامات',publish:'نئی تحریر شائع کریں',manageAdmins:'ایڈمن اختیارات کا انتظام',
       modComments:'تبصروں کی نگرانی',markRead:'پڑھا ہوا قرار دیں',unread:'نیا',noMessages:'کوئی پیغام نہیں۔',myMessages:'میرے پیغامات',noMyMessages:'آپ نے ابھی کوئی پیغام نہیں بھیجا۔',replyPh:'جواب لکھیں…',sendReply:'جواب بھیجیں',replySent:'جواب بھیج دیا گیا۔',replyEmpty:'جواب لکھیں۔',newReply:'نیا جواب',installApp:'ایپ انسٹال کریں',
       type:'قسم',category:'زمرہ',title:'عنوان',excerpt:'خلاصہ',body:'اصل تحریر',
-      coverUrl:'سرورق تصویر کا URL (اختیاری)',tags:'ٹیگز (کوما سے الگ)',author:'مصنف (کتاب کے جائزے کے لیے)',
+      coverUrl:'سرورق تصویر کا URL (اختیاری)',videoF:'ویڈیو (اختیاری)',videoGuide:'چھوٹی ویڈیو ہو تو براہ راست اپ لوڈ کریں۔ بڑی ویڈیو ہو تو YouTube پر ڈال کر لنک لگائیں — ویڈیو اسی ویب سائٹ کے اندر چلے گی۔',videoUploadTitle:'چھوٹی ویڈیو — براہ راست اپ لوڈ',videoUploadHint:'MP4، WebM یا MOV، زیادہ سے زیادہ 50MB۔',videoPick:'ویڈیو منتخب کریں',videoYtTitle:'بڑی ویڈیو — YouTube لنک',videoYtHint:'YouTube لنک لگانے سے ویڈیو اسی ویب سائٹ کے اندر چلے گی، YouTube پر جانے کی ضرورت نہیں۔',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'ویڈیو اپ لوڈ ہو رہی ہے…',videoUploaded:'ویڈیو اپ لوڈ ہو گئی۔',videoTooBig:'یہ ویڈیو 50MB سے زیادہ ہے۔ اتنی بڑی ویڈیو YouTube پر ڈال کر اوپر YouTube لنک والے خانے میں لنک لگائیں۔',videoBadType:'یہ فائل نہیں چلے گی — MP4، WebM یا MOV ویڈیو منتخب کریں۔',videoUploadFailed:'ویڈیو اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',videoRemove:'ویڈیو ہٹائیں',videoWaitUpload:'ویڈیو اپ لوڈ مکمل ہونے تک انتظار کریں۔',watchOnYoutube:'YouTube پر دیکھیں',tags:'ٹیگز (کوما سے الگ)',author:'مصنف (کتاب کے جائزے کے لیے)',
       ratingF:'ریٹنگ (کتاب کے جائزے کے لیے، 0–5)',publishBtn:'شائع کریں',published:'شائع ہو گیا!',
       save:'محفوظ کریں',saved:'محفوظ ہو گیا۔',rootAdmin:'مرکزی ایڈمن',noAccess:'اس صفحے تک رسائی کی اجازت نہیں۔',
       perm_publish:'تحریریں شائع کرنا',perm_moderate_comments:'تبصروں کی نگرانی',
@@ -3492,7 +3532,7 @@ function startSite(){
       inbox:'الرسائل',publish:'نشر كتابة جديدة',manageAdmins:'إدارة صلاحيات المشرفين',
       modComments:'الإشراف على التعليقات',markRead:'تحديد كمقروء',unread:'جديد',noMessages:'لا رسائل.',myMessages:'رسائلي',noMyMessages:'لم ترسل أي رسالة بعد.',replyPh:'اكتب ردًا…',sendReply:'أرسل الرد',replySent:'تم إرسال الرد.',replyEmpty:'اكتب ردًا.',newReply:'رد جديد',installApp:'ثبّت التطبيق',
       type:'النوع',category:'الفئة',title:'العنوان',excerpt:'الملخص',body:'النص',
-      coverUrl:'رابط صورة الغلاف (اختياري)',tags:'الوسوم (مفصولة بفواصل)',author:'المؤلف (لمراجعة كتاب)',
+      coverUrl:'رابط صورة الغلاف (اختياري)',videoF:'فيديو (اختياري)',videoGuide:'إن كان الفيديو صغيرًا فارفعه مباشرة. وإن كان كبيرًا فضعه على YouTube والصق الرابط — سيعمل داخل هذا الموقع.',videoUploadTitle:'فيديو صغير — رفع مباشر',videoUploadHint:'MP4 أو WebM أو MOV، حتى 50MB.',videoPick:'اختر فيديو',videoYtTitle:'فيديو كبير — رابط YouTube',videoYtHint:'برابط YouTube يعمل الفيديو داخل هذا الموقع، دون الحاجة للذهاب إلى YouTube.',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'جارٍ رفع الفيديو…',videoUploaded:'تم رفع الفيديو.',videoTooBig:'هذا الفيديو أكبر من 50MB. ضع فيديو بهذا الحجم على YouTube والصق الرابط في خانة رابط YouTube.',videoBadType:'هذا الملف لن يعمل — اختر فيديو MP4 أو WebM أو MOV.',videoUploadFailed:'فشل رفع الفيديو. حاول مرة أخرى.',videoRemove:'أزل الفيديو',videoWaitUpload:'انتظر حتى ينتهي رفع الفيديو.',watchOnYoutube:'شاهد على YouTube',tags:'الوسوم (مفصولة بفواصل)',author:'المؤلف (لمراجعة كتاب)',
       ratingF:'التقييم (لمراجعة كتاب، 0–5)',publishBtn:'انشر',published:'تم النشر!',
       save:'احفظ',saved:'تم الحفظ.',rootAdmin:'المشرف الرئيسي',noAccess:'ليس لديك صلاحية لهذه الصفحة.',
       perm_publish:'نشر الكتابات',perm_moderate_comments:'الإشراف على التعليقات',
@@ -8349,6 +8389,156 @@ function startSite(){
     coverRow.appendChild(coverPick);
     coverField.appendChild(coverRow);
     form.appendChild(coverField);
+    /* Video: ছোট হলে সরাসরি upload (50MB), বড় হলে YouTube link —
+       দুটো option পাশাপাশি, শেষে যেটা বাছা হবে সেটাই থাকবে। */
+    var rowTags = row ? row.tags : null;
+    var oldVideo = (rowTags && typeof rowTags === 'object' &&
+      !Array.isArray(rowTags) && rowTags.video &&
+      typeof rowTags.video === 'object') ? rowTags.video : null;
+    var uploadedVideoUrl = (oldVideo && oldVideo.type !== 'youtube' &&
+      safeHttpUrl(oldVideo.url)) ? String(oldVideo.url) : '';
+    var videoUploading = false;
+    var videoField = el('div', 'field');
+    videoField.appendChild(el('span', '', at('videoF')));
+    videoField.appendChild(el('p', 'video-guide', at('videoGuide')));
+    var videoOptions = el('div', 'video-options');
+    var uploadOpt = el('div', 'video-option');
+    uploadOpt.appendChild(el('h4', '', at('videoUploadTitle')));
+    uploadOpt.appendChild(el('p', '', at('videoUploadHint')));
+    var videoPick = el('label', 'about-photo-pick');
+    var videoFile = document.createElement('input');
+    videoFile.type = 'file';
+    videoFile.accept = 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov';
+    videoPick.appendChild(videoFile);
+    videoPick.appendChild(document.createTextNode(at('videoPick')));
+    uploadOpt.appendChild(videoPick);
+    videoOptions.appendChild(uploadOpt);
+    var ytOpt = el('div', 'video-option');
+    ytOpt.appendChild(el('h4', '', at('videoYtTitle')));
+    ytOpt.appendChild(el('p', '', at('videoYtHint')));
+    var ytIn = textInput('url');
+    ytIn.placeholder = at('videoYtPlaceholder');
+    ytIn.setAttribute('aria-label', at('videoYtTitle'));
+    if (oldVideo && oldVideo.type === 'youtube' && oldVideo.url)
+      ytIn.value = String(oldVideo.url);
+    ytOpt.appendChild(ytIn);
+    videoOptions.appendChild(ytOpt);
+    videoField.appendChild(videoOptions);
+    var progressBox = el('div', 'upload-progress');
+    progressBox.hidden = true;
+    var progressBar = el('div', 'upload-progress-bar');
+    progressBox.appendChild(progressBar);
+    videoField.appendChild(progressBox);
+    var videoPreview = document.createElement('video');
+    videoPreview.className = 'video-preview';
+    videoPreview.controls = true;
+    videoPreview.playsInline = true;
+    videoPreview.preload = 'metadata';
+    if (uploadedVideoUrl){
+      videoPreview.src = uploadedVideoUrl;
+      if (safeHttpUrl(coverIn.value))
+        videoPreview.poster = coverIn.value;
+    } else videoPreview.hidden = true;
+    videoField.appendChild(videoPreview);
+    var videoRemoveBtn = el('button', 'mini-btn', at('videoRemove'));
+    videoRemoveBtn.type = 'button';
+    videoRemoveBtn.hidden = !(uploadedVideoUrl || ytIn.value);
+    videoField.appendChild(videoRemoveBtn);
+    form.appendChild(videoField);
+    function paintVideoState(){
+      videoRemoveBtn.hidden = !(uploadedVideoUrl || ytIn.value.trim());
+      if (uploadedVideoUrl){
+        if (videoPreview.getAttribute('src') !== uploadedVideoUrl)
+          videoPreview.src = uploadedVideoUrl;
+        videoPreview.hidden = false;
+      } else {
+        videoPreview.removeAttribute('src');
+        videoPreview.hidden = true;
+      }
+    }
+    videoRemoveBtn.addEventListener('click', function(){
+      uploadedVideoUrl = '';
+      ytIn.value = '';
+      paintVideoState();
+      ytIn.dispatchEvent(new Event('input', { bubbles:true }));
+    });
+    ytIn.addEventListener('input', function(){
+      if (ytIn.value.trim() && uploadedVideoUrl){
+        uploadedVideoUrl = '';
+      }
+      paintVideoState();
+    });
+    videoFile.addEventListener('change', function(){
+      var file = videoFile.files && videoFile.files[0];
+      videoFile.value = '';
+      if (!file) return;
+      var ext = (file.name.split('.').pop() || '').toLowerCase();
+      var okType = ['video/mp4','video/webm','video/quicktime']
+        .indexOf(file.type) !== -1 ||
+        ['mp4','webm','mov'].indexOf(ext) !== -1;
+      if (!okType){ formNote(at('videoBadType'), true); return; }
+      if (file.size > 50 * 1024 * 1024){
+        formNote(at('videoTooBig'), true); return;
+      }
+      if (!sb || !currentUser){
+        formNote(at('videoUploadFailed'), true); return;
+      }
+      videoUploading = true;
+      btn.disabled = true;
+      progressBox.hidden = false;
+      progressBar.style.width = '0%';
+      formNote(at('uploadingVideo') + ' 0%');
+      var path = currentUser.id + '/post-video-' + Date.now() + '-' +
+        Math.random().toString(36).slice(2, 8) + '.' + ext;
+      sb.auth.getSession().then(function(res){
+        var token = res && res.data && res.data.session
+          ? res.data.session.access_token : '';
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', SUPABASE_URL +
+          '/storage/v1/object/post-videos/' +
+          path.split('/').map(encodeURIComponent).join('/'));
+        xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+        xhr.setRequestHeader('apikey', SUPABASE_KEY);
+        xhr.setRequestHeader('x-upsert', 'false');
+        xhr.setRequestHeader('Content-Type',
+          file.type || ('video/' + (ext === 'mov' ? 'quicktime' : ext)));
+        xhr.upload.addEventListener('progress', function(ev){
+          if (!ev.lengthComputable) return;
+          var pct = Math.round(ev.loaded / ev.total * 100);
+          progressBar.style.width = pct + '%';
+          formNote(at('uploadingVideo') + ' ' + pct + '%');
+        });
+        xhr.addEventListener('load', function(){
+          videoUploading = false;
+          btn.disabled = false;
+          progressBox.hidden = true;
+          if (xhr.status >= 200 && xhr.status < 300){
+            uploadedVideoUrl = SUPABASE_URL +
+              '/storage/v1/object/public/post-videos/' + path;
+            ytIn.value = '';
+            if (safeHttpUrl(coverIn.value))
+              videoPreview.poster = coverIn.value;
+            paintVideoState();
+            formNote(at('videoUploaded'));
+            ytIn.dispatchEvent(new Event('input', { bubbles:true }));
+          } else {
+            formNote(at('videoUploadFailed'), true);
+          }
+        });
+        xhr.addEventListener('error', function(){
+          videoUploading = false;
+          btn.disabled = false;
+          progressBox.hidden = true;
+          formNote(at('videoUploadFailed'), true);
+        });
+        xhr.send(file);
+      }).catch(function(){
+        videoUploading = false;
+        btn.disabled = false;
+        progressBox.hidden = true;
+        formNote(at('videoUploadFailed'), true);
+      });
+    });
     var tagsIn = textInput();
     var oldTags = row ? row.tags : null;
     var oldList = Array.isArray(oldTags) ? oldTags
@@ -8448,6 +8638,7 @@ function startSite(){
         title: titleIn.value, excerpt: excerptIn.value,
         body: bodyIn.value, cover: coverIn.value,
         tags: tagsIn.value, author: authorIn.value,
+        videoUrl: uploadedVideoUrl, ytUrl: ytIn.value,
         rating: ratingIn.value, status: statusSel.value,
         publishAt: publishAtIn.value, savedAt: Date.now()
       };
@@ -8469,6 +8660,10 @@ function startSite(){
           bodyIn.value = savedDraft.body || '';
           coverIn.value = savedDraft.cover || '';
           tagsIn.value = savedDraft.tags || '';
+          uploadedVideoUrl = safeHttpUrl(savedDraft.videoUrl)
+            ? savedDraft.videoUrl : '';
+          ytIn.value = savedDraft.ytUrl || '';
+          paintVideoState();
           authorIn.value = savedDraft.author || '';
           ratingIn.value = savedDraft.rating || '';
           statusSel.value = savedDraft.status || 'published';
@@ -8511,6 +8706,22 @@ function startSite(){
         msg.hidden = false;
         return;
       }
+      if (videoUploading){
+        msg.textContent = at('videoWaitUpload');
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+        return;
+      }
+      var ytUrl = ytIn.value.trim();
+      if (ytUrl && !embedFrameSrc(ytUrl)){
+        msg.textContent = at('badLink');
+        msg.className = 'form-msg error';
+        msg.hidden = false;
+        return;
+      }
+      var videoData = ytUrl ? { type:'youtube', url:ytUrl }
+        : (uploadedVideoUrl
+          ? { type:'upload', url:uploadedVideoUrl } : null);
       var tags = tagsIn.value.split(',').map(function(s){ return s.trim(); })
         .filter(Boolean);
       var extra = {};
@@ -8527,7 +8738,8 @@ function startSite(){
         cover_url: cover || null,
         tags: { list: tags, author: extra.author || null,
           rating: extra.rating != null ? extra.rating : null,
-          original_lang: extra.original_lang },
+          original_lang: extra.original_lang,
+          video: videoData },
         status: statusSel.value,
         publish_at: publishAtIn.value
           ? new Date(publishAtIn.value).toISOString() : null
@@ -8551,7 +8763,8 @@ function startSite(){
         showToast(row ? at('updated')
           : (statusSel.value === 'draft' ? at('saved') : at('published')));
         clearDraft();
-        if (!row){ form.reset(); coverPreview.hidden = true; }
+        if (!row){ form.reset(); coverPreview.hidden = true;
+          uploadedVideoUrl = ''; ytIn.value = ''; paintVideoState(); }
         loadDbPosts();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
         if (onDone) onDone();
@@ -10219,6 +10432,15 @@ function startSite(){
     };
     var cover = safeHttpUrl(row.cover_url);
     if (cover) item.cover = cover;
+    var videoRaw = (tagsRaw && typeof tagsRaw === 'object' &&
+      !Array.isArray(tagsRaw)) ? tagsRaw.video : null;
+    if (videoRaw && typeof videoRaw === 'object' &&
+        safeHttpUrl(videoRaw.url)){
+      item.video = { type: videoRaw.type === 'youtube'
+        ? 'youtube' : 'upload', url: String(videoRaw.url) };
+      item.embeds = [{ type:'video', url:item.video.url,
+        poster: cover || '' }];
+    }
     if (row.type === 'review'){
       item.book = titleObj;
       if (author) item.author = { bn: String(author) };
