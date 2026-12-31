@@ -89,7 +89,8 @@
 
   /* subtle section-switch animation */
   @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .view:not([hidden]){animation:viewIn .35s ease both}
+  .view:not([hidden]){animation:viewIn .18s ease both}
+  #view-article:not([hidden]){animation:none}
 
   /* reading progress (article view) */
   #progress{
@@ -833,6 +834,15 @@
   .popular a{color:var(--ink);text-decoration:none;font-weight:600}
   .popular a:hover{color:var(--soft-ink);text-decoration:underline}
   .popular .pop-meta{color:var(--muted);font-size:13.5px}
+  .posts-sec{margin:46px 0 10px}
+  .posts-sec h2{font-size:26px;margin:0 0 16px}
+  .posts-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .post-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;cursor:pointer}
+  .post-card h3{margin:0 0 6px;font-size:20px;line-height:1.45}
+  .post-card h3 a{text-decoration:none;color:var(--ink)}
+  .post-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .post-card .post-meta{font-size:13.5px;margin:0 0 6px}
+  .feed-card,.article-row,.review-row,.work-card{cursor:pointer}
   .about-profile{text-align:center;padding:14px 0 6px}
   .about-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--soft-line);display:block;margin:0 auto 18px;background:var(--soft)}
   .about-photo-edit{display:flex;align-items:center;gap:16px;margin:4px 0 10px;flex-wrap:wrap}
@@ -1398,7 +1408,7 @@
     </a>
     <nav class="main" aria-label="প্রধান নেভিগেশন" data-i18n-aria="mainNav">
       <a href="#feed" data-nav="feed"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8.5" x2="17" y2="8.5"/><line x1="7" y1="12.5" x2="17" y2="12.5"/><line x1="7" y1="16.5" x2="12.5" y2="16.5"/></svg><span data-i18n="feed">ফিড</span></a>
-      <a href="#writing" data-nav="writing"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7 4.2 4 4.2v14.6c3 0 6 .5 8 2 2-1.5 5-2 8-2V4.2c-3 0-6 .5-8 2z"/><line x1="12" y1="6.2" x2="12" y2="20.8"/></svg><span data-i18n="writing">লেখাসমূহ</span></a>
+      <a href="#writing" data-nav="writing"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7 4.2 4 4.2v14.6c3 0 6 .5 8 2 2-1.5 5-2 8-2V4.2c-3 0-6 .5-8 2z"/><line x1="12" y1="6.2" x2="12" y2="20.8"/></svg><span data-i18n="writing">লিখালিখি</span></a>
       <a href="#work" data-nav="work"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg><span data-i18n="work">কাজ</span></a>
       <a href="#reviews" data-nav="reviews"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h13.5V20H5z"/><path d="M5 17.5h13.5"/><path fill="currentColor" stroke="none" d="M11.75 7.2l1.05 2.15 2.35.35-1.7 1.65.4 2.35-2.1-1.1-2.1 1.1.4-2.35-1.7-1.65 2.35-.35z"/></svg><span data-i18n="reviews">বুক রিভিউ</span></a>
       <a href="#about" data-nav="about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg><span data-i18n="about">পরিচিতি</span></a>
@@ -1454,6 +1464,10 @@
         <div class="admin-bar" id="feedAdminBar"></div>
         <section class="popular" id="popularSec" hidden></section>
         <ol class="feed-list" id="feedList"></ol>
+        <section class="posts-sec" id="postsSec">
+          <h2 id="postsHeading">পোস্ট</h2>
+          <ol class="posts-list" id="postsList"></ol>
+        </section>
       </div>
     </section>
   </div>
@@ -1461,9 +1475,9 @@
   <!-- লেখাসমূহ -->
   <div class="view" id="view-writing" hidden>
     <section class="wrap page writing-sec">
-      <h2 data-i18n="writing">লেখাসমূহ</h2>
+      <h2 data-i18n="writing">লিখালিখি</h2>
       <div class="admin-bar" id="writingAdminBar"></div>
-      <div class="options" id="catOptions" role="group" aria-label="লেখার বিভাগ" data-i18n-aria="categories"></div>
+      <div class="options" id="catOptions" role="group" aria-label="লিখালিখির বিভাগ" data-i18n-aria="categories"></div>
       <div class="tag-cloud" id="tagCloud"></div>
       <div class="detail" id="detail">
         <h3><span data-i18n="details">বিস্তারিত</span><span class="cat" id="detailCat"></span></h3>
@@ -1612,7 +1626,7 @@
     <div class="foot-top">
       <nav class="foot" aria-label="ফুটার নেভিগেশন" data-i18n-aria="footerNav">
         <a href="#feed" data-i18n="feed">ফিড</a>
-        <a href="#writing" data-i18n="writing">লেখাসমূহ</a>
+        <a href="#writing" data-i18n="writing">লিখালিখি</a>
         <a href="#work" data-i18n="work">কাজ</a>
         <a href="#reviews" data-i18n="reviews">বুক রিভিউ</a>
         <a href="#about" data-i18n="about">পরিচিতি</a>
@@ -1625,7 +1639,7 @@
 
 <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন" data-i18n-aria="mainNav">
   <a href="#feed" data-nav="feed"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8.5" x2="17" y2="8.5"/><line x1="7" y1="12.5" x2="17" y2="12.5"/><line x1="7" y1="16.5" x2="12.5" y2="16.5"/></svg></span><span data-i18n="feed">ফিড</span></a>
-  <a href="#writing" data-nav="writing"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7 4.2 4 4.2v14.6c3 0 6 .5 8 2 2-1.5 5-2 8-2V4.2c-3 0-6 .5-8 2z"/><line x1="12" y1="6.2" x2="12" y2="20.8"/></svg></span><span data-i18n="writing">লেখাসমূহ</span></a>
+  <a href="#writing" data-nav="writing"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C10 4.7 7 4.2 4 4.2v14.6c3 0 6 .5 8 2 2-1.5 5-2 8-2V4.2c-3 0-6 .5-8 2z"/><line x1="12" y1="6.2" x2="12" y2="20.8"/></svg></span><span data-i18n="writing">লিখালিখি</span></a>
   <a href="#work" data-nav="work"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg></span><span data-i18n="work">কাজ</span></a>
   <a href="#reviews" data-nav="reviews"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h13.5V20H5z"/><path d="M5 17.5h13.5"/><path fill="currentColor" stroke="none" d="M11.75 7.2l1.05 2.15 2.35.35-1.7 1.65.4 2.35-2.1-1.1-2.1 1.1.4-2.35-1.7-1.65 2.35-.35z"/></svg></span><span data-i18n="reviews">বুক রিভিউ</span></a>
   <a href="#about" data-nav="about"><span class="bn-icon" aria-hidden="true"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/></svg></span><span data-i18n="about">পরিচিতি</span></a>
@@ -1710,11 +1724,11 @@ function startSite(){
   var REVIEWS = [];
 
   var STRINGS = {
-    bn: { feed:'ফিড', writing:'লেখাসমূহ', work:'কাজ', reviews:'বুক রিভিউ', about:'পরিচিতি',
+    bn: { feed:'ফিড', writing:'লিখালিখি', work:'কাজ', reviews:'বুক রিভিউ', about:'পরিচিতি',
       workHeading:'কাজ ও প্রকল্প', details:'বিস্তারিত', post:'পোস্ট', writingOne:'লেখা', rating:'রেটিং',
       catThought:'চিন্তা ও সমাজ', catDeen:'দ্বীন ও দাওয়াহ', catScience:'বিজ্ঞান', catBooks:'বই ও পাঠ',
       tagline:'জ্ঞানের ছাত্র', readMinutes:'{n} মিনিটে পড়ুন',
-      theme:'থিম বদলান', mainNav:'প্রধান নেভিগেশন', categories:'লেখার বিভাগ',
+      theme:'থিম বদলান', mainNav:'প্রধান নেভিগেশন', categories:'লিখালিখির বিভাগ',
       changeLanguage:'ভাষা বদলান', brandAbout:'মোরসালিন সিহাব — পরিচিতি',
       search:'খুঁজুন', searchPlaceholder:'লেখা, বই, কাজ খুঁজুন…',
       searchHint:'শিরোনাম, বিষয় বা ট্যাগ লিখে খুঁজুন।',
@@ -1735,7 +1749,7 @@ function startSite(){
       originalOnlyNote:'এই লেখাটির মূল ভাষা: {lang}। এই ভাষায় অনুবাদ এখনো যোগ হয়নি।',
       seoTitle:'Morsalin Sihab | মোরসালিন সিহাব',
       seoDesc:'মোরসালিন সিহাব — জ্ঞানের ছাত্র।' },
-    en: { feed:'Feed', writing:'Writings', work:'Work', reviews:'Book Reviews', about:'About',
+    en: { feed:'Feed', writing:'Writing', work:'Work', reviews:'Book Reviews', about:'About',
       workHeading:'Work & Projects', details:'Details', post:'Post', writingOne:'Writing', rating:'Rating',
       catThought:'Thought & Society', catDeen:'Deen & Dawah', catScience:'Science', catBooks:'Books & Reading',
       tagline:'Student of knowledge', readMinutes:'{n} min read',
@@ -1760,7 +1774,7 @@ function startSite(){
       originalOnlyNote:'Original language: {lang}. A translation in this language has not been added yet.',
       seoTitle:'Morsalin Sihab',
       seoDesc:'Morsalin Sihab — Student of knowledge.' },
-    ur: { feed:'فیڈ', writing:'تحریریں', work:'کام', reviews:'کتابوں کے جائزے', about:'تعارف',
+    ur: { feed:'فیڈ', writing:'لکھنا', work:'کام', reviews:'کتابوں کے جائزے', about:'تعارف',
       workHeading:'کام اور منصوبے', details:'تفصیلات', post:'پوسٹ', writingOne:'تحریر', rating:'ریٹنگ',
       catThought:'فکر اور معاشرہ', catDeen:'دین اور دعوت', catScience:'سائنس', catBooks:'کتاب اور مطالعہ',
       tagline:'طالبِ علم', readMinutes:'{n} منٹ میں پڑھیں',
@@ -1785,7 +1799,7 @@ function startSite(){
       originalOnlyNote:'اصل زبان: {lang}۔ اس زبان میں ترجمہ ابھی شامل نہیں ہوا۔',
       seoTitle:'مرسلن سحاب',
       seoDesc:'مرسلن سحاب — طالبِ علم۔' },
-    ar: { feed:'المنشورات', writing:'الكتابات', work:'الأعمال', reviews:'مراجعات الكتب', about:'نبذة',
+    ar: { feed:'المنشورات', writing:'الكتابة', work:'الأعمال', reviews:'مراجعات الكتب', about:'نبذة',
       workHeading:'الأعمال والمشاريع', details:'التفاصيل', post:'منشور', writingOne:'كتابة', rating:'التقييم',
       catThought:'الفكر والمجتمع', catDeen:'الدين والدعوة', catScience:'العلم', catBooks:'الكتب والقراءة',
       tagline:'طالب للعلم', readMinutes:'قراءة في {n} دقيقة',
@@ -2432,6 +2446,73 @@ function startSite(){
     a.textContent = moreLabel();
     return a;
   }
+  /* পুরো card-এ tap করলেই post খুলবে (শুধু শিরোনামে নয়);
+     data আগেই memory-তে, তাই সঙ্গে সঙ্গে render হয়।
+     touch/hover-এ comments আগেভাগে warm হয়। */
+  function makeCardOpenable(card, entry){
+    card.addEventListener('click', function(ev){
+      if (ev.target && ev.target.closest &&
+          ev.target.closest('a,button,input,select,textarea,label')) return;
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && String(sel).length) return;
+      location.hash = readHash(entry);
+    });
+    var warm = function(){
+      if (typeof warmComments === 'function') warmComments(entry);
+    };
+    card.addEventListener('touchstart', warm, { passive:true });
+    card.addEventListener('mouseenter', warm);
+  }
+
+  /* ——— পোস্ট section: ফিডের নিচে আলাদা, শুধু পোস্ট ——— */
+  function renderPosts(){
+    var list = document.getElementById('postsList');
+    var heading = document.getElementById('postsHeading');
+    if (!list) return;
+    if (heading) heading.textContent = at('postsOnly');
+    list.textContent = '';
+    var posts = allItems().filter(function(entry){
+      return entry.kind === 'post';
+    }).sort(compareEntries);
+    if (!posts.length){
+      if (!dbLoaded) list.appendChild(skeletonCards(2));
+      else list.appendChild(emptyState(at('emptyPosts'), 'emptyHint'));
+      return;
+    }
+    posts.forEach(function(entry){
+      var item = entry.item;
+      var li = document.createElement('li');
+      var card = document.createElement('div');
+      card.className = 'post-card';
+      var cover = coverLink(entry);
+      if (cover) card.appendChild(cover);
+      var d = dateEntry(item, entry.sortDate);
+      if (d.text){
+        var meta = document.createElement('p');
+        meta.className = 'post-meta';
+        meta.textContent = d.text;
+        meta.setAttribute('lang', d.lang);
+        meta.setAttribute('dir', langDir(d.lang));
+        card.appendChild(meta);
+      }
+      if (localized(entry.title, item.originalLang)){
+        var h = document.createElement('h3');
+        titleLink(entry, h);
+        card.appendChild(h);
+      }
+      if (localized(entry.text, item.originalLang)){
+        var text = document.createElement('p');
+        setLocalizedText(text, entry.text, item.originalLang);
+        card.appendChild(text);
+      }
+      appendStats(card, entry);
+      var sb2 = statusBadge(item); if (sb2) card.appendChild(sb2);
+      appendCardAdmin(card, entry);
+      makeCardOpenable(card, entry);
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+  }
 
   /* ——— ফিড ——— */
   function renderFeed(){
@@ -2443,6 +2524,7 @@ function startSite(){
       if (!dbLoaded) feedList.appendChild(skeletonCards(3));
       else feedList.appendChild(emptyState(at('emptyFeed'), 'emptyFeedHint'));
     }
+    renderPosts();
     feedItems.forEach(function(entry){
       var item = entry.item;
       var li = document.createElement('li');
@@ -2510,6 +2592,7 @@ function startSite(){
       appendStats(card, entry);
       var fb = statusBadge(item); if (fb) card.appendChild(fb);
       appendCardAdmin(card, entry);
+      makeCardOpenable(card, entry);
       li.appendChild(card);
       feedList.appendChild(li);
     });
@@ -2561,6 +2644,7 @@ function startSite(){
       row.appendChild(text);
       var articleCover = coverLink(entry);
       if (articleCover) row.appendChild(articleCover);
+      makeCardOpenable(li, entry);
       li.appendChild(row);
       articleList.appendChild(li);
     });
@@ -2626,6 +2710,7 @@ function startSite(){
       appendStats(card, entry);
       var pb = statusBadge(project); if (pb) card.appendChild(pb);
       appendCardAdmin(card, entry);
+      makeCardOpenable(card, entry);
       workGrid.appendChild(card);
     });
     if (!shownProjects){
@@ -2687,6 +2772,7 @@ function startSite(){
       var rb = statusBadge(review); if (rb) text.appendChild(rb);
       appendCardAdmin(text, entry);
       row.appendChild(text);
+      makeCardOpenable(li, entry);
       li.appendChild(row);
       reviewList.appendChild(li);
     });
@@ -2809,6 +2895,8 @@ function startSite(){
     appendRelated(page, entry);
     appendComments(page, entry);
 
+    var shareUrl = location.origin + location.pathname +
+      '?lang=' + currentLang + readHash(entry);
     var seoTitle = localized(entry.title, item.originalLang);
     document.title = seoTitle + ' | Morsalin Sihab';
     var seoDesc = localized(entry.text, item.originalLang) || t('seoDesc');
@@ -3144,7 +3232,8 @@ function startSite(){
       active = 'article';
       if (postEntry){
         navKey = KIND_SECTION[postEntry.kind];
-        renderArticle(postEntry);
+        try { renderArticle(postEntry); }
+        catch (e) { console.error(e); }
       } else {
         var ap = document.getElementById('articlePage');
         ap.textContent = '';
@@ -3164,7 +3253,8 @@ function startSite(){
       if (entry){
         active = 'article';
         navKey = KIND_SECTION[entry.kind];
-        renderArticle(entry);
+        try { renderArticle(entry); }
+        catch (e) { console.error(e); }
       } else if (dbLoaded || dbLoadFailed){
         active = 'article';
         var ap2 = document.getElementById('articlePage');
@@ -3187,6 +3277,11 @@ function startSite(){
       if (a.getAttribute('data-nav') === navKey) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    if (active !== 'article' && typeof listsStale !== 'undefined' &&
+        listsStale && typeof rerenderLists === 'function'){
+      listsStale = false;
+      rerenderLists();
+    }
     if (active === 'admin' && typeof renderAdmin === 'function') renderAdmin();
     progress.hidden = active !== 'article';
     if (active !== 'article') applySeo();
@@ -3355,7 +3450,7 @@ function startSite(){
     bn:{normalView:'সাধারণ ভিউ',adminView:'অ্যাডমিন ভিউ',add:'যোগ করুন',edit:'এডিট',close:'বন্ধ করুন',
       savedItems:'সংরক্ষিত',saveItem:'সংরক্ষণ করুন',savedItem:'সংরক্ষিত হয়েছে',unsavedItem:'সংরক্ষণ সরানো হয়েছে',
       loginToSave:'সংরক্ষণ করতে আগে লগইন করুন।',noSaved:'এখনো কিছু সংরক্ষণ করেননি। পছন্দের লেখায় “সংরক্ষণ করুন” চাপুন।',
-      popular:'সবচেয়ে বেশি পড়া',listen:'শুনুন',stopListen:'থামান',fontSmaller:'লেখা ছোট করুন',fontLarger:'লেখা বড় করুন',
+      popular:'সবচেয়ে বেশি পড়া',postsOnly:'পোস্ট',emptyPosts:'এখনো কোনো পোস্ট নেই',listen:'শুনুন',stopListen:'থামান',fontSmaller:'লেখা ছোট করুন',fontLarger:'লেখা বড় করুন',
       reply:'উত্তর দিন',draft:'খসড়া',scheduled:'নির্ধারিত',status:'অবস্থা',publishedStatus:'প্রকাশিত',publishAt:'প্রকাশের সময় (ঐচ্ছিক)',
       dashboard:'ড্যাশবোর্ড',totalViews:'মোট পড়া',totalLikes:'মোট পছন্দ',totalComments:'মোট মন্তব্য',
       totalSubscribers:'সাবস্ক্রাইবার',totalPosts:'মোট লেখা',unreadMsgs:'অপঠিত বার্তা',
@@ -3370,7 +3465,7 @@ function startSite(){
     en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
       savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
       loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
-      popular:'Most read',listen:'Listen',stopListen:'Stop',fontSmaller:'Smaller text',fontLarger:'Larger text',
+      popular:'Most read',postsOnly:'Posts',emptyPosts:'No posts yet',listen:'Listen',stopListen:'Stop',fontSmaller:'Smaller text',fontLarger:'Larger text',
       reply:'Reply',draft:'Draft',scheduled:'Scheduled',status:'Status',publishedStatus:'Published',publishAt:'Publish at (optional)',
       dashboard:'Dashboard',totalViews:'Total views',totalLikes:'Total likes',totalComments:'Total comments',
       totalSubscribers:'Subscribers',totalPosts:'Total posts',unreadMsgs:'Unread messages',
@@ -3385,7 +3480,7 @@ function startSite(){
     ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
       savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
       loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
-      popular:'سب سے زیادہ پڑھی گئی',listen:'سنیں',stopListen:'روکیں',fontSmaller:'متن چھوٹا کریں',fontLarger:'متن بڑا کریں',
+      popular:'سب سے زیادہ پڑھی گئی',postsOnly:'پوسٹس',emptyPosts:'ابھی کوئی پوسٹ نہیں',listen:'سنیں',stopListen:'روکیں',fontSmaller:'متن چھوٹا کریں',fontLarger:'متن بڑا کریں',
       reply:'جواب دیں',draft:'مسودہ',scheduled:'مقررہ',status:'حالت',publishedStatus:'شائع شدہ',publishAt:'اشاعت کا وقت (اختیاری)',
       dashboard:'ڈیش بورڈ',totalViews:'کل مشاہدات',totalLikes:'کل پسند',totalComments:'کل تبصرے',
       totalSubscribers:'سبسکرائبرز',totalPosts:'کل تحریریں',unreadMsgs:'ناخواندہ پیغامات',
@@ -3400,7 +3495,7 @@ function startSite(){
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
-      popular:'الأكثر قراءة',listen:'استمع',stopListen:'أوقف',fontSmaller:'نص أصغر',fontLarger:'نص أكبر',
+      popular:'الأكثر قراءة',postsOnly:'المنشورات',emptyPosts:'لا منشورات بعد',listen:'استمع',stopListen:'أوقف',fontSmaller:'نص أصغر',fontLarger:'نص أكبر',
       reply:'رد',draft:'مسودة',scheduled:'مجدول',status:'الحالة',publishedStatus:'منشور',publishAt:'وقت النشر (اختياري)',
       dashboard:'لوحة المعلومات',totalViews:'مجموع المشاهدات',totalLikes:'مجموع الإعجاب',totalComments:'مجموع التعليقات',
       totalSubscribers:'المشتركون',totalPosts:'مجموع المنشورات',unreadMsgs:'رسائل غير مقروءة',
@@ -6449,6 +6544,20 @@ function startSite(){
     }
     return node;
   }
+  var commentsCache = {};
+  var commentsWarming = {};
+  function warmComments(entry){
+    if (!sb || typeof commentPostId !== 'function') return;
+    var postId = commentPostId(entry);
+    if (commentsCache[postId] || commentsWarming[postId]) return;
+    commentsWarming[postId] = true;
+    sb.from('comments').select('*').eq('post_id', postId)
+      .order('created_at', { ascending: false }).limit(500)
+      .then(function(res){
+        delete commentsWarming[postId];
+        if (!res.error && res.data) commentsCache[postId] = res.data;
+      }).catch(function(){ delete commentsWarming[postId]; });
+  }
   function loadComments(list, postId){
     if (!sb){
       list.textContent = '';
@@ -6456,9 +6565,15 @@ function startSite(){
       return;
     }
     var limit = list._commentLimit || 500;
+    var cachedComments = commentsCache[postId];
+    if (cachedComments && !cachedComments.length){
+      list.textContent = '';
+      list.appendChild(el('p', 'comments-empty', at('noComments')));
+    }
     sb.from('comments').select('*').eq('post_id', postId)
       .order('created_at', { ascending: false }).limit(limit)
       .then(function(res){
+        if (!res.error && res.data) commentsCache[postId] = res.data;
         if (res.error || !res.data || !res.data.length){
           list.textContent = '';
           list.appendChild(el('p', 'comments-empty',
@@ -6476,9 +6591,12 @@ function startSite(){
         }
         var comments = res.data.slice().reverse();
         var ids = comments.map(function(c){ return c.id; });
-        return sb.from('comment_likes').select('comment_id,user_id')
-          .in('comment_id', ids).limit(20000)
-          .then(function(likeRes){
+        return Promise.all([
+          sb.from('comment_likes').select('comment_id,user_id')
+            .in('comment_id', ids).limit(20000),
+          fetchPublicProfiles(comments.map(function(c){ return c.user_id; }))
+        ]).then(function(pair){
+            var likeRes = pair[0];
             var likeInfo = {};
             if (!likeRes.error && likeRes.data){
               likeRes.data.forEach(function(row){
@@ -6489,9 +6607,6 @@ function startSite(){
                   likeInfo[row.comment_id].mine = true;
               });
             }
-            return fetchPublicProfiles(comments.map(function(c){
-              return c.user_id;
-            })).then(function(){
             list.textContent = '';
             var byId = {};
             comments.forEach(function(c){ byId[c.id] = c; });
@@ -6525,7 +6640,6 @@ function startSite(){
                 list.appendChild(box);
               }
             });
-            });
           });
       })
       .catch(function(err){
@@ -6539,6 +6653,28 @@ function startSite(){
      likes ও post_views table-এর SQL supabase-schema.sql-এ আছে;
      table তৈরি না থাকলে UI নীরবে ০ দেখায়, কিছু ভাঙে না। */
   var likeCounts = {}, viewCounts = {}, myLikes = {};
+  var listsStale = false;
+  try {
+    var countsCache = JSON.parse(
+      window.localStorage.getItem('ms-counts-cache') || 'null');
+    if (countsCache){
+      likeCounts = countsCache.likes || {};
+      viewCounts = countsCache.views || {};
+    }
+  } catch (e) {}
+  function paintEngagementCounts(){
+    if (!currentArticle) return;
+    var pid = entryPostId(currentArticle);
+    var row = document.querySelector('#articlePage .engagement-row');
+    if (!row) return;
+    var likeBtn = row.querySelector('.ig-btn');
+    if (likeBtn && likeBtn.childNodes.length > 1)
+      likeBtn.childNodes[1].textContent = formatNumber(likeCounts[pid] || 0);
+    var viewsEl = row.querySelector('.ig-views');
+    if (viewsEl && viewsEl.childNodes.length > 1)
+      viewsEl.childNodes[1].textContent =
+        formatNumber(viewCounts[pid] || 0) + ' ' + at('views');
+  }
   var unreadAdminCount = 0;
   function entryPostId(entry){
     return entry.item.dbId ? String(entry.item.dbId)
@@ -6612,13 +6748,18 @@ function startSite(){
         myBookmarks = {};
         bmRes.data.forEach(function(row){ myBookmarks[row.post_id] = true; });
       }
-      rerenderLists();
+      /* counts এলে পুরো article আবার render নয় — পড়া আটকে যায়।
+         শুধু সংখ্যাগুলো জায়গায় বসে; list ফিরে গেলে refresh হবে। */
+      try {
+        window.localStorage.setItem('ms-counts-cache', JSON.stringify({
+          likes: likeCounts, views: viewCounts }));
+      } catch (e) {}
       if (currentArticle &&
           !document.getElementById('view-article').hidden){
-        preserveCommentDraft(function(){
-          var fresh = findEntry(currentArticle.kind, currentArticle.index);
-          if (fresh) renderArticle(fresh);
-        });
+        listsStale = true;
+        paintEngagementCounts();
+      } else {
+        rerenderLists();
       }
     }).catch(function(){ /* table না থাকলে counts ছাড়াই চলবে */ });
   }
@@ -9025,6 +9166,31 @@ function startSite(){
       if (!document.getElementById('view-article').hidden) route(false);
       return;
     }
+    /* cache থাকলে সঙ্গে সঙ্গে দেখাও, network-এ refresh পরে হবে —
+       post খুলতে server-এর জন্য অপেক্ষা নয় */
+    if (!dbLoaded){
+      try {
+        var cachedDb = JSON.parse(
+          window.localStorage.getItem('ms-posts-cache') || 'null');
+        if (cachedDb && Array.isArray(cachedDb.rows) && cachedDb.rows.length){
+          dbLoaded = true;
+          PROFILE_ROW = cachedDb.profile || null;
+          NOW_ROW = cachedDb.now || null;
+          DB_ROWS = cachedDb.rows;
+          var cBuckets = { post: [], article: [], project: [], review: [] };
+          cachedDb.rows.forEach(function(row){
+            if (cBuckets[row.type]) cBuckets[row.type].push(dbPostToItem(row));
+          });
+          Array.prototype.unshift.apply(FEED_POSTS, cBuckets.post);
+          Array.prototype.unshift.apply(ARTICLES, cBuckets.article);
+          Array.prototype.unshift.apply(PROJECTS, cBuckets.project);
+          Array.prototype.unshift.apply(REVIEWS, cBuckets.review);
+          rerenderLists();
+          renderSearch();
+          if (!document.getElementById('view-article').hidden) route(false);
+        }
+      } catch (e) {}
+    }
     /* profile/now আলাদা query: 200+ post হলেও হারাবে না */
     Promise.all([
       sb.from('posts').select('*')
@@ -9047,6 +9213,10 @@ function startSite(){
         PROFILE_ROW = (results[1].data || [])[0] || null;
         NOW_ROW = (results[2].data || [])[0] || null;
         DB_ROWS = res.data;
+        try {
+          window.localStorage.setItem('ms-posts-cache', JSON.stringify({
+            rows: res.data, profile: PROFILE_ROW, now: NOW_ROW }));
+        } catch (e) {}
         [FEED_POSTS, ARTICLES, PROJECTS, REVIEWS].forEach(function(arr){
           for (var i = arr.length - 1; i >= 0; i--){
             if (arr[i]._db) arr.splice(i, 1);
@@ -9065,7 +9235,11 @@ function startSite(){
         fetchCounts();
         refreshNotifications();
         scheduleNextPublish();
-        if (!document.getElementById('view-article').hidden) route(false);
+        /* article খোলা থাকলে আবার render করে পড়া আটকানো নয়;
+           শুধু skeleton/not-found অবস্থায় route করো */
+        if (!document.getElementById('view-article').hidden &&
+            !document.querySelector('#articlePage .article-title'))
+          route(false);
       }).catch(function(err){
         dbLoaded = true; dbLoadFailed = true;
         console.error(err);
