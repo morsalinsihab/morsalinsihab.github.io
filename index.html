@@ -858,6 +858,8 @@
   #aboutAdminBar{justify-content:center;text-align:center}
   .about-admin-hint{flex:1 1 100%;color:var(--muted);font-size:14.5px;margin:2px auto 0;max-width:560px}
   .article-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px}
+  .listen-btn{display:inline-flex;align-items:center;gap:2px}
+  .listen-btn .ui-icon{width:17px;height:17px;vertical-align:0}
   .article-body{font-size:var(--article-font,18.5px)}
   .comment-replies{margin-inline-start:26px;border-inline-start:2px solid var(--line);padding-inline-start:16px}
   .comment-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
@@ -3618,6 +3620,10 @@ function startSite(){
       send: [['path', { d:'M21.9 2.1L10.6 13.4M21.9 2.1l-6.8 19.3-4.5-7.9-7.9-4.5z' }]],
       mic: [['rect', { x:'9', y:'2.5', width:'6', height:'11', rx:'3' }],
             ['path', { d:'M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' }]],
+      volume: [['path', { d:'M4 9.5v5h3.5L12 19V5L7.5 9.5z' }],
+               ['path', { d:'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11' }]],
+      stop: [['rect', { x:'6.5', y:'6.5', width:'11', height:'11', rx:'2',
+                        fill:'currentColor', stroke:'none' }]],
       play: [['path', { d:'M7 4.5l13 7.5-13 7.5z', fill:'currentColor', stroke:'none' }]],
       pause: [['line', { x1:'8', y1:'5', x2:'8', y2:'19' }],
               ['line', { x1:'16', y1:'5', x2:'16', y2:'19' }]],
@@ -8281,12 +8287,48 @@ function startSite(){
     });
     tools.appendChild(larger);
     if (window.speechSynthesis && window.SpeechSynthesisUtterance){
-      var listenBtn = el('button', 'mini-btn', '🔊 ' + at('listen'));
+      /* শুনুন: emoji নয়, SVG icon; কণ্ঠ পুরুষের (masculine) —
+         ভাষা মিলিয়ে male voice বাছা হয়, না পেলে pitch কমিয়ে দেওয়া হয় */
+      var listenBtn = el('button', 'mini-btn listen-btn');
       listenBtn.type = 'button';
+      function paintListen(){
+        listenBtn.textContent = '';
+        listenBtn.appendChild(svgIcon(speaking ? 'stop' : 'volume'));
+        listenBtn.appendChild(document.createTextNode(
+          speaking ? at('stopListen') : at('listen')));
+        listenBtn.setAttribute('aria-label',
+          speaking ? at('stopListen') : at('listen'));
+        listenBtn.setAttribute('aria-pressed', speaking ? 'true' : 'false');
+      }
+      paintListen();
+      try { window.speechSynthesis.getVoices(); } catch (e) {}
+      if (window.speechSynthesis.addEventListener)
+        window.speechSynthesis.addEventListener('voiceschanged',
+          function(){ try { window.speechSynthesis.getVoices(); } catch (e) {} });
+      function pickMaleVoice(langPrefix){
+        var voices = [];
+        try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+        var sameLang = voices.filter(function(v){
+          return v.lang && v.lang.toLowerCase().indexOf(langPrefix) === 0;
+        });
+        if (!sameLang.length) return null;
+        var maleNames = /(^|[\s\-_(])(male|man|david|daniel|alex|fred|george|james|ryan|christopher|eric|guy|brian|matthew|justin|joey|arthur|oliver|thomas|william|henry|pradeep|hemant|ravi|madhur|arjun|kabir|salman|asad|majed|tarik|hamed|naayf|shakir|omar|yusuf|ahmed|mohammed|khalid)([\s\-_)]|$)/i;
+        var femaleNames = /(female|woman|zira|samantha|karen|moira|fiona|veena|lekha|priya|heera|kalyaani|aisha|salma|zeina|amina|fatima|maryam|layla|sara|emma|joanna|ivy|kendra|kimberly|salli|amy|nicole|tessa|allison|ava|susan|catherine|serena|kate|stephanie)/i;
+        function score(v){
+          var n = v.name || '', sc = 0;
+          if (maleNames.test(n)) sc += 10;
+          if (femaleNames.test(n)) sc -= 10;
+          if (/google/i.test(n)) sc += 1;
+          if (v.localService) sc += 1;
+          return sc;
+        }
+        sameLang.sort(function(a, b){ return score(b) - score(a); });
+        return score(sameLang[0]) < 0 ? null : sameLang[0];
+      }
       listenBtn.addEventListener('click', function(){
         if (speaking){
           stopSpeaking();
-          listenBtn.textContent = '🔊 ' + at('listen');
+          paintListen();
           return;
         }
         function inCurrentLang(value){
@@ -8298,18 +8340,42 @@ function startSite(){
         var bodyText = inCurrentLang(item.body);
         var text = [inCurrentLang(entry.title),
           bodyText ? '' : inCurrentLang(entry.text), bodyText]
-          .filter(Boolean).join('. ');
+          .filter(Boolean).join('. ')
+          .replace(/[*#_`>]/g, ' ');
         if (!text){ showToast(at('genericError')); return; }
         stopSpeaking();
-        var utter = new window.SpeechSynthesisUtterance(text);
-        utter.lang = { bn:'bn-BD', en:'en-GB', ar:'ar-EG', ur:'ur-PK' }[currentLang];
-        utter.onend = utter.onerror = function(){
-          speaking = false;
-          listenBtn.textContent = '🔊 ' + at('listen');
-        };
+        var lang = { bn:'bn-BD', en:'en-GB', ar:'ar-EG', ur:'ur-PK' }[currentLang];
+        var voice = pickMaleVoice(lang.slice(0, 2));
+        /* লম্বা লেখা বাক্য ধরে ভাগ করে বলা হয়, নইলে মাঝপথে থেমে যায় */
+        var chunks = text.match(/[^।.!?؟\n]+[।.!?؟]?/g) || [text];
+        var queue = [], buf = '';
+        chunks.forEach(function(c){
+          if ((buf + c).length > 220 && buf){ queue.push(buf); buf = c; }
+          else buf += c;
+        });
+        if (buf.trim()) queue.push(buf);
         speaking = true;
-        listenBtn.textContent = '⏹ ' + at('stopListen');
-        window.speechSynthesis.speak(utter);
+        paintListen();
+        var idx = 0;
+        function speakNext(){
+          if (!speaking || idx >= queue.length){
+            speaking = false;
+            paintListen();
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(queue[idx++]);
+          utter.lang = voice ? voice.lang : lang;
+          if (voice) utter.voice = voice;
+          utter.pitch = 0.85;   /* ভারী/পুরুষালি কণ্ঠ */
+          utter.rate = 0.95;
+          utter.onend = speakNext;
+          utter.onerror = function(){
+            speaking = false;
+            paintListen();
+          };
+          window.speechSynthesis.speak(utter);
+        }
+        speakNext();
       });
       tools.appendChild(listenBtn);
     }
@@ -8580,13 +8646,20 @@ function startSite(){
           main.appendChild(el('span', 'convo-name', convo.name || '—'));
           if (convo.bio)
             main.appendChild(el('span', 'convo-bio', convo.bio));
-          var preview = convo.last
-            ? ((convo.last.own ? '↩ ' : '') +
-               (convo.last.body || convo.last.link ||
-                (convo.last.voice ? '🎙 ' + at('voiceMsg')
-                  : convo.last.image ? at('photoMsg') : '')))
-            : '';
-          main.appendChild(el('span', 'convo-preview', preview));
+          var previewEl = el('span', 'convo-preview');
+          if (convo.last){
+            var previewText = convo.last.body || convo.last.link ||
+              (convo.last.image && !convo.last.voice
+                ? at('photoMsg') : '');
+            if (convo.last.own)
+              previewEl.appendChild(document.createTextNode('↩ '));
+            if (!previewText && convo.last.voice){
+              previewEl.appendChild(svgIcon('mic'));
+              previewText = at('voiceMsg');
+            }
+            previewEl.appendChild(document.createTextNode(previewText));
+          }
+          main.appendChild(previewEl);
           item.appendChild(main);
           var side = el('span', 'convo-side');
           if (convo.last)
