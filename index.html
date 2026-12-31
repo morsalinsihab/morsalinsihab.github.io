@@ -2739,7 +2739,6 @@ function startSite(){
       page.appendChild(meta);
     }
 
-    appendEngagement(page, entry);
     appendArticleTools(page, entry);
     var coverFigure = mediaFigure(coverOf(item), item, entry.title,
       'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
@@ -2779,6 +2778,8 @@ function startSite(){
       ext.appendChild(extLink);
       page.appendChild(ext);
     }
+
+    appendEngagement(page, entry);
 
     /* author card: শুধু নাম, কোনো ব্যক্তিগত তথ্য নয় */
     var authorCard = document.createElement('div');
@@ -6642,7 +6643,7 @@ function startSite(){
   }
   function appendEngagement(page, entry){
     var pid = entryPostId(entry);
-    var row = el('div', 'engagement-row is-top');
+    var row = el('div', 'engagement-row');
     var liked = !!myLikes[pid];
     var likeBtn = el('button', 'ig-btn' + (liked ? ' liked' : ''));
     likeBtn.type = 'button';
