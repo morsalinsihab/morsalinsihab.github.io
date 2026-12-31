@@ -1047,6 +1047,15 @@
   .notif-sub{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
   .notif-time{display:block;color:var(--muted);font-size:12.5px}
   .notif-empty{color:var(--muted);text-align:center;padding:22px 8px}
+  .notif-item{display:flex;gap:10px;align-items:flex-start}
+  .notif-avatar{width:38px;height:38px;border-radius:50%;flex:none;display:block;background:var(--soft);border:1.5px solid var(--soft-line)}
+  .notif-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;border:0}
+  .notif-main{flex:1;min-width:0}
+  .liker-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .liker-main{flex:1;min-width:0}
+  .liker-name{display:block;font-weight:700;overflow-wrap:anywhere}
+  .liker-time{display:block;color:var(--muted);font-size:13px}
+  .likers-btn{flex:none}
   .push-box{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
   .email-toggle{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
   .email-toggle input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
@@ -3555,10 +3564,10 @@ function startSite(){
   };
 
   var NEW_STRINGS = {
-    bn:{now:'এখন',nowEdit:'এখন এডিট করুন',nowHint:'অ্যাডমিন ভিউ থেকে এখানে লিখুন এখন কী পড়ছেন/শিখছেন।',nowTitleF:'শিরোনাম (ঐচ্ছিক)',nowBodyF:'এখন কী পড়ছেন / শিখছেন',nowEmpty:'এখনো কিছু লেখা হয়নি।',updatedAt:'হালনাগাদ: {date}',bold:'গাঢ়',heading:'শিরোনাম',quote:'উদ্ধৃতি',list:'তালিকা',numberedList:'সংখ্যা তালিকা',insertImage:'ছবি বসান',imageCaption:'ছবির caption (ঐচ্ছিক)',coverUpload:'Phone থেকে cover ছবি বাছুন',uploadingImage:'ছবি upload হচ্ছে…',imageUploaded:'ছবি বসানো হয়েছে।',draftRestored:'আগের অসমাপ্ত খসড়া ফিরিয়ে আনা হয়েছে।',draftSaved:'খসড়া নিজে থেকে সংরক্ষিত হয়েছে।',clearDraft:'খসড়া মুছুন',copyLink:'Link কপি করুন',linkCopied:'Link কপি হয়েছে',notifications:'বিজ্ঞপ্তি',noNotifications:'কোনো বিজ্ঞপ্তি নেই।',notifNewPost:'নতুন লেখা প্রকাশিত হয়েছে',notifMessage:'নতুন বার্তা এসেছে',notifReply:'আপনার বার্তার উত্তর এসেছে',notifComment:'নতুন মন্তব্য এসেছে',notifCommentReply:'আপনার মন্তব্যের উত্তর এসেছে',markAllRead:'সব পড়া হিসেবে চিহ্নিত করুন',typing:'লিখছেন…',pushTitle:'নতুন লেখার বিজ্ঞপ্তি',pushText:'নতুন লেখা প্রকাশিত হলে এই device-এ জানানো হবে।',pushEnable:'বিজ্ঞপ্তি চালু করুন',pushEnabled:'বিজ্ঞপ্তি চালু আছে',pushDisable:'বিজ্ঞপ্তি বন্ধ করুন',pushUnsupported:'এই browser-এ push বিজ্ঞপ্তি চলবে না।',pushDenied:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে।',pushSaved:'বিজ্ঞপ্তি চালু হয়েছে।',pushFailed:'বিজ্ঞপ্তি চালু করা যায়নি।'},
-    en:{now:'Now',nowEdit:'Edit Now',nowHint:'In Admin view, write here what you are reading/learning now.',nowTitleF:'Title (optional)',nowBodyF:'What you are reading / learning now',nowEmpty:'Nothing written yet.',updatedAt:'Updated: {date}',bold:'Bold',heading:'Heading',quote:'Quote',list:'List',numberedList:'Numbered list',insertImage:'Insert image',imageCaption:'Image caption (optional)',coverUpload:'Choose cover photo from phone',uploadingImage:'Uploading image…',imageUploaded:'Image inserted.',draftRestored:'Your unfinished draft was restored.',draftSaved:'Draft saved automatically.',clearDraft:'Clear draft',copyLink:'Copy link',linkCopied:'Link copied',notifications:'Notifications',noNotifications:'No notifications.',notifNewPost:'A new writing was published',notifMessage:'A new message arrived',notifReply:'You received a reply to your message',notifComment:'A new comment arrived',notifCommentReply:'Someone replied to your comment',markAllRead:'Mark all read',typing:'Typing…',pushTitle:'New-writing notifications',pushText:'Get notified on this device when a new writing is published.',pushEnable:'Enable notifications',pushEnabled:'Notifications are on',pushDisable:'Turn off notifications',pushUnsupported:'Push notifications are not supported in this browser.',pushDenied:'Notification permission is blocked in this browser.',pushSaved:'Notifications enabled.',pushFailed:'Notifications could not be enabled.'},
-    ur:{now:'ابھی',nowEdit:'ابھی میں ترمیم کریں',nowHint:'ایڈمن منظر سے یہاں لکھیں کہ ابھی کیا پڑھ/سیکھ رہے ہیں۔',nowTitleF:'عنوان (اختیاری)',nowBodyF:'ابھی کیا پڑھ / سیکھ رہے ہیں',nowEmpty:'ابھی کچھ نہیں لکھا گیا۔',updatedAt:'تازہ کاری: {date}',bold:'جلی حروف',heading:'عنوان',quote:'اقتباس',list:'فہرست',numberedList:'نمبر والی فہرست',insertImage:'تصویر لگائیں',imageCaption:'تصویر کا caption (اختیاری)',coverUpload:'فون سے سرورق تصویر منتخب کریں',uploadingImage:'تصویر اپ لوڈ ہو رہی ہے…',imageUploaded:'تصویر لگ گئی۔',draftRestored:'آپ کا ادھورا مسودہ واپس لایا گیا۔',draftSaved:'مسودہ خودکار طور پر محفوظ ہو گیا۔',clearDraft:'مسودہ مٹائیں',copyLink:'لنک کاپی کریں',linkCopied:'لنک کاپی ہو گیا',notifications:'اطلاعات',noNotifications:'کوئی اطلاع نہیں۔',notifNewPost:'نئی تحریر شائع ہوئی',notifMessage:'نیا پیغام آیا',notifReply:'آپ کے پیغام کا جواب آیا',notifComment:'نیا تبصرہ آیا',notifCommentReply:'آپ کے تبصرے کا جواب آیا',markAllRead:'سب کو پڑھا ہوا قرار دیں',typing:'لکھ رہے ہیں…',pushTitle:'نئی تحریر کی اطلاعات',pushText:'نئی تحریر شائع ہونے پر اس device پر اطلاع ملے گی۔',pushEnable:'اطلاعات فعال کریں',pushEnabled:'اطلاعات فعال ہیں',pushDisable:'اطلاعات بند کریں',pushUnsupported:'اس browser میں push اطلاعات نہیں چلتیں۔',pushDenied:'Browser میں اطلاع کی اجازت بند ہے۔',pushSaved:'اطلاعات فعال ہو گئیں۔',pushFailed:'اطلاعات فعال نہیں ہو سکیں۔'},
-    ar:{now:'الآن',nowEdit:'حرّر الآن',nowHint:'في عرض المشرف اكتب هنا ما تقرأه/تتعلمه الآن.',nowTitleF:'العنوان (اختياري)',nowBodyF:'ما تقرأه / تتعلمه الآن',nowEmpty:'لا شيء مكتوب بعد.',updatedAt:'آخر تحديث: {date}',bold:'عريض',heading:'عنوان',quote:'اقتباس',list:'قائمة',numberedList:'قائمة مرقمة',insertImage:'أدرج صورة',imageCaption:'تعليق الصورة (اختياري)',coverUpload:'اختر صورة الغلاف من الهاتف',uploadingImage:'جارٍ رفع الصورة…',imageUploaded:'تم إدراج الصورة.',draftRestored:'تمت استعادة مسودتك غير المكتملة.',draftSaved:'تم حفظ المسودة تلقائيًا.',clearDraft:'امسح المسودة',copyLink:'انسخ الرابط',linkCopied:'تم نسخ الرابط',notifications:'الإشعارات',noNotifications:'لا إشعارات.',notifNewPost:'نُشرت كتابة جديدة',notifMessage:'وصلت رسالة جديدة',notifReply:'وصلك رد على رسالتك',notifComment:'وصل تعليق جديد',notifCommentReply:'ردّ أحدهم على تعليقك',markAllRead:'تحديد الكل كمقروء',typing:'يكتب…',pushTitle:'إشعارات الكتابات الجديدة',pushText:'سيصلك إشعار على هذا الجهاز عند نشر كتابة جديدة.',pushEnable:'فعّل الإشعارات',pushEnabled:'الإشعارات مفعّلة',pushDisable:'أوقف الإشعارات',pushUnsupported:'إشعارات الدفع غير مدعومة في هذا المتصفح.',pushDenied:'إذن الإشعارات محظور في هذا المتصفح.',pushSaved:'تم تفعيل الإشعارات.',pushFailed:'تعذّر تفعيل الإشعارات.'}
+    bn:{now:'এখন',nowEdit:'এখন এডিট করুন',nowHint:'অ্যাডমিন ভিউ থেকে এখানে লিখুন এখন কী পড়ছেন/শিখছেন।',nowTitleF:'শিরোনাম (ঐচ্ছিক)',nowBodyF:'এখন কী পড়ছেন / শিখছেন',nowEmpty:'এখনো কিছু লেখা হয়নি।',updatedAt:'হালনাগাদ: {date}',bold:'গাঢ়',heading:'শিরোনাম',quote:'উদ্ধৃতি',list:'তালিকা',numberedList:'সংখ্যা তালিকা',insertImage:'ছবি বসান',imageCaption:'ছবির caption (ঐচ্ছিক)',coverUpload:'Phone থেকে cover ছবি বাছুন',uploadingImage:'ছবি upload হচ্ছে…',imageUploaded:'ছবি বসানো হয়েছে।',draftRestored:'আগের অসমাপ্ত খসড়া ফিরিয়ে আনা হয়েছে।',draftSaved:'খসড়া নিজে থেকে সংরক্ষিত হয়েছে।',clearDraft:'খসড়া মুছুন',copyLink:'Link কপি করুন',linkCopied:'Link কপি হয়েছে',notifications:'বিজ্ঞপ্তি',noNotifications:'কোনো বিজ্ঞপ্তি নেই।',notifNewPost:'নতুন লেখা প্রকাশিত হয়েছে',notifMessage:'নতুন বার্তা এসেছে',notifReply:'আপনার বার্তার উত্তর এসেছে',notifComment:'নতুন মন্তব্য এসেছে',notifCommentReply:'আপনার মন্তব্যের উত্তর এসেছে',notifPostLike:'{name} আপনার পোস্টে like দিয়েছেন',notifPostComment:'{name} আপনার পোস্টে মন্তব্য করেছেন',notifCommentLike:'{name} আপনার মন্তব্যে like দিয়েছেন',notifPendingApproval:'অনুমোদনের অপেক্ষায়',likersTitle:'কে like করেছেন',noLikers:'এখনো কেউ like করেননি।',likersBtn:'কে like করেছেন',markAllRead:'সব পড়া হিসেবে চিহ্নিত করুন',typing:'লিখছেন…',pushTitle:'নতুন লেখার বিজ্ঞপ্তি',pushText:'নতুন লেখা প্রকাশিত হলে এই device-এ জানানো হবে।',pushEnable:'বিজ্ঞপ্তি চালু করুন',pushEnabled:'বিজ্ঞপ্তি চালু আছে',pushDisable:'বিজ্ঞপ্তি বন্ধ করুন',pushUnsupported:'এই browser-এ push বিজ্ঞপ্তি চলবে না।',pushDenied:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে।',pushSaved:'বিজ্ঞপ্তি চালু হয়েছে।',pushFailed:'বিজ্ঞপ্তি চালু করা যায়নি।'},
+    en:{now:'Now',nowEdit:'Edit Now',nowHint:'In Admin view, write here what you are reading/learning now.',nowTitleF:'Title (optional)',nowBodyF:'What you are reading / learning now',nowEmpty:'Nothing written yet.',updatedAt:'Updated: {date}',bold:'Bold',heading:'Heading',quote:'Quote',list:'List',numberedList:'Numbered list',insertImage:'Insert image',imageCaption:'Image caption (optional)',coverUpload:'Choose cover photo from phone',uploadingImage:'Uploading image…',imageUploaded:'Image inserted.',draftRestored:'Your unfinished draft was restored.',draftSaved:'Draft saved automatically.',clearDraft:'Clear draft',copyLink:'Copy link',linkCopied:'Link copied',notifications:'Notifications',noNotifications:'No notifications.',notifNewPost:'A new writing was published',notifMessage:'A new message arrived',notifReply:'You received a reply to your message',notifComment:'A new comment arrived',notifCommentReply:'Someone replied to your comment',notifPostLike:'{name} liked your post',notifPostComment:'{name} commented on your post',notifCommentLike:'{name} liked your comment',notifPendingApproval:'Waiting for approval',likersTitle:'Who liked this',noLikers:'No one has liked this yet.',likersBtn:'Who liked',markAllRead:'Mark all read',typing:'Typing…',pushTitle:'New-writing notifications',pushText:'Get notified on this device when a new writing is published.',pushEnable:'Enable notifications',pushEnabled:'Notifications are on',pushDisable:'Turn off notifications',pushUnsupported:'Push notifications are not supported in this browser.',pushDenied:'Notification permission is blocked in this browser.',pushSaved:'Notifications enabled.',pushFailed:'Notifications could not be enabled.'},
+    ur:{now:'ابھی',nowEdit:'ابھی میں ترمیم کریں',nowHint:'ایڈمن منظر سے یہاں لکھیں کہ ابھی کیا پڑھ/سیکھ رہے ہیں۔',nowTitleF:'عنوان (اختیاری)',nowBodyF:'ابھی کیا پڑھ / سیکھ رہے ہیں',nowEmpty:'ابھی کچھ نہیں لکھا گیا۔',updatedAt:'تازہ کاری: {date}',bold:'جلی حروف',heading:'عنوان',quote:'اقتباس',list:'فہرست',numberedList:'نمبر والی فہرست',insertImage:'تصویر لگائیں',imageCaption:'تصویر کا caption (اختیاری)',coverUpload:'فون سے سرورق تصویر منتخب کریں',uploadingImage:'تصویر اپ لوڈ ہو رہی ہے…',imageUploaded:'تصویر لگ گئی۔',draftRestored:'آپ کا ادھورا مسودہ واپس لایا گیا۔',draftSaved:'مسودہ خودکار طور پر محفوظ ہو گیا۔',clearDraft:'مسودہ مٹائیں',copyLink:'لنک کاپی کریں',linkCopied:'لنک کاپی ہو گیا',notifications:'اطلاعات',noNotifications:'کوئی اطلاع نہیں۔',notifNewPost:'نئی تحریر شائع ہوئی',notifMessage:'نیا پیغام آیا',notifReply:'آپ کے پیغام کا جواب آیا',notifComment:'نیا تبصرہ آیا',notifCommentReply:'آپ کے تبصرے کا جواب آیا',notifPostLike:'{name} نے آپ کی پوسٹ کو پسند کیا',notifPostComment:'{name} نے آپ کی پوسٹ پر تبصرہ کیا',notifCommentLike:'{name} نے آپ کے تبصرے کو پسند کیا',notifPendingApproval:'منظوری کے انتظار میں',likersTitle:'کس نے پسند کیا',noLikers:'ابھی کسی نے پسند نہیں کیا۔',likersBtn:'کس نے پسند کیا',markAllRead:'سب کو پڑھا ہوا قرار دیں',typing:'لکھ رہے ہیں…',pushTitle:'نئی تحریر کی اطلاعات',pushText:'نئی تحریر شائع ہونے پر اس device پر اطلاع ملے گی۔',pushEnable:'اطلاعات فعال کریں',pushEnabled:'اطلاعات فعال ہیں',pushDisable:'اطلاعات بند کریں',pushUnsupported:'اس browser میں push اطلاعات نہیں چلتیں۔',pushDenied:'Browser میں اطلاع کی اجازت بند ہے۔',pushSaved:'اطلاعات فعال ہو گئیں۔',pushFailed:'اطلاعات فعال نہیں ہو سکیں۔'},
+    ar:{now:'الآن',nowEdit:'حرّر الآن',nowHint:'في عرض المشرف اكتب هنا ما تقرأه/تتعلمه الآن.',nowTitleF:'العنوان (اختياري)',nowBodyF:'ما تقرأه / تتعلمه الآن',nowEmpty:'لا شيء مكتوب بعد.',updatedAt:'آخر تحديث: {date}',bold:'عريض',heading:'عنوان',quote:'اقتباس',list:'قائمة',numberedList:'قائمة مرقمة',insertImage:'أدرج صورة',imageCaption:'تعليق الصورة (اختياري)',coverUpload:'اختر صورة الغلاف من الهاتف',uploadingImage:'جارٍ رفع الصورة…',imageUploaded:'تم إدراج الصورة.',draftRestored:'تمت استعادة مسودتك غير المكتملة.',draftSaved:'تم حفظ المسودة تلقائيًا.',clearDraft:'امسح المسودة',copyLink:'انسخ الرابط',linkCopied:'تم نسخ الرابط',notifications:'الإشعارات',noNotifications:'لا إشعارات.',notifNewPost:'نُشرت كتابة جديدة',notifMessage:'وصلت رسالة جديدة',notifReply:'وصلك رد على رسالتك',notifComment:'وصل تعليق جديد',notifCommentReply:'ردّ أحدهم على تعليقك',notifPostLike:'أعجب {name} بمنشورك',notifPostComment:'علّق {name} على منشورك',notifCommentLike:'أعجب {name} بتعليقك',notifPendingApproval:'بانتظار الموافقة',likersTitle:'من أعجب بهذا',noLikers:'لم يعجب به أحد بعد.',likersBtn:'من أعجب',markAllRead:'تحديد الكل كمقروء',typing:'يكتب…',pushTitle:'إشعارات الكتابات الجديدة',pushText:'سيصلك إشعار على هذا الجهاز عند نشر كتابة جديدة.',pushEnable:'فعّل الإشعارات',pushEnabled:'الإشعارات مفعّلة',pushDisable:'أوقف الإشعارات',pushUnsupported:'إشعارات الدفع غير مدعومة في هذا المتصفح.',pushDenied:'إذن الإشعارات محظور في هذا المتصفح.',pushSaved:'تم تفعيل الإشعارات.',pushFailed:'تعذّر تفعيل الإشعارات.'}
   };
 
   var FIX_STRINGS = {
@@ -7038,6 +7047,54 @@ function startSite(){
         }
       }).catch(function(){});
   }
+  /* Admin-only: who liked this post (likes rows are readable;
+     the list itself is shown to admins only). */
+  function openLikers(pid){
+    openModal(function(){ return at('likersTitle'); },
+      function(modal){
+        var box = el('div', 'likers-list');
+        box.appendChild(el('p', 'admin-empty', at('loading')));
+        modal.appendChild(box);
+        if (!sb) return;
+        sb.from('likes').select('user_id,created_at')
+          .eq('post_id', pid)
+          .order('created_at', { ascending: false }).limit(200)
+          .then(function(res){
+            if (res.error) throw res.error;
+            var rows = res.data || [];
+            return fetchPublicProfiles(rows.map(function(r){
+              return r.user_id;
+            })).then(function(){ return rows; });
+          }).then(function(rows){
+            box.textContent = '';
+            if (!rows.length){
+              box.appendChild(el('p', 'admin-empty', at('noLikers')));
+              return;
+            }
+            rows.forEach(function(r){
+              var pub = publicProfileOf(r.user_id);
+              var name = (pub && pub.display_name) || '';
+              var row = el('div', 'liker-row');
+              row.appendChild(userAvatar(name,
+                (pub && pub.avatar_url) || '',
+                'comment-avatar',
+                'comment-avatar comment-avatar-initial'));
+              var main = el('div', 'liker-main');
+              var nameEl = el('span', 'liker-name', name);
+              nameEl.setAttribute('dir', 'auto');
+              main.appendChild(nameEl);
+              main.appendChild(el('span', 'liker-time',
+                relTime(r.created_at)));
+              row.appendChild(main);
+              box.appendChild(row);
+            });
+          }).catch(function(err){
+            box.textContent = '';
+            box.appendChild(el('p', 'admin-empty',
+              friendlyError(err)));
+          });
+      });
+  }
   function appendEngagement(page, entry){
     var pid = entryPostId(entry);
     var row = el('div', 'engagement-row');
@@ -7108,6 +7165,15 @@ function startSite(){
       });
     });
     row.appendChild(likeBtn);
+    if (anyPerm()){
+      var likersBtn = el('button', 'mini-btn likers-btn',
+        at('likersBtn'));
+      likersBtn.type = 'button';
+      likersBtn.addEventListener('click', function(){
+        openLikers(pid);
+      });
+      row.appendChild(likersBtn);
+    }
     var commentBtn = el('button', 'ig-btn');
     commentBtn.type = 'button';
     commentBtn.setAttribute('aria-label', at('comments'));
@@ -10405,10 +10471,46 @@ function startSite(){
         .eq('user_id', uid)
         .order('created_at', { ascending: false }).limit(30)
         .then(function(res){
-          (res.data || []).forEach(function(n){
-            items.push({ id: 'site-' + n.id, kind: 'site',
-              text: n.title || '', sub: n.body || '',
-              at: n.created_at });
+          var rows = res.data || [];
+          /* like/comment notifications (SQL Block 14): actor_id +
+             post_id + meta carry who/what/which post; older rows
+             (broadcast, admin grant) render title/body as before. */
+          return fetchPublicProfiles(rows.map(function(n){
+            return n.actor_id;
+          })).then(function(){
+            rows.forEach(function(n){
+              var meta = (n.meta && typeof n.meta === 'object')
+                ? n.meta : {};
+              var kindKey = { post_like: 'notifPostLike',
+                post_comment: 'notifPostComment',
+                comment_like: 'notifCommentLike' }[n.kind];
+              if (!kindKey){
+                items.push({ id: 'site-' + n.id, kind: 'site',
+                  text: n.title || '', sub: n.body || '',
+                  at: n.created_at });
+                return;
+              }
+              var pub = publicProfileOf(n.actor_id);
+              var actorName = (pub && pub.display_name) ||
+                meta.actor_name || n.title || '';
+              var postTitle = meta.post_title
+                ? localized(meta.post_title, 'bn') : '';
+              var subParts = [];
+              if (postTitle) subParts.push(postTitle);
+              if (meta.snippet) subParts.push(String(meta.snippet));
+              if (meta.status === 'pending')
+                subParts.push(at('notifPendingApproval'));
+              if (!subParts.length && n.body) subParts.push(n.body);
+              items.push({ id: 'site-' + n.id, kind: n.kind,
+                text: at(kindKey).replace('{name}', actorName),
+                sub: subParts.join(' · '),
+                at: n.created_at,
+                avatarName: actorName,
+                avatarUrl: (pub && pub.avatar_url) || '',
+                scrollComments: n.kind !== 'post_like',
+                hash: /^[0-9a-f-]{20,}$/i.test(String(n.post_id || ''))
+                  ? '#post/' + n.post_id : '#feed' });
+            });
           });
         }).catch(function(){}));
     }
@@ -10452,12 +10554,17 @@ function startSite(){
       var btn = el('button', 'notif-item' +
         (Date.parse(item.at) > seen ? ' unread' : ''));
       btn.type = 'button';
-      btn.appendChild(el('span', 'notif-text',
+      if (item.avatarName != null)
+        btn.appendChild(userAvatar(item.avatarName, item.avatarUrl,
+          'notif-avatar', 'notif-avatar notif-avatar-initial'));
+      var notifMain = el('span', 'notif-main');
+      notifMain.appendChild(el('span', 'notif-text',
         item.textKey ? at(item.textKey) : (item.text || '')));
       var notifSub = item.subTitle
         ? localized(item.subTitle, 'bn') : item.sub;
-      if (notifSub) btn.appendChild(el('span', 'notif-sub', notifSub));
-      btn.appendChild(el('span', 'notif-time', relTime(item.at)));
+      if (notifSub) notifMain.appendChild(el('span', 'notif-sub', notifSub));
+      notifMain.appendChild(el('span', 'notif-time', relTime(item.at)));
+      btn.appendChild(notifMain);
       btn.addEventListener('click', function(){
         panel.hidden = true;
         document.getElementById('notifBtn')
@@ -10467,6 +10574,11 @@ function startSite(){
         } else if (item.hash){
           if (location.hash === item.hash) route(true);
           else location.hash = item.hash;
+          if (item.scrollComments) setTimeout(function(){
+            var sec = document.querySelector('#articlePage .comments');
+            if (sec) sec.scrollIntoView({ behavior:'smooth',
+              block:'start' });
+          }, 450);
         }
       });
       panel.appendChild(btn);
