@@ -647,7 +647,12 @@
   .chat-head-avatar-initial{display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;border:0}
   .chat-head-main{flex:1;min-width:0}
   .chat-head-main h2{font-size:19px;margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chat-head-status{margin:1px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .chat-head-status{margin:1px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4;display:flex;align-items:center;gap:7px}
+  .presence-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa7b4;flex:none}
+  .presence-dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+  .convo-avatar-wrap{position:relative;flex:none;display:inline-flex}
+  .convo-avatar-wrap .presence-dot{position:absolute;inset-inline-end:1px;bottom:1px;width:13px;height:13px;border:2px solid var(--surface)}
+  .convo-presence{color:#16a34a;font-size:12px;font-weight:700;white-space:nowrap}
   .chat-head .modal-close{float:none;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px}
   .chat-head .modal-close:hover{background:var(--soft);color:var(--ink)}
   .chat-wrap{position:relative;flex:1;display:flex;min-height:0}
@@ -1620,6 +1625,7 @@
       <img class="chat-head-avatar" id="chatHeadAvatar" src="profile.jpg" alt="">
       <div class="chat-head-main">
         <h2 id="messageTitle">Message Morsalin Sihab</h2>
+        <p class="chat-head-status" id="chatHeadStatus" hidden></p>
       </div>
       <button type="button" class="modal-close" id="messageClose" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
     </div>
@@ -3626,10 +3632,10 @@ function startSite(){
     else fallback();
   }
   var ADMIN_STRINGS = {
-    bn:{makeAdmin:'অ্যাডমিন করুন',messageUser:'মেসেজ করুন',confirmAdminChange:'নিশ্চিত করুন — এই পরিবর্তনটা সত্যিই করতে চান?',powersGiven:'যে ক্ষমতা দেওয়া হচ্ছে',powersRemoved:'যে ক্ষমতা তুলে নেওয়া হচ্ছে',noPowers:'কোনো ক্ষমতা নয় (সাধারণ ব্যবহারকারী)',confirmBtn:'হ্যাঁ, নিশ্চিত',cancelBtn:'বাতিল',adminSaved:'অ্যাডমিন ক্ষমতা সংরক্ষিত হয়েছে।',noChange:'কোনো পরিবর্তন হয়নি।',onlyRootManage:'এই ক্ষমতা শুধু মূল অ্যাডমিন দিতে/তুলতে পারেন।',revokeAll:'সব ক্ষমতা তুলে নিন',confirmRevoke:'সব অ্যাডমিন ক্ষমতা তুলে নেওয়া হবে',lastSeen:'শেষ দেখা',neverSeen:'জানা নেই',suspicious:'সন্দেহজনক হতে পারে',dupName:'একই নামের আরেকটি অ্যাকাউন্ট আছে',dupEmail:'একই ধরনের email-এর আরেকটি অ্যাকাউন্ট আছে',spamComments:'অনেক মন্তব্য / spam-এর মতো মন্তব্য',adminNote:'গোপন অ্যাডমিন নোট',adminNotePh:'শুধু অ্যাডমিনরা দেখবেন এমন নোট লিখুন…',saveNote:'নোট সংরক্ষণ',noteSaved:'নোট সংরক্ষিত হয়েছে।',activityLog:'অ্যাডমিন কার্যকলাপ',noActivity:'এখনো কোনো কার্যকলাপ নেই।',broadcast:'সবাইকে বিজ্ঞপ্তি পাঠান',broadcastTitle:'শিরোনাম',broadcastBody:'বার্তা লিখুন…',broadcastSend:'সবাইকে পাঠান',confirmBroadcast:'সব অ্যাকাউন্টধারীকে এই বিজ্ঞপ্তি পাঠানো হবে',broadcastSent:'বিজ্ঞপ্তি পাঠানো হয়েছে।',commentQueue:'মন্তব্য অনুমোদন',noPendingComments:'অনুমোদনের অপেক্ষায় কোনো মন্তব্য নেই।',approve:'অনুমোদন',reject:'বাতিল করুন',commentApproved:'মন্তব্য অনুমোদিত হয়েছে।',commentRejected:'মন্তব্য বাতিল করা হয়েছে।',pendingCommentNote:'আপনার মন্তব্য অনুমোদনের অপেক্ষায় আছে। অনুমোদিত হলে দেখা যাবে।',adminGrantedTitle:'আপনাকে অ্যাডমিন করা হয়েছে',adminGrantedBody:'আপনাকে এই ওয়েবসাইটের অ্যাডমিন ক্ষমতা দেওয়া হয়েছে: ',adminRevokedTitle:'অ্যাডমিন ক্ষমতা তুলে নেওয়া হয়েছে',adminRevokedBody:'আপনার অ্যাডমিন ক্ষমতা পরিবর্তন করা হয়েছে।',sqlPending:'এই সুবিধাটি এখনো চালু হয়নি (database update বাকি)।'},
-    en:{makeAdmin:'Make admin',messageUser:'Message',confirmAdminChange:'Please confirm — do you really want this change?',powersGiven:'Powers being given',powersRemoved:'Powers being removed',noPowers:'No powers (regular user)',confirmBtn:'Yes, confirm',cancelBtn:'Cancel',adminSaved:'Admin powers saved.',noChange:'Nothing changed.',onlyRootManage:'Only the main admin can give/remove this power.',revokeAll:'Revoke all powers',confirmRevoke:'All admin powers will be removed',lastSeen:'Last seen',neverSeen:'Unknown',suspicious:'Possibly suspicious',dupName:'Another account has the same name',dupEmail:'Another account has a similar email',spamComments:'Many / spam-like comments',adminNote:'Private admin note',adminNotePh:'Write a note only admins can see…',saveNote:'Save note',noteSaved:'Note saved.',activityLog:'Admin activity',noActivity:'No activity yet.',broadcast:'Notify everyone',broadcastTitle:'Title',broadcastBody:'Write the message…',broadcastSend:'Send to everyone',confirmBroadcast:'This notification will be sent to all account holders',broadcastSent:'Notification sent.',commentQueue:'Comment approval',noPendingComments:'No comments waiting for approval.',approve:'Approve',reject:'Reject',commentApproved:'Comment approved.',commentRejected:'Comment rejected.',pendingCommentNote:'Your comment is waiting for approval. It will appear once approved.',adminGrantedTitle:'You are now an admin',adminGrantedBody:'You have been given admin powers on this website: ',adminRevokedTitle:'Admin powers changed',adminRevokedBody:'Your admin powers have been changed.',sqlPending:'This feature is not active yet (database update pending).'},
-    ur:{makeAdmin:'ایڈمن بنائیں',messageUser:'پیغام بھیجیں',confirmAdminChange:'تصدیق کریں — کیا آپ واقعی یہ تبدیلی چاہتے ہیں؟',powersGiven:'دیے جانے والے اختیارات',powersRemoved:'واپس لیے جانے والے اختیارات',noPowers:'کوئی اختیار نہیں (عام صارف)',confirmBtn:'جی ہاں، تصدیق',cancelBtn:'منسوخ',adminSaved:'ایڈمن اختیارات محفوظ ہو گئے۔',noChange:'کوئی تبدیلی نہیں ہوئی۔',onlyRootManage:'یہ اختیار صرف مرکزی ایڈمن دے/واپس لے سکتا ہے۔',revokeAll:'تمام اختیارات واپس لیں',confirmRevoke:'تمام ایڈمن اختیارات واپس لیے جائیں گے',lastSeen:'آخری بار دیکھا',neverSeen:'معلوم نہیں',suspicious:'مشکوک ہو سکتا ہے',dupName:'اسی نام کا ایک اور اکاؤنٹ ہے',dupEmail:'ملتی جلتی ای میل کا ایک اور اکاؤنٹ ہے',spamComments:'بہت سے / spam جیسے تبصرے',adminNote:'خفیہ ایڈمن نوٹ',adminNotePh:'صرف ایڈمنز کے لیے نوٹ لکھیں…',saveNote:'نوٹ محفوظ کریں',noteSaved:'نوٹ محفوظ ہو گیا۔',activityLog:'ایڈمن سرگرمی',noActivity:'ابھی کوئی سرگرمی نہیں۔',broadcast:'سب کو اطلاع بھیجیں',broadcastTitle:'عنوان',broadcastBody:'پیغام لکھیں…',broadcastSend:'سب کو بھیجیں',confirmBroadcast:'یہ اطلاع تمام اکاؤنٹ رکھنے والوں کو بھیجی جائے گی',broadcastSent:'اطلاع بھیج دی گئی۔',commentQueue:'تبصرے کی منظوری',noPendingComments:'منظوری کے انتظار میں کوئی تبصرہ نہیں۔',approve:'منظور کریں',reject:'مسترد کریں',commentApproved:'تبصرہ منظور ہو گیا۔',commentRejected:'تبصرہ مسترد کر دیا گیا۔',pendingCommentNote:'آپ کا تبصرہ منظوری کے انتظار میں ہے۔ منظور ہوتے ہی نظر آئے گا۔',adminGrantedTitle:'آپ کو ایڈمن بنایا گیا ہے',adminGrantedBody:'آپ کو اس ویب سائٹ کے ایڈمن اختیارات دیے گئے ہیں: ',adminRevokedTitle:'ایڈمن اختیارات تبدیل ہوئے',adminRevokedBody:'آپ کے ایڈمن اختیارات تبدیل کر دیے گئے ہیں۔',sqlPending:'یہ سہولت ابھی فعال نہیں (database update باقی ہے)۔'},
-    ar:{makeAdmin:'اجعله مشرفًا',messageUser:'راسله',confirmAdminChange:'يرجى التأكيد — هل تريد هذا التغيير حقًا؟',powersGiven:'الصلاحيات التي ستُمنح',powersRemoved:'الصلاحيات التي ستُسحب',noPowers:'لا صلاحيات (مستخدم عادي)',confirmBtn:'نعم، تأكيد',cancelBtn:'إلغاء',adminSaved:'حُفظت صلاحيات المشرف.',noChange:'لم يتغير شيء.',onlyRootManage:'المشرف الرئيسي فقط يمكنه منح/سحب هذه الصلاحية.',revokeAll:'اسحب كل الصلاحيات',confirmRevoke:'ستُسحب كل صلاحيات المشرف',lastSeen:'آخر ظهور',neverSeen:'غير معروف',suspicious:'قد يكون مشبوهًا',dupName:'يوجد حساب آخر بالاسم نفسه',dupEmail:'يوجد حساب آخر ببريد مشابه',spamComments:'تعليقات كثيرة / تشبه البريد المزعج',adminNote:'ملاحظة مشرف سرية',adminNotePh:'اكتب ملاحظة لا يراها إلا المشرفون…',saveNote:'احفظ الملاحظة',noteSaved:'حُفظت الملاحظة.',activityLog:'نشاط المشرفين',noActivity:'لا نشاط بعد.',broadcast:'أشعر الجميع',broadcastTitle:'العنوان',broadcastBody:'اكتب الرسالة…',broadcastSend:'أرسل إلى الجميع',confirmBroadcast:'سيُرسل هذا الإشعار إلى جميع أصحاب الحسابات',broadcastSent:'أُرسل الإشعار.',commentQueue:'اعتماد التعليقات',noPendingComments:'لا تعليقات بانتظار الاعتماد.',approve:'اعتماد',reject:'رفض',commentApproved:'اعتُمد التعليق.',commentRejected:'رُفض التعليق.',pendingCommentNote:'تعليقك بانتظار الاعتماد. سيظهر بعد اعتماده.',adminGrantedTitle:'أصبحت مشرفًا',adminGrantedBody:'مُنحت صلاحيات مشرف على هذا الموقع: ',adminRevokedTitle:'تغيّرت صلاحيات المشرف',adminRevokedBody:'تم تغيير صلاحيات المشرف الخاصة بك.',sqlPending:'هذه الميزة غير مفعّلة بعد (تحديث قاعدة البيانات معلّق).'}
+    bn:{makeAdmin:'অ্যাডমিন করুন',messageUser:'মেসেজ করুন',confirmAdminChange:'নিশ্চিত করুন — এই পরিবর্তনটা সত্যিই করতে চান?',powersGiven:'যে ক্ষমতা দেওয়া হচ্ছে',powersRemoved:'যে ক্ষমতা তুলে নেওয়া হচ্ছে',noPowers:'কোনো ক্ষমতা নয় (সাধারণ ব্যবহারকারী)',confirmBtn:'হ্যাঁ, নিশ্চিত',cancelBtn:'বাতিল',adminSaved:'অ্যাডমিন ক্ষমতা সংরক্ষিত হয়েছে।',noChange:'কোনো পরিবর্তন হয়নি।',onlyRootManage:'এই ক্ষমতা শুধু মূল অ্যাডমিন দিতে/তুলতে পারেন।',revokeAll:'সব ক্ষমতা তুলে নিন',confirmRevoke:'সব অ্যাডমিন ক্ষমতা তুলে নেওয়া হবে',lastSeen:'শেষ দেখা',activeNow:'সক্রিয় আছেন',activeAgo:'{t} আগে সক্রিয় ছিলেন',neverSeen:'জানা নেই',suspicious:'সন্দেহজনক হতে পারে',dupName:'একই নামের আরেকটি অ্যাকাউন্ট আছে',dupEmail:'একই ধরনের email-এর আরেকটি অ্যাকাউন্ট আছে',spamComments:'অনেক মন্তব্য / spam-এর মতো মন্তব্য',adminNote:'গোপন অ্যাডমিন নোট',adminNotePh:'শুধু অ্যাডমিনরা দেখবেন এমন নোট লিখুন…',saveNote:'নোট সংরক্ষণ',noteSaved:'নোট সংরক্ষিত হয়েছে।',activityLog:'অ্যাডমিন কার্যকলাপ',noActivity:'এখনো কোনো কার্যকলাপ নেই।',broadcast:'সবাইকে বিজ্ঞপ্তি পাঠান',broadcastTitle:'শিরোনাম',broadcastBody:'বার্তা লিখুন…',broadcastSend:'সবাইকে পাঠান',confirmBroadcast:'সব অ্যাকাউন্টধারীকে এই বিজ্ঞপ্তি পাঠানো হবে',broadcastSent:'বিজ্ঞপ্তি পাঠানো হয়েছে।',commentQueue:'মন্তব্য অনুমোদন',noPendingComments:'অনুমোদনের অপেক্ষায় কোনো মন্তব্য নেই।',approve:'অনুমোদন',reject:'বাতিল করুন',commentApproved:'মন্তব্য অনুমোদিত হয়েছে।',commentRejected:'মন্তব্য বাতিল করা হয়েছে।',pendingCommentNote:'আপনার মন্তব্য অনুমোদনের অপেক্ষায় আছে। অনুমোদিত হলে দেখা যাবে।',adminGrantedTitle:'আপনাকে অ্যাডমিন করা হয়েছে',adminGrantedBody:'আপনাকে এই ওয়েবসাইটের অ্যাডমিন ক্ষমতা দেওয়া হয়েছে: ',adminRevokedTitle:'অ্যাডমিন ক্ষমতা তুলে নেওয়া হয়েছে',adminRevokedBody:'আপনার অ্যাডমিন ক্ষমতা পরিবর্তন করা হয়েছে।',sqlPending:'এই সুবিধাটি এখনো চালু হয়নি (database update বাকি)।'},
+    en:{makeAdmin:'Make admin',messageUser:'Message',confirmAdminChange:'Please confirm — do you really want this change?',powersGiven:'Powers being given',powersRemoved:'Powers being removed',noPowers:'No powers (regular user)',confirmBtn:'Yes, confirm',cancelBtn:'Cancel',adminSaved:'Admin powers saved.',noChange:'Nothing changed.',onlyRootManage:'Only the main admin can give/remove this power.',revokeAll:'Revoke all powers',confirmRevoke:'All admin powers will be removed',lastSeen:'Last seen',activeNow:'Active now',activeAgo:'Active {t} ago',neverSeen:'Unknown',suspicious:'Possibly suspicious',dupName:'Another account has the same name',dupEmail:'Another account has a similar email',spamComments:'Many / spam-like comments',adminNote:'Private admin note',adminNotePh:'Write a note only admins can see…',saveNote:'Save note',noteSaved:'Note saved.',activityLog:'Admin activity',noActivity:'No activity yet.',broadcast:'Notify everyone',broadcastTitle:'Title',broadcastBody:'Write the message…',broadcastSend:'Send to everyone',confirmBroadcast:'This notification will be sent to all account holders',broadcastSent:'Notification sent.',commentQueue:'Comment approval',noPendingComments:'No comments waiting for approval.',approve:'Approve',reject:'Reject',commentApproved:'Comment approved.',commentRejected:'Comment rejected.',pendingCommentNote:'Your comment is waiting for approval. It will appear once approved.',adminGrantedTitle:'You are now an admin',adminGrantedBody:'You have been given admin powers on this website: ',adminRevokedTitle:'Admin powers changed',adminRevokedBody:'Your admin powers have been changed.',sqlPending:'This feature is not active yet (database update pending).'},
+    ur:{makeAdmin:'ایڈمن بنائیں',messageUser:'پیغام بھیجیں',confirmAdminChange:'تصدیق کریں — کیا آپ واقعی یہ تبدیلی چاہتے ہیں؟',powersGiven:'دیے جانے والے اختیارات',powersRemoved:'واپس لیے جانے والے اختیارات',noPowers:'کوئی اختیار نہیں (عام صارف)',confirmBtn:'جی ہاں، تصدیق',cancelBtn:'منسوخ',adminSaved:'ایڈمن اختیارات محفوظ ہو گئے۔',noChange:'کوئی تبدیلی نہیں ہوئی۔',onlyRootManage:'یہ اختیار صرف مرکزی ایڈمن دے/واپس لے سکتا ہے۔',revokeAll:'تمام اختیارات واپس لیں',confirmRevoke:'تمام ایڈمن اختیارات واپس لیے جائیں گے',lastSeen:'آخری بار دیکھا',activeNow:'ابھی فعال ہیں',activeAgo:'{t} پہلے فعال تھے',neverSeen:'معلوم نہیں',suspicious:'مشکوک ہو سکتا ہے',dupName:'اسی نام کا ایک اور اکاؤنٹ ہے',dupEmail:'ملتی جلتی ای میل کا ایک اور اکاؤنٹ ہے',spamComments:'بہت سے / spam جیسے تبصرے',adminNote:'خفیہ ایڈمن نوٹ',adminNotePh:'صرف ایڈمنز کے لیے نوٹ لکھیں…',saveNote:'نوٹ محفوظ کریں',noteSaved:'نوٹ محفوظ ہو گیا۔',activityLog:'ایڈمن سرگرمی',noActivity:'ابھی کوئی سرگرمی نہیں۔',broadcast:'سب کو اطلاع بھیجیں',broadcastTitle:'عنوان',broadcastBody:'پیغام لکھیں…',broadcastSend:'سب کو بھیجیں',confirmBroadcast:'یہ اطلاع تمام اکاؤنٹ رکھنے والوں کو بھیجی جائے گی',broadcastSent:'اطلاع بھیج دی گئی۔',commentQueue:'تبصرے کی منظوری',noPendingComments:'منظوری کے انتظار میں کوئی تبصرہ نہیں۔',approve:'منظور کریں',reject:'مسترد کریں',commentApproved:'تبصرہ منظور ہو گیا۔',commentRejected:'تبصرہ مسترد کر دیا گیا۔',pendingCommentNote:'آپ کا تبصرہ منظوری کے انتظار میں ہے۔ منظور ہوتے ہی نظر آئے گا۔',adminGrantedTitle:'آپ کو ایڈمن بنایا گیا ہے',adminGrantedBody:'آپ کو اس ویب سائٹ کے ایڈمن اختیارات دیے گئے ہیں: ',adminRevokedTitle:'ایڈمن اختیارات تبدیل ہوئے',adminRevokedBody:'آپ کے ایڈمن اختیارات تبدیل کر دیے گئے ہیں۔',sqlPending:'یہ سہولت ابھی فعال نہیں (database update باقی ہے)۔'},
+    ar:{makeAdmin:'اجعله مشرفًا',messageUser:'راسله',confirmAdminChange:'يرجى التأكيد — هل تريد هذا التغيير حقًا؟',powersGiven:'الصلاحيات التي ستُمنح',powersRemoved:'الصلاحيات التي ستُسحب',noPowers:'لا صلاحيات (مستخدم عادي)',confirmBtn:'نعم، تأكيد',cancelBtn:'إلغاء',adminSaved:'حُفظت صلاحيات المشرف.',noChange:'لم يتغير شيء.',onlyRootManage:'المشرف الرئيسي فقط يمكنه منح/سحب هذه الصلاحية.',revokeAll:'اسحب كل الصلاحيات',confirmRevoke:'ستُسحب كل صلاحيات المشرف',lastSeen:'آخر ظهور',activeNow:'نشط الآن',activeAgo:'كان نشطًا قبل {t}',neverSeen:'غير معروف',suspicious:'قد يكون مشبوهًا',dupName:'يوجد حساب آخر بالاسم نفسه',dupEmail:'يوجد حساب آخر ببريد مشابه',spamComments:'تعليقات كثيرة / تشبه البريد المزعج',adminNote:'ملاحظة مشرف سرية',adminNotePh:'اكتب ملاحظة لا يراها إلا المشرفون…',saveNote:'احفظ الملاحظة',noteSaved:'حُفظت الملاحظة.',activityLog:'نشاط المشرفين',noActivity:'لا نشاط بعد.',broadcast:'أشعر الجميع',broadcastTitle:'العنوان',broadcastBody:'اكتب الرسالة…',broadcastSend:'أرسل إلى الجميع',confirmBroadcast:'سيُرسل هذا الإشعار إلى جميع أصحاب الحسابات',broadcastSent:'أُرسل الإشعار.',commentQueue:'اعتماد التعليقات',noPendingComments:'لا تعليقات بانتظار الاعتماد.',approve:'اعتماد',reject:'رفض',commentApproved:'اعتُمد التعليق.',commentRejected:'رُفض التعليق.',pendingCommentNote:'تعليقك بانتظار الاعتماد. سيظهر بعد اعتماده.',adminGrantedTitle:'أصبحت مشرفًا',adminGrantedBody:'مُنحت صلاحيات مشرف على هذا الموقع: ',adminRevokedTitle:'تغيّرت صلاحيات المشرف',adminRevokedBody:'تم تغيير صلاحيات المشرف الخاصة بك.',sqlPending:'هذه الميزة غير مفعّلة بعد (تحديث قاعدة البيانات معلّق).'}
   };
   function at(key){
     return (ADMIN_STRINGS[currentLang] && ADMIN_STRINGS[currentLang][key]) ||
@@ -3726,15 +3732,146 @@ function startSite(){
       kind: kind || 'info'
     }).then(function(){}).catch(function(){});
   }
+  /* ——— presence / active status (2026-12-31) ———
+     Regular users heartbeat profiles.last_seen_at every minute
+     while logged in with the tab visible; active = seen within
+     2 minutes. CRITICAL: root/admin accounts NEVER heartbeat.
+     Morsalin Sihab shows active to users ONLY for ~5 minutes
+     after an admin reply is actually sent — admin_presence.
+     last_reply_at is set by a DB trigger on message_replies
+     insert (SQL Block 13), never by browsing/login. Until that
+     SQL runs, the user side falls back to the latest reply in
+     their own thread (still reply-based only). Presence is
+     messaging-only: public_profiles exposes no last_seen_at,
+     and user_presence (Block 13) is read_messages-only. */
+  var PRESENCE_USER_MS = 2 * 60000;
+  var PRESENCE_ADMIN_MS = 5 * 60000;
   var lastSeenTouched = 0;
-  function touchLastSeen(){
+  var heartbeatTimer = null;
+  function presenceHeartbeat(){
     if (!sb || !currentUser) return;
+    if (isRoot()) return; /* root never heartbeats */
+    if (!currentProfile) return; /* wait until permissions known */
+    if (anyPerm()) return; /* admins never heartbeat */
+    if (document.hidden) return;
     var now = Date.now();
-    if (now - lastSeenTouched < 5 * 60000) return;
+    if (now - lastSeenTouched < 55000) return;
     lastSeenTouched = now;
     sb.from('profiles').update({
       last_seen_at: new Date().toISOString()
     }).eq('id', currentUser.id).then(function(){}).catch(function(){});
+  }
+  function startHeartbeat(){
+    if (heartbeatTimer) return;
+    presenceHeartbeat();
+    heartbeatTimer = setInterval(presenceHeartbeat, 60000);
+  }
+  function stopHeartbeat(){
+    if (heartbeatTimer){ clearInterval(heartbeatTimer); heartbeatTimer = null; }
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) presenceHeartbeat();
+  });
+  function presenceInfo(iso, windowMs){
+    if (!iso) return null;
+    var t = Date.parse(iso);
+    if (isNaN(t)) return null;
+    var diff = Date.now() - t;
+    return { active: diff < windowMs && diff > -60000, diff: diff };
+  }
+  function presenceText(iso, windowMs){
+    var info = presenceInfo(iso, windowMs);
+    if (!info) return '';
+    if (info.active) return at('activeNow');
+    if (info.diff < 3600000)
+      return at('activeAgo').replace('{t}', at('relMin').replace('{n}',
+        formatNumber(Math.max(1, Math.floor(info.diff / 60000)))));
+    if (info.diff < 86400000)
+      return at('activeAgo').replace('{t}', at('relHour').replace('{n}',
+        formatNumber(Math.floor(info.diff / 3600000))));
+    return at('lastSeen') + ': ' + fmtTime(iso);
+  }
+  function paintPresence(node, iso, windowMs){
+    if (!node) return;
+    var info = presenceInfo(iso, windowMs);
+    node.textContent = '';
+    if (!info){ node.hidden = true; return; }
+    node.hidden = false;
+    var dot = el('span', 'presence-dot' + (info.active ? ' on' : ''));
+    dot.setAttribute('aria-hidden', 'true');
+    node.appendChild(dot);
+    node.appendChild(el('span', 'presence-text',
+      presenceText(iso, windowMs)));
+  }
+  /* Morsalin Sihab's presence, shown in the user chat header. */
+  var adminPresenceAt = null;
+  var adminPresenceKnown = false;
+  function refreshAdminPresence(fallbackIso){
+    var node = document.getElementById('chatHeadStatus');
+    if (!node) return;
+    if (!sb || !currentUser){ node.hidden = true; return; }
+    function paint(){
+      paintPresence(node, adminPresenceAt, PRESENCE_ADMIN_MS);
+    }
+    sb.from('admin_presence').select('last_reply_at').eq('id', 1)
+      .maybeSingle().then(function(res){
+        if (!res.error && res.data){
+          adminPresenceAt = res.data.last_reply_at;
+          adminPresenceKnown = true;
+        } else if (!adminPresenceKnown && fallbackIso){
+          adminPresenceAt = fallbackIso;
+        }
+        paint();
+      }).catch(function(){
+        if (!adminPresenceKnown && fallbackIso)
+          adminPresenceAt = fallbackIso;
+        paint();
+      });
+  }
+  /* Other users' presence, shown only in the admin inbox. */
+  var PRESENCE = {};
+  function fetchPresence(ids){
+    var want = [];
+    (ids || []).forEach(function(id){
+      if (id && want.indexOf(id) === -1) want.push(id);
+    });
+    if (!sb || !want.length) return Promise.resolve();
+    return sb.from('user_presence').select('user_id,last_seen_at')
+      .in('user_id', want).then(function(res){
+        if (res.error) throw res.error;
+        (res.data || []).forEach(function(r){
+          PRESENCE[r.user_id] = r.last_seen_at;
+        });
+      }).catch(function(){
+        /* Until Block 13: root/manage_admins can read profiles
+           directly; read_messages-only admins get no presence. */
+        return sb.from('profiles').select('id,last_seen_at')
+          .in('id', want).then(function(res){
+            if (!res.error && res.data) res.data.forEach(function(r){
+              PRESENCE[r.id] = r.last_seen_at;
+            });
+          }).catch(function(){});
+      }).then(function(){ updatePresenceDom(); });
+  }
+  function updatePresenceDom(){
+    document.querySelectorAll('[data-presence-for]')
+      .forEach(function(node){
+        var uid = node.getAttribute('data-presence-for');
+        var kind = node.getAttribute('data-presence-kind');
+        var info = presenceInfo(PRESENCE[uid], PRESENCE_USER_MS);
+        if (kind === 'dot'){
+          node.className = 'presence-dot' +
+            (info && info.active ? ' on' : '');
+          node.hidden = !(info && info.active);
+          node.title = info
+            ? presenceText(PRESENCE[uid], PRESENCE_USER_MS) : '';
+        } else if (kind === 'text'){
+          node.textContent = info && info.active ? at('activeNow') : '';
+          node.hidden = !(info && info.active);
+        } else {
+          paintPresence(node, PRESENCE[uid], PRESENCE_USER_MS);
+        }
+      });
   }
   function displayNameOf(user, profile){
     if (profile && profile.display_name) return profile.display_name;
@@ -5241,6 +5378,9 @@ function startSite(){
               var t = Date.parse(r.created_at);
               if (!isNaN(t) && t > latest) latest = t;
             });
+            if (!document.getElementById('messageModal').hidden)
+              refreshAdminPresence(latest
+                ? new Date(latest).toISOString() : null);
             if (markSeen || latest > seenAt){
               markRepliesSeen(latest
                 ? new Date(latest).toISOString() : undefined);
@@ -5262,6 +5402,7 @@ function startSite(){
         return;
       }
       renderChatThread(false);
+      refreshAdminPresence();
     }, (typeof realtimeOk !== 'undefined' && realtimeOk) ? 30000 : 10000);
   }
   function stopChatPolling(){
@@ -6071,6 +6212,7 @@ function startSite(){
       .setAttribute('aria-label', at('removeAttach'));
     updateChatSendState();
     document.getElementById('messageModal').hidden = false;
+    refreshAdminPresence();
     renderChatThread(true);
     startChatPolling();
     setTimeout(function(){ area.focus(); }, 80);
@@ -8764,8 +8906,16 @@ function startSite(){
           var item = el('button', 'convo-item' +
             (convo.unread ? ' has-unread' : ''));
           item.type = 'button';
-          item.appendChild(userAvatar(convo.name, convo.avatarUrl,
+          var avatarWrap = el('span', 'convo-avatar-wrap');
+          avatarWrap.appendChild(userAvatar(convo.name, convo.avatarUrl,
             'convo-avatar', 'convo-avatar'));
+          var presenceDot = el('span', 'presence-dot');
+          presenceDot.setAttribute('data-presence-for', convo.userId);
+          presenceDot.setAttribute('data-presence-kind', 'dot');
+          presenceDot.setAttribute('aria-hidden', 'true');
+          presenceDot.hidden = true;
+          avatarWrap.appendChild(presenceDot);
+          item.appendChild(avatarWrap);
           var main = el('span', 'convo-main');
           main.appendChild(el('span', 'convo-name', convo.name || '—'));
           if (convo.bio)
@@ -8786,6 +8936,11 @@ function startSite(){
           main.appendChild(previewEl);
           item.appendChild(main);
           var side = el('span', 'convo-side');
+          var presenceLabel = el('span', 'convo-presence');
+          presenceLabel.setAttribute('data-presence-for', convo.userId);
+          presenceLabel.setAttribute('data-presence-kind', 'text');
+          presenceLabel.hidden = true;
+          side.appendChild(presenceLabel);
           if (convo.last)
             side.appendChild(el('span', 'convo-time',
               relTime(convo.last.at)));
@@ -8801,6 +8956,7 @@ function startSite(){
           list.appendChild(item);
         });
         container.appendChild(list);
+        updatePresenceDom();
       }
       if (restoreSearch){
         searchInput.focus();
@@ -8837,9 +8993,18 @@ function startSite(){
         'chat-head-avatar chat-head-avatar-initial'));
       var headMain = el('div', 'chat-head-main');
       headMain.appendChild(el('h2', '', convo.name || '—'));
+      var presenceLine = el('p', 'chat-head-status');
+      presenceLine.setAttribute('data-presence-for', convo.userId);
+      presenceLine.setAttribute('data-presence-kind', 'full');
+      presenceLine.hidden = true;
+      headMain.appendChild(presenceLine);
       headMain.appendChild(el('p', 'chat-head-status',
         convo.bio || at('msgCount').replace('{n}',
           formatNumber(convo.items.length))));
+      paintPresence(presenceLine, PRESENCE[convo.userId],
+        PRESENCE_USER_MS);
+      if (PRESENCE[convo.userId] === undefined)
+        fetchPresence([convo.userId]);
       head.appendChild(headMain);
       wrap.appendChild(head);
       var threadWrap = el('div', 'chat-wrap');
@@ -8987,6 +9152,9 @@ function startSite(){
           return fetchPublicProfiles(cache.messages.map(function(m){
             return m.user_id;
           })).then(function(){
+          return fetchPresence(cache.messages.map(function(m){
+            return m.user_id;
+          })); }).then(function(){
           return fetchReplies(cache.messages.map(function(m){ return m.id; }),
             inboxState.limit + 500)
             .then(function(r2){
@@ -10717,7 +10885,7 @@ function startSite(){
     currentUser = user || null;
     checkPushSubscription(true);
     currentProfile = null;
-    if (!currentUser) adminView = false;
+    if (!currentUser){ adminView = false; stopHeartbeat(); }
     myBookmarks = {};
     unreadReplyCount = 0;
     unreadAdminCount = 0;
@@ -10727,7 +10895,7 @@ function startSite(){
     fetchCounts();
     initRealtime();
     if (currentUser){
-      touchLastSeen();
+      startHeartbeat();
       refreshUnreadReplies();
       typingChannelFor(currentUser.id);
     }
@@ -10739,6 +10907,7 @@ function startSite(){
     sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle()
       .then(function(res){
         currentProfile = res.data || null;
+        presenceHeartbeat();
         if (!anyPerm()) adminView = false;
         renderAuthBar();
         refreshAdminBadge();
