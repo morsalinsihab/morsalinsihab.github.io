@@ -718,6 +718,15 @@
   .chat-attach-menu[hidden]{display:none}
   .chat-attach-menu button{display:flex;align-items:center;gap:11px;border:0;background:none;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;text-align:start;padding:11px 14px;border-radius:11px;min-height:48px}
   .chat-attach-menu button:hover{background:var(--soft)}
+  .chat-video{max-width:min(320px,72vw);width:100%;border-radius:14px;display:block;background:#000}
+  .chat-file-chip{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:600;word-break:break-all}
+  .chat-file-chip svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .chat-fs-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+  .chat-fs-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .msg-fullscreen{position:fixed!important;inset:0!important;z-index:200!important;background:var(--bg,#fff);width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;margin:0!important;display:flex;flex-direction:column}
+  .msg-fullscreen .chat-wrap,.msg-fullscreen .msg-panel-body{flex:1;min-height:0}
+  #view-messages.msg-fullscreen{overflow:auto;padding:12px}
+  .voice-error{font-size:12.5px;color:#c0392b}
   .chat-attach-menu svg{width:21px;height:21px;fill:none;stroke:var(--soft-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .chat-chip-row{margin-bottom:10px}
   .chat-chip-row[hidden]{display:none}
@@ -1669,6 +1678,7 @@
         <h2 id="messageTitle">Message Morsalin Sihab</h2>
         <p class="chat-head-status" id="chatHeadStatus" hidden></p>
       </div>
+      <span id="chatFsSlot"></span>
       <button type="button" class="modal-close" id="messageClose" aria-label="বন্ধ করুন" data-i18n-aria="close">✕</button>
     </div>
     <div class="chat-wrap">
@@ -1680,6 +1690,8 @@
     <form id="messageForm" class="chat-composer">
       <div class="chat-attach-menu" id="chatAttachMenu" hidden>
         <button type="button" id="attachImageBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="M4.5 18.5l4.8-4.8 3.2 3.2 3.4-3.6 3.6 3.8"/></svg><span data-at="attachImage"></span></button>
+        <button type="button" id="attachVideoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg><span data-at="attachVideo"></span></button>
+        <button type="button" id="attachFileBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8L19 7.5V21.5H6z"/><path d="M14 2.5v5h5"/></svg><span data-at="attachFile"></span></button>
         <button type="button" id="attachLinkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg><span data-at="attachLink"></span></button>
       </div>
       <div class="chat-chip-row" id="chatImgChipRow" hidden>
@@ -1689,6 +1701,8 @@
         <div class="chat-link-row"><input type="url" dir="ltr" id="messageLink" placeholder="https://…"><button type="button" class="chat-chip-remove" id="chatLinkRemove" aria-label="সরান" data-at-aria="removeAttach">✕</button></div>
       </div>
       <input type="file" id="messageImage" accept="image/*" hidden>
+      <input type="file" id="messageVideo" accept="video/mp4,video/webm,video/quicktime" hidden>
+      <input type="file" id="messageFile" accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,text/plain" hidden>
       <div class="voice-rec-row" id="voiceRecRow" hidden></div>
       <div class="chat-input-row">
         <button type="button" class="chat-attach-btn" id="chatAttachBtn" aria-label="Link / ছবি যোগ করুন" data-at-aria="attach" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></button>
@@ -3587,7 +3601,7 @@ function startSite(){
       emptyHint:'শীঘ্রই নতুন লেখা আসবে, ইনশাআল্লাহ।',deleted:'মুছে ফেলা হয়েছে।',updated:'আপডেট হয়েছে।',
       waitComment:'একটু অপেক্ষা করুন — দুটি মন্তব্যের মাঝে অন্তত ২০ সেকেন্ড বিরতি দিন।',
       duplicateComment:'একই মন্তব্য আবার পাঠানো যাবে না।',
-      bio:'জ্ঞানের ছাত্র',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'Link / ছবি যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'অ্যাডমিন ভিউ থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।',chatStatus:'সাধারণত দ্রুত উত্তর দেন',today:'আজ',yesterday:'গতকাল',newMessages:'নতুন বার্তা',attachImage:'ছবি',attachLink:'লিংক',removeAttach:'সরান',chatEmptyHint:'কিছু জানতে চাইলে প্রথম বার্তাটা লিখে পাঠান।',searchConvo:'নাম বা বার্তা খুঁজুন…',unreadOnly:'শুধু অপঠিত',noConvoFound:'কোনো কথোপকথন পাওয়া যায়নি।',photoMsg:'ছবি',relNow:'এখন',relMin:'{n} মি.',relHour:'{n} ঘণ্টা',viewImage:'ছবি বড় করে দেখুন',msgCount:'{n}টি বার্তা',myProfile:'আমার প্রোফাইল',profileBioPh:'নিজের সম্পর্কে এক লাইনে লিখুন…',removePhoto:'ছবি সরান',profileHint:'ছবি ও ছোট পরিচিতি মন্তব্য ও বার্তায় আপনার নামের পাশে দেখা যাবে।',profileSaveFailed:'প্রোফাইল সংরক্ষণ হয়নি। আবার চেষ্টা করুন।',profileNameRequired:'নাম দিন।',profilePartial:'নাম সংরক্ষিত হয়েছে, কিন্তু ছবি/bio এখনো চালু হয়নি।'},
+      bio:'জ্ঞানের ছাত্র',rss:'RSS ফিড',seen:'দেখা হয়েছে',sent:'পাঠানো হয়েছে',typeMessage:'বার্তা লিখুন…',conversations:'কথোপকথন',backToList:'তালিকায় ফিরুন',attach:'ছবি / ভিডিও / ফাইল যোগ করুন',editAbout:'পরিচিতি এডিট করুন',aboutName:'নাম',aboutBio:'ছোট পরিচিতি (bio)',aboutText:'বিস্তারিত পরিচিতি',aboutPhotoUrl:'ছবির URL',aboutPhotoUpload:'Phone থেকে ছবি বাছুন',aboutUploading:'ছবি upload হচ্ছে…',aboutUploadFailed:'ছবি upload হয়নি। আবার চেষ্টা করুন।',aboutPhotoBadFormat:'এই ছবিটা পড়া যায়নি। অন্য ছবি বাছুন (JPG/PNG হলে ভালো)।',aboutPhotoHint:'উপরে phone থেকে ছবি বাছলেই হবে। অথবা ছবির link দিন; profile.jpg লিখলে সাইটের নিজের ছবি থাকবে।',aboutEditHint:'অ্যাডমিন ভিউ থেকে এখানে পরিচিতি যোগ/এডিট করা যাবে — নাম, ছবি, ছোট পরিচিতি ও বিস্তারিত লেখা।',aboutLangNote:'এখন {lang} ভাষার লেখা এডিট হচ্ছে। অন্য ভাষার লেখা বদলাতে উপরে ভাষা switch করে আবার এডিট করুন।',chatStatus:'সাধারণত দ্রুত উত্তর দেন',today:'আজ',yesterday:'গতকাল',newMessages:'নতুন বার্তা',attachImage:'ছবি',attachLink:'লিংক',removeAttach:'সরান',chatEmptyHint:'কিছু জানতে চাইলে প্রথম বার্তাটা লিখে পাঠান।',searchConvo:'নাম বা বার্তা খুঁজুন…',unreadOnly:'শুধু অপঠিত',noConvoFound:'কোনো কথোপকথন পাওয়া যায়নি।',photoMsg:'ছবি',relNow:'এখন',relMin:'{n} মি.',relHour:'{n} ঘণ্টা',viewImage:'ছবি বড় করে দেখুন',msgCount:'{n}টি বার্তা',myProfile:'আমার প্রোফাইল',profileBioPh:'নিজের সম্পর্কে এক লাইনে লিখুন…',removePhoto:'ছবি সরান',profileHint:'ছবি ও ছোট পরিচিতি মন্তব্য ও বার্তায় আপনার নামের পাশে দেখা যাবে।',profileSaveFailed:'প্রোফাইল সংরক্ষণ হয়নি। আবার চেষ্টা করুন।',profileNameRequired:'নাম দিন।',profilePartial:'নাম সংরক্ষিত হয়েছে, কিন্তু ছবি/bio এখনো চালু হয়নি।'},
     en:{normalView:'Normal view',adminView:'Admin view',add:'Add',edit:'Edit',close:'Close',
       savedItems:'Saved',saveItem:'Save',savedItem:'Saved',unsavedItem:'Removed from saved',
       loginToSave:'Please log in to save.',noSaved:'Nothing saved yet. Tap “Save” on a writing you like.',
@@ -3602,7 +3616,7 @@ function startSite(){
       emptyHint:'New writings are coming soon, in shaa Allah.',deleted:'Deleted.',updated:'Updated.',
       waitComment:'Please wait — leave at least 20 seconds between comments.',
       duplicateComment:'The same comment cannot be sent again.',
-      bio:'Student of knowledge',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add link / image',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.',chatStatus:'Usually replies soon',today:'Today',yesterday:'Yesterday',newMessages:'New messages',attachImage:'Photo',attachLink:'Link',removeAttach:'Remove',chatEmptyHint:'Write your first message below to start.',searchConvo:'Search name or message…',unreadOnly:'Unread only',noConvoFound:'No conversations found.',photoMsg:'Photo',relNow:'now',relMin:'{n}m',relHour:'{n}h',viewImage:'View image larger',msgCount:'{n} messages',myProfile:'My profile',profileBioPh:'Write one line about yourself…',removePhoto:'Remove photo',profileHint:'Your photo and short bio will appear next to your name in comments and messages.',profileSaveFailed:'Profile could not be saved. Please try again.',profileNameRequired:'Please enter your name.',profilePartial:'Name saved, but photo/bio is not enabled yet.'},
+      bio:'Student of knowledge',rss:'RSS feed',seen:'Seen',sent:'Sent',typeMessage:'Type a message…',conversations:'Conversations',backToList:'Back to list',attach:'Add photo / video / file',editAbout:'Edit About',aboutName:'Name',aboutBio:'Short bio',aboutText:'About text',aboutPhotoUrl:'Photo URL',aboutPhotoUpload:'Choose photo from phone',aboutUploading:'Uploading photo…',aboutUploadFailed:'Photo upload failed. Please try again.',aboutPhotoBadFormat:'This photo could not be read. Please choose another (JPG/PNG works best).',aboutPhotoHint:'Choose a photo from your phone above, or paste an image link; profile.jpg keeps the site photo.',aboutEditHint:'In Admin view you can add/edit the About section here — name, photo, short bio and longer text.',aboutLangNote:'You are editing the {lang} text. Switch the language above and edit again to change another language.',chatStatus:'Usually replies soon',today:'Today',yesterday:'Yesterday',newMessages:'New messages',attachImage:'Photo',attachLink:'Link',removeAttach:'Remove',chatEmptyHint:'Write your first message below to start.',searchConvo:'Search name or message…',unreadOnly:'Unread only',noConvoFound:'No conversations found.',photoMsg:'Photo',relNow:'now',relMin:'{n}m',relHour:'{n}h',viewImage:'View image larger',msgCount:'{n} messages',myProfile:'My profile',profileBioPh:'Write one line about yourself…',removePhoto:'Remove photo',profileHint:'Your photo and short bio will appear next to your name in comments and messages.',profileSaveFailed:'Profile could not be saved. Please try again.',profileNameRequired:'Please enter your name.',profilePartial:'Name saved, but photo/bio is not enabled yet.'},
     ur:{normalView:'عام منظر',adminView:'ایڈمن منظر',add:'شامل کریں',edit:'ترمیم',close:'بند کریں',
       savedItems:'محفوظ',saveItem:'محفوظ کریں',savedItem:'محفوظ ہو گیا',unsavedItem:'محفوظ سے ہٹا دیا گیا',
       loginToSave:'محفوظ کرنے کے لیے پہلے لاگ ان کریں۔',noSaved:'ابھی کچھ محفوظ نہیں۔ پسندیدہ تحریر پر ”محفوظ کریں“ دبائیں۔',
@@ -3617,7 +3631,7 @@ function startSite(){
       emptyHint:'نئی تحریریں جلد آئیں گی، ان شاء اللہ۔',deleted:'حذف ہو گیا۔',updated:'اپ ڈیٹ ہو گیا۔',
       waitComment:'ذرا انتظار کریں — دو تبصروں کے درمیان کم از کم 20 سیکنڈ کا وقفہ دیں۔',
       duplicateComment:'ایک ہی تبصرہ دوبارہ نہیں بھیجا جا سکتا۔',
-      bio:'طالبِ علم',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'لنک / تصویر شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'اوپر فون سے تصویر منتخب کریں، یا تصویر کا لنک دیں؛ profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغام',myProfile:'میرا پروفائل',profileBioPh:'اپنے بارے میں ایک سطر لکھیں…',removePhoto:'تصویر ہٹائیں',profileHint:'آپ کی تصویر اور مختصر تعارف تبصروں اور پیغامات میں آپ کے نام کے ساتھ نظر آئے گا۔',profileSaveFailed:'پروفائل محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔',profileNameRequired:'نام لکھیں۔',profilePartial:'نام محفوظ ہو گیا، لیکن تصویر/bio ابھی فعال نہیں۔'},
+      bio:'طالبِ علم',rss:'RSS فیڈ',seen:'دیکھا گیا',sent:'بھیجا گیا',typeMessage:'پیغام لکھیں…',conversations:'گفتگو',backToList:'فہرست پر واپس',attach:'تصویر / ویڈیو / فائل شامل کریں',editAbout:'تعارف میں ترمیم کریں',aboutName:'نام',aboutBio:'مختصر تعارف',aboutText:'تفصیلی تعارف',aboutPhotoUrl:'تصویر کا URL',aboutPhotoUpload:'فون سے تصویر منتخب کریں',aboutUploading:'تصویر اپ لوڈ ہو رہی ہے…',aboutUploadFailed:'تصویر اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',aboutPhotoBadFormat:'یہ تصویر پڑھی نہیں جا سکی۔ دوسری تصویر منتخب کریں (JPG/PNG بہتر ہے)۔',aboutPhotoHint:'اوپر فون سے تصویر منتخب کریں، یا تصویر کا لنک دیں؛ profile.jpg لکھیں تو سائٹ کی اپنی تصویر رہے گی۔',aboutEditHint:'ایڈمن منظر سے یہاں تعارف شامل/ترمیم کیا جا سکتا ہے — نام، تصویر، مختصر تعارف اور تفصیلی متن۔',aboutLangNote:'اب {lang} زبان کا متن ترمیم ہو رہا ہے۔ دوسری زبان کے لیے اوپر زبان بدل کر دوبارہ ترمیم کریں۔',chatStatus:'عام طور پر جلد جواب دیتے ہیں',today:'آج',yesterday:'کل',newMessages:'نئے پیغامات',attachImage:'تصویر',attachLink:'لنک',removeAttach:'ہٹائیں',chatEmptyHint:'پہلا پیغام نیچے لکھ کر بھیجیں۔',searchConvo:'نام یا پیغام تلاش کریں…',unreadOnly:'صرف ناخواندہ',noConvoFound:'کوئی گفتگو نہیں ملی۔',photoMsg:'تصویر',relNow:'ابھی',relMin:'{n} منٹ',relHour:'{n} گھنٹے',viewImage:'تصویر بڑی دیکھیں',msgCount:'{n} پیغام',myProfile:'میرا پروفائل',profileBioPh:'اپنے بارے میں ایک سطر لکھیں…',removePhoto:'تصویر ہٹائیں',profileHint:'آپ کی تصویر اور مختصر تعارف تبصروں اور پیغامات میں آپ کے نام کے ساتھ نظر آئے گا۔',profileSaveFailed:'پروفائل محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔',profileNameRequired:'نام لکھیں۔',profilePartial:'نام محفوظ ہو گیا، لیکن تصویر/bio ابھی فعال نہیں۔'},
     ar:{normalView:'العرض العادي',adminView:'عرض المشرف',add:'أضف',edit:'حرّر',close:'إغلاق',
       savedItems:'المحفوظة',saveItem:'احفظ',savedItem:'تم الحفظ',unsavedItem:'أُزيل من المحفوظة',
       loginToSave:'سجّل الدخول للحفظ.',noSaved:'لا شيء محفوظ بعد. اضغط «احفظ» على كتابة تعجبك.',
@@ -3632,7 +3646,7 @@ function startSite(){
       emptyHint:'كتابات جديدة قادمة قريبًا إن شاء الله.',deleted:'تم الحذف.',updated:'تم التحديث.',
       waitComment:'انتظر قليلًا — اترك 20 ثانية على الأقل بين التعليقات.',
       duplicateComment:'لا يمكن إرسال التعليق نفسه مرة أخرى.',
-      bio:'طالب للعلم',rss:'موجز RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف رابطًا / صورة',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'اختر صورة من الهاتف في الأعلى، أو ضع رابط صورة؛ واكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'الرسائل: {n}',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
+      bio:'طالب للعلم',rss:'موجز RSS',seen:'تمت المشاهدة',sent:'تم الإرسال',typeMessage:'اكتب رسالة…',conversations:'المحادثات',backToList:'عودة إلى القائمة',attach:'أضف صورة / فيديو / ملفًا',editAbout:'حرّر النبذة',aboutName:'الاسم',aboutBio:'نبذة قصيرة',aboutText:'نص النبذة',aboutPhotoUrl:'رابط الصورة',aboutPhotoUpload:'اختر صورة من الهاتف',aboutUploading:'جارٍ رفع الصورة…',aboutUploadFailed:'فشل رفع الصورة. حاول مرة أخرى.',aboutPhotoBadFormat:'تعذّرت قراءة هذه الصورة. اختر صورة أخرى (JPG/PNG أفضل).',aboutPhotoHint:'اختر صورة من الهاتف في الأعلى، أو ضع رابط صورة؛ واكتب profile.jpg للإبقاء على صورة الموقع.',aboutEditHint:'في عرض المشرف يمكنك إضافة/تحرير قسم النبذة هنا — الاسم والصورة والنبذة القصيرة والنص الطويل.',aboutLangNote:'أنت تحرّر نص {lang} الآن. بدّل اللغة في الأعلى وحرّر مجددًا لتغيير لغة أخرى.',chatStatus:'يرد عادةً قريبًا',today:'اليوم',yesterday:'أمس',newMessages:'رسائل جديدة',attachImage:'صورة',attachLink:'رابط',removeAttach:'إزالة',chatEmptyHint:'اكتب رسالتك الأولى في الأسفل للبدء.',searchConvo:'ابحث بالاسم أو الرسالة…',unreadOnly:'غير المقروءة فقط',noConvoFound:'لا محادثات.',photoMsg:'صورة',relNow:'الآن',relMin:'{n} د',relHour:'{n} س',viewImage:'عرض الصورة أكبر',msgCount:'الرسائل: {n}',myProfile:'ملفي الشخصي',profileBioPh:'اكتب سطرًا واحدًا عن نفسك…',removePhoto:'إزالة الصورة',profileHint:'ستظهر صورتك ونبذتك القصيرة بجانب اسمك في التعليقات والرسائل.',profileSaveFailed:'تعذّر حفظ الملف الشخصي. حاول مرة أخرى.',profileNameRequired:'أدخل اسمك.',profilePartial:'تم حفظ الاسم، لكن الصورة/النبذة غير مفعّلة بعد.'}
   };
 
   var NEW_STRINGS = {
@@ -3650,10 +3664,10 @@ function startSite(){
   };
 
   var VOICE_STRINGS = {
-    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',installAndroid:'ইনস্টল করতে browser-এর মেনু (⋮) থেকে “Install app” বা “Add to Home screen” বাছুন।',installInApp:'ইনস্টল করতে এই পেজটি Chrome বা Safari browser-এ খুলুন, তারপর মেনু থেকে “Install app” / “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন',emailUpdatesTitle:'Email-এ আপডেট',emailUpdatesText:'নতুন লেখা প্রকাশিত হলে আপনার অ্যাকাউন্টের email-এ জানানো হবে। যেকোনো সময় এখান থেকে বন্ধ করতে পারবেন।',emailOptInLabel:'Email-এ আপডেট পেতে চাই',emailOptInOn:'ঠিক আছে। আপনার email-এ একটি confirmation email যাবে—সেটিতে confirm করলেই email আপডেট চালু হবে।',emailOptInOff:'Email আপডেট বন্ধ করা হয়েছে।',emailOptFailed:'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',emailAskTitle:'Email-এ আপডেট পেতে চান?',emailAskText:'নতুন লেখা প্রকাশিত হলে আপনার email-এ জানানো হবে। পরে প্রোফাইল থেকে বন্ধও করতে পারবেন।',emailAskYes:'হ্যাঁ, চাই',emailAskNo:'না, ধন্যবাদ',emailConfirmNote:'চালু আছে। Confirmation email-এ confirm না করে থাকলে inbox (spam-সহ) দেখুন।'},
-    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',installAndroid:'To install, open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.',installInApp:'To install, open this page in Chrome or Safari, then choose “Install app” / “Add to Home Screen” from the menu.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again',emailUpdatesTitle:'Email updates',emailUpdatesText:'Get an email at your account address when a new writing is published. You can turn this off here anytime.',emailOptInLabel:'I want email updates',emailOptInOn:'Done. A confirmation email will be sent to your address — confirm it to start email updates.',emailOptInOff:'Email updates turned off.',emailOptFailed:'Could not save. Please try again.',emailAskTitle:'Want email updates?',emailAskText:'Get an email when a new writing is published. You can turn this off later in your profile.',emailAskYes:'Yes, please',emailAskNo:'No, thanks',emailConfirmNote:'On. If you have not confirmed yet, check your inbox (including spam) for the confirmation email.'},
-    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',installAndroid:'انسٹال کرنے کے لیے browser کے مینو (⋮) سے “Install app” یا “Add to Home screen” منتخب کریں۔',installInApp:'انسٹال کرنے کے لیے یہ صفحہ Chrome یا Safari میں کھولیں، پھر مینو سے “Install app” / “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں',emailUpdatesTitle:'ای میل اپڈیٹس',emailUpdatesText:'نئی تحریر شائع ہونے پر آپ کے اکاؤنٹ ای میل پر اطلاع جائے گی۔ یہاں سے کسی بھی وقت بند کر سکتے ہیں۔',emailOptInLabel:'میں ای میل اپڈیٹس چاہتا ہوں',emailOptInOn:'ٹھیک ہے۔ آپ کے ای میل پر confirmation ای میل جائے گی—اس کی تصدیق کرتے ہی ای میل اپڈیٹس فعال ہو جائیں گی۔',emailOptInOff:'ای میل اپڈیٹس بند کر دی گئیں۔',emailOptFailed:'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',emailAskTitle:'ای میل اپڈیٹس چاہتے ہیں؟',emailAskText:'نئی تحریر شائع ہونے پر آپ کے ای میل پر اطلاع جائے گی۔ بعد میں پروفائل سے بند بھی کر سکتے ہیں۔',emailAskYes:'جی ہاں',emailAskNo:'نہیں، شکریہ',emailConfirmNote:'فعال ہے۔ اگر ابھی تصدیق نہیں کی تو inbox (spam سمیت) میں confirmation ای میل دیکھیں۔'},
-    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',installAndroid:'للتثبيت افتح قائمة المتصفح (⋮) واختر «Install app» أو «Add to Home screen».',installInApp:'للتثبيت افتح هذه الصفحة في Chrome أو Safari ثم اختر «Install app» / «Add to Home Screen» من القائمة.',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا',emailUpdatesTitle:'تحديثات البريد الإلكتروني',emailUpdatesText:'سيصلك بريد إلى عنوان حسابك عند نشر كتابة جديدة. يمكنك إيقاف هذا من هنا في أي وقت.',emailOptInLabel:'أريد تحديثات بالبريد الإلكتروني',emailOptInOn:'تم. ستصلك رسالة تأكيد إلى بريدك — أكّدها لبدء تحديثات البريد الإلكتروني.',emailOptInOff:'تم إيقاف تحديثات البريد الإلكتروني.',emailOptFailed:'تعذّر الحفظ. حاول مرة أخرى.',emailAskTitle:'هل تريد تحديثات بالبريد الإلكتروني؟',emailAskText:'سيصلك بريد عند نشر كتابة جديدة. يمكنك إيقاف هذا لاحقًا من ملفك الشخصي.',emailAskYes:'نعم، أريد',emailAskNo:'لا، شكرًا',emailConfirmNote:'مفعّل. إن لم تؤكّد بعد، تفقّد بريدك (بما فيه الرسائل غير المرغوبة) بحثًا عن رسالة التأكيد.'}
+    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',installAndroid:'ইনস্টল করতে browser-এর মেনু (⋮) থেকে “Install app” বা “Add to Home screen” বাছুন।',installInApp:'ইনস্টল করতে এই পেজটি Chrome বা Safari browser-এ খুলুন, তারপর মেনু থেকে “Install app” / “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',attachVideo:'ভিডিও',attachFile:'ফাইল',videoMsg:'ভিডিও',fileMsg:'ফাইল',fullscreen:'পূর্ণ পর্দা',exitFullscreen:'পূর্ণ পর্দা থেকে বের হন',fileTooBig:'ফাইলটি ২৫MB-এর বেশি। ছোট ফাইল পাঠান।',badFile:'এই ধরনের ফাইল পাঠানো যাবে না। ছবি, ভিডিও, PDF বা লেখার ফাইল পাঠান।',downloadFile:'ফাইলটি নামান',voiceFailed:'ভয়েসটি চালানো যায়নি। আবার চাপ দিন।',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন',emailUpdatesTitle:'Email-এ আপডেট',emailUpdatesText:'নতুন লেখা প্রকাশিত হলে আপনার অ্যাকাউন্টের email-এ জানানো হবে। যেকোনো সময় এখান থেকে বন্ধ করতে পারবেন।',emailOptInLabel:'Email-এ আপডেট পেতে চাই',emailOptInOn:'ঠিক আছে। আপনার email-এ একটি confirmation email যাবে—সেটিতে confirm করলেই email আপডেট চালু হবে।',emailOptInOff:'Email আপডেট বন্ধ করা হয়েছে।',emailOptFailed:'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',emailAskTitle:'Email-এ আপডেট পেতে চান?',emailAskText:'নতুন লেখা প্রকাশিত হলে আপনার email-এ জানানো হবে। পরে প্রোফাইল থেকে বন্ধও করতে পারবেন।',emailAskYes:'হ্যাঁ, চাই',emailAskNo:'না, ধন্যবাদ',emailConfirmNote:'চালু আছে। Confirmation email-এ confirm না করে থাকলে inbox (spam-সহ) দেখুন।'},
+    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',installAndroid:'To install, open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.',installInApp:'To install, open this page in Chrome or Safari, then choose “Install app” / “Add to Home Screen” from the menu.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',attachVideo:'Video',attachFile:'File',videoMsg:'Video',fileMsg:'File',fullscreen:'Full screen',exitFullscreen:'Exit full screen',fileTooBig:'This file is over 25MB. Please send a smaller file.',badFile:'This file type cannot be sent. Send a photo, video, PDF or text file.',downloadFile:'Download file',voiceFailed:'The voice message could not be played. Tap again.',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again',emailUpdatesTitle:'Email updates',emailUpdatesText:'Get an email at your account address when a new writing is published. You can turn this off here anytime.',emailOptInLabel:'I want email updates',emailOptInOn:'Done. A confirmation email will be sent to your address — confirm it to start email updates.',emailOptInOff:'Email updates turned off.',emailOptFailed:'Could not save. Please try again.',emailAskTitle:'Want email updates?',emailAskText:'Get an email when a new writing is published. You can turn this off later in your profile.',emailAskYes:'Yes, please',emailAskNo:'No, thanks',emailConfirmNote:'On. If you have not confirmed yet, check your inbox (including spam) for the confirmation email.'},
+    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',installAndroid:'انسٹال کرنے کے لیے browser کے مینو (⋮) سے “Install app” یا “Add to Home screen” منتخب کریں۔',installInApp:'انسٹال کرنے کے لیے یہ صفحہ Chrome یا Safari میں کھولیں، پھر مینو سے “Install app” / “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',attachVideo:'ویڈیو',attachFile:'فائل',videoMsg:'ویڈیو',fileMsg:'فائل',fullscreen:'پوری سکرین',exitFullscreen:'پوری سکرین سے باہر نکلیں',fileTooBig:'یہ فائل 25MB سے بڑی ہے۔ چھوٹی فائل بھیجیں۔',badFile:'اس قسم کی فائل نہیں بھیجی جا سکتی۔ تصویر، ویڈیو، PDF یا متنی فائل بھیجیں۔',downloadFile:'فائل ڈاؤن لوڈ کریں',voiceFailed:'آواز چل نہیں سکی۔ دوبارہ دبائیں۔',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں',emailUpdatesTitle:'ای میل اپڈیٹس',emailUpdatesText:'نئی تحریر شائع ہونے پر آپ کے اکاؤنٹ ای میل پر اطلاع جائے گی۔ یہاں سے کسی بھی وقت بند کر سکتے ہیں۔',emailOptInLabel:'میں ای میل اپڈیٹس چاہتا ہوں',emailOptInOn:'ٹھیک ہے۔ آپ کے ای میل پر confirmation ای میل جائے گی—اس کی تصدیق کرتے ہی ای میل اپڈیٹس فعال ہو جائیں گی۔',emailOptInOff:'ای میل اپڈیٹس بند کر دی گئیں۔',emailOptFailed:'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',emailAskTitle:'ای میل اپڈیٹس چاہتے ہیں؟',emailAskText:'نئی تحریر شائع ہونے پر آپ کے ای میل پر اطلاع جائے گی۔ بعد میں پروفائل سے بند بھی کر سکتے ہیں۔',emailAskYes:'جی ہاں',emailAskNo:'نہیں، شکریہ',emailConfirmNote:'فعال ہے۔ اگر ابھی تصدیق نہیں کی تو inbox (spam سمیت) میں confirmation ای میل دیکھیں۔'},
+    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',installAndroid:'للتثبيت افتح قائمة المتصفح (⋮) واختر «Install app» أو «Add to Home screen».',installInApp:'للتثبيت افتح هذه الصفحة في Chrome أو Safari ثم اختر «Install app» / «Add to Home Screen» من القائمة.',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',attachVideo:'فيديو',attachFile:'ملف',videoMsg:'فيديو',fileMsg:'ملف',fullscreen:'ملء الشاشة',exitFullscreen:'الخروج من ملء الشاشة',fileTooBig:'هذا الملف أكبر من 25MB. أرسل ملفًا أصغر.',badFile:'لا يمكن إرسال هذا النوع من الملفات. أرسل صورة أو فيديو أو PDF أو ملفًا نصيًا.',downloadFile:'نزّل الملف',voiceFailed:'تعذّر تشغيل الرسالة الصوتية. اضغط مرة أخرى.',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا',emailUpdatesTitle:'تحديثات البريد الإلكتروني',emailUpdatesText:'سيصلك بريد إلى عنوان حسابك عند نشر كتابة جديدة. يمكنك إيقاف هذا من هنا في أي وقت.',emailOptInLabel:'أريد تحديثات بالبريد الإلكتروني',emailOptInOn:'تم. ستصلك رسالة تأكيد إلى بريدك — أكّدها لبدء تحديثات البريد الإلكتروني.',emailOptInOff:'تم إيقاف تحديثات البريد الإلكتروني.',emailOptFailed:'تعذّر الحفظ. حاول مرة أخرى.',emailAskTitle:'هل تريد تحديثات بالبريد الإلكتروني؟',emailAskText:'سيصلك بريد عند نشر كتابة جديدة. يمكنك إيقاف هذا لاحقًا من ملفك الشخصي.',emailAskYes:'نعم، أريد',emailAskNo:'لا، شكرًا',emailConfirmNote:'مفعّل. إن لم تؤكّد بعد، تفقّد بريدك (بما فيه الرسائل غير المرغوبة) بحثًا عن رسالة التأكيد.'}
   };
   function friendlyError(err){
     if (err && typeof console !== 'undefined' && console.error)
@@ -3769,6 +3783,12 @@ function startSite(){
       copy: [['rect', { x:'9', y:'9', width:'11', height:'11', rx:'2' }],['path', { d:'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }]],
       heart: [['path', { d:'M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2z' }]],
       comment: [['path', { d:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z' }]],
+      expand: [['path', { d:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' }]],
+      compress: [['path', { d:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' }]],
+      file: [['path', { d:'M6 2.5h8L19 7.5V21.5H6z' }],['path', { d:'M14 2.5v5h5' }]],
+      video: [['rect', { x:'2.5', y:'6', width:'13', height:'12', rx:'2.5' }],['path', { d:'M15.5 10.5l6-3.5v10l-6-3.5' }]],
+      image: [['rect', { x:'3', y:'4', width:'18', height:'16', rx:'2.5' }],['circle', { cx:'8.6', cy:'9.4', r:'1.7' }],['path', { d:'M4.5 18.5l4.8-4.8 3.2 3.2 3.4-3.6 3.6 3.8' }]],
+      attach: [['path', { d:'M20.5 11.8l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4l8.4-8.4a3.5 3.5 0 0 1 4.9 4.9l-8.3 8.3a1.7 1.7 0 1 1-2.4-2.4l7.6-7.6' }]],
       info: [['circle', { cx:'12', cy:'12', r:'9' }],
              ['line', { x1:'12', y1:'11', x2:'12', y2:'16' }],
              ['circle', { cx:'12', cy:'8', r:'0.6', fill:'currentColor' }]]
@@ -4246,6 +4266,33 @@ function startSite(){
       form.addEventListener('submit', function(event){
         event.preventDefault();
         var text = area.value.trim();
+        if (!text && pendingAttach){
+          sendBtn.disabled = true;
+          ensureStarter().then(function(lastMessage){
+            return uploadAttach(pendingAttach).then(function(marker){
+              return sb.from('message_replies').insert({
+                message_id: lastMessage.id,
+                admin_id: currentUser.id, body: marker
+              });
+            });
+          }).then(function(res){
+            if (res && res.error) throw res.error;
+            pendingAttach = null;
+            attachInput.value = '';
+            chipRow.hidden = true;
+            note.hidden = true;
+            showToast(at('replySent'));
+            load(true);
+          }).catch(function(err){
+            sendBtn.disabled = false;
+            note.textContent =
+              err && err.message === 'fileTooBig' ? at('fileTooBig')
+              : err && err.message === 'badFile' ? at('badFile')
+              : friendlyError(err);
+            note.className = 'form-msg error'; note.hidden = false;
+          });
+          return;
+        }
         if (!text){
           note.textContent = at('replyEmpty');
           note.className = 'form-msg error';
@@ -4468,6 +4515,122 @@ function startSite(){
     if (!rest) return null;
     return { stored: rest, dur: dur };
   }
+  /* Attachments (2026-12-31): marker in messages.image_url /
+     message_replies.body = "attach:<kind>:<stored>|<name>",
+     kind = image|video|file, stored = private:<path> like voice. */
+  function parseAttach(value){
+    if (!value || typeof value !== 'string') return null;
+    if (value.indexOf('attach:') !== 0) return null;
+    var rest = value.slice(7);
+    var colon = rest.indexOf(':');
+    if (colon < 0) return null;
+    var kind = rest.slice(0, colon);
+    rest = rest.slice(colon + 1);
+    var bar = rest.lastIndexOf('|');
+    var name = '';
+    if (bar > 0){ name = rest.slice(bar + 1); rest = rest.slice(0, bar); }
+    if (!rest || ['image','video','file'].indexOf(kind) === -1)
+      return null;
+    try { name = decodeURIComponent(name); } catch (e) {}
+    return { kind: kind, stored: rest, name: name };
+  }
+  var ATTACH_MAX = 25 * 1024 * 1024;
+  function attachKindOf(file){
+    var t = (file && file.type) || '';
+    if (/^image\//.test(t)) return 'image';
+    if (/^video\/(mp4|webm|quicktime|x-m4v)$/.test(t)) return 'video';
+    if (/^(application\/pdf|text\/plain|application\/msword|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml|spreadsheetml|presentationml)\..*|application\/vnd\.ms-(excel|powerpoint))$/.test(t))
+      return 'file';
+    return '';
+  }
+  function uploadAttach(file){
+    return new Promise(function(resolve, reject){
+      if (!sb || !currentUser){ reject(new Error('login')); return; }
+      var kind = attachKindOf(file);
+      if (!kind){ reject(new Error('badFile')); return; }
+      if (file.size > ATTACH_MAX){ reject(new Error('fileTooBig')); return; }
+      var ext = ((file.name || 'file').split('.').pop() || 'bin')
+        .toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+      var path = currentUser.id + '/' + kind + '-' + Date.now() + '-' +
+        Math.random().toString(36).slice(2, 9) + '.' + ext;
+      uploadMessageImage(file, path, function(err, stored){
+        if (err){ reject(err); return; }
+        resolve('attach:' + kind + ':' + stored + '|' +
+          encodeURIComponent(file.name || kind));
+      });
+    });
+  }
+  function attachNode(att){
+    if (att.kind === 'image'){
+      var imgBtn = el('button', 'chat-img-btn');
+      imgBtn.type = 'button';
+      imgBtn.setAttribute('aria-label', at('viewImage'));
+      var img = document.createElement('img');
+      img.className = 'chat-img'; img.alt = ''; img.loading = 'lazy';
+      var resolved = '';
+      setMessageImage(img, att.stored, function(url){ resolved = url; });
+      imgBtn.appendChild(img);
+      imgBtn.addEventListener('click', function(){
+        if (resolved) openChatLightbox(resolved);
+      });
+      return imgBtn;
+    }
+    if (att.kind === 'video'){
+      var vid = document.createElement('video');
+      vid.className = 'chat-video';
+      vid.controls = true;
+      vid.preload = 'metadata';
+      vid.setAttribute('playsinline', '');
+      resolveMessageImage(att.stored, function(url){
+        if (url) vid.src = url;
+      });
+      return vid;
+    }
+    var a = el('a', 'chat-file-chip');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', at('downloadFile'));
+    a.appendChild(svgIcon('file'));
+    a.appendChild(el('span', '', att.name || at('fileMsg')));
+    resolveMessageImage(att.stored, function(url){
+      if (url) a.href = url;
+    });
+    return a;
+  }
+  /* Fullscreen for chat/panel: native API + CSS fallback (PWA/iOS). */
+  function fullscreenBtn(target){
+    var btn = el('button', 'chat-fs-btn');
+    btn.type = 'button';
+    function paint(){
+      var on = target.classList.contains('msg-fullscreen') ||
+        document.fullscreenElement === target;
+      btn.textContent = '';
+      btn.appendChild(svgIcon(on ? 'compress' : 'expand'));
+      btn.setAttribute('aria-label',
+        on ? at('exitFullscreen') : at('fullscreen'));
+      btn.title = btn.getAttribute('aria-label');
+    }
+    btn.addEventListener('click', function(){
+      var on = target.classList.contains('msg-fullscreen') ||
+        document.fullscreenElement === target;
+      if (on){
+        target.classList.remove('msg-fullscreen');
+        if (document.fullscreenElement && document.exitFullscreen)
+          document.exitFullscreen().catch(function(){});
+      } else {
+        target.classList.add('msg-fullscreen');
+        if (target.requestFullscreen)
+          target.requestFullscreen().catch(function(){});
+      }
+      paint();
+    });
+    document.addEventListener('fullscreenchange', function(){
+      if (!document.fullscreenElement)
+        target.classList.remove('msg-fullscreen');
+      paint();
+    });
+    paint();
+    return btn;
+  }
   function fmtDur(sec){
     sec = Math.max(0, Math.round(sec || 0));
     var m = Math.floor(sec / 60), r = sec % 60;
@@ -4499,9 +4662,22 @@ function startSite(){
     var durEl = el('span', 'voice-dur', fmtDur(voice.dur));
     var audio = document.createElement('audio');
     audio.preload = 'metadata';
-    resolveMessageImage(voice.stored, function(url){
-      if (url) audio.src = url;
-    });
+    audio.setAttribute('playsinline', '');
+    var voiceErr = el('span', 'voice-error');
+    voiceErr.hidden = true;
+    function loadVoiceSrc(cb){
+      /* Always resolve a FRESH signed URL on demand: a cached or
+         expired one is a common reason the other side hears
+         nothing. Clear the cache entry first. */
+      var info = messageImageInfo(voice.stored);
+      if (info && info.path)
+        delete signedImageCache[info.bucket + '/' + info.path];
+      resolveMessageImage(voice.stored, function(url){
+        if (url){ audio.src = url; }
+        if (cb) cb(url);
+      });
+    }
+    loadVoiceSrc();
     function paintBtn(){
       btn.textContent = '';
       btn.appendChild(svgIcon(audio.paused ? 'play' : 'pause'));
@@ -4527,19 +4703,49 @@ function startSite(){
     });
     audio.addEventListener('pause', paintBtn);
     audio.addEventListener('play', paintBtn);
+    var voiceRetried = false;
+    audio.addEventListener('error', function(){
+      if (!voiceRetried){
+        voiceRetried = true;
+        loadVoiceSrc(function(url){
+          if (url) audio.play().catch(function(){
+            voiceErr.textContent = at('voiceFailed');
+            voiceErr.hidden = false;
+            audio.controls = true;
+          });
+        });
+      } else {
+        voiceErr.textContent = at('voiceFailed');
+        voiceErr.hidden = false;
+        audio.controls = true;
+      }
+    });
     btn.addEventListener('click', function(){
-      if (!audio.src) return;
       if (audio.paused){
         if (currentVoiceAudio && currentVoiceAudio !== audio)
           currentVoiceAudio.pause();
         currentVoiceAudio = audio;
-        audio.play().catch(function(){});
+        voiceErr.hidden = true;
+        function tryPlay(){
+          audio.play().catch(function(){
+            loadVoiceSrc(function(url){
+              if (url) audio.play().catch(function(){
+                voiceErr.textContent = at('voiceFailed');
+                voiceErr.hidden = false;
+                audio.controls = true;
+              });
+            });
+          });
+        }
+        if (!audio.src) loadVoiceSrc(function(){ tryPlay(); });
+        else tryPlay();
       } else audio.pause();
     });
     wrap.appendChild(btn);
     wrap.appendChild(track);
     wrap.appendChild(durEl);
     wrap.appendChild(audio);
+    wrap.appendChild(voiceErr);
     return wrap;
   }
   function voiceSupported(){
@@ -5181,6 +5387,7 @@ function startSite(){
       bubble.appendChild(chatText);
     }
     if (item.voice) bubble.appendChild(voicePlayerNode(item.voice));
+    if (item.attach) bubble.appendChild(attachNode(item.attach));
     var link = safeHttpUrl(item.link);
     if (link){
       var a = el('a', 'chat-link-chip');
@@ -5244,7 +5451,7 @@ function startSite(){
     /* tap bubble: show time + react; long-press: reactions */
     var pressTimer = null, longPressed = false;
     bubble.addEventListener('pointerdown', function(ev){
-      if (ev.target.closest('a,button')) return;
+      if (ev.target.closest('a,button,video')) return;
       longPressed = false;
       pressTimer = setTimeout(function(){
         longPressed = true;
@@ -5259,7 +5466,7 @@ function startSite(){
       });
     });
     bubble.addEventListener('click', function(ev){
-      if (ev.target.closest('a,button') || longPressed) return;
+      if (ev.target.closest('a,button,video') || longPressed) return;
       document.querySelectorAll('.chat-row.show-meta')
         .forEach(function(r){ if (r !== wrap) r.classList.remove('show-meta'); });
       wrap.classList.toggle('show-meta');
@@ -5281,8 +5488,10 @@ function startSite(){
             ? ownAvatarUrl() : ''),
         userId: m.user_id, isAdmin: profileIsAdmin(pub),
         body: m.body || '', link: m.link_url,
-        image: parseVoice(m.image_url) ? '' : m.image_url,
+        image: (parseVoice(m.image_url) || parseAttach(m.image_url))
+          ? '' : m.image_url,
         voice: parseVoice(m.image_url),
+        attach: parseAttach(m.image_url),
         at: m.created_at, isRead: !!m.is_read, kind: 'message',
         id: m.id });
     });
@@ -5292,8 +5501,10 @@ function startSite(){
         name: (rpub && rpub.display_name) || 'Morsalin Sihab',
         avatarUrl: (rpub && rpub.avatar_url) || '',
         userId: r.admin_id, isAdmin: true,
-        body: parseVoice(r.body) ? '' : (r.body || ''),
+        body: (parseVoice(r.body) || parseAttach(r.body))
+          ? '' : (r.body || ''),
         voice: parseVoice(r.body),
+        attach: parseAttach(r.body),
         at: r.created_at, kind: 'reply', id: r.id });
     });
     items.sort(function(a, b){
@@ -6335,6 +6546,7 @@ function startSite(){
   /* ——— modern chat composer (user side) ——— */
   var chatImgObjectUrl = '';
   var chatUploadFile = null;
+  var chatUploadKind = 'image';
   function updateChatSendState(){
     var btn = document.getElementById('chatSendBtn');
     if (!btn) return;
@@ -6348,6 +6560,7 @@ function startSite(){
   }
   function resetChatComposer(){
     chatUploadFile = null;
+    chatUploadKind = 'image';
     var form = document.getElementById('messageForm');
     if (form) form.reset();
     document.getElementById('chatAttachMenu').hidden = true;
@@ -6420,6 +6633,10 @@ function startSite(){
       });
     });
     document.getElementById('messageClose').addEventListener('click', closeMessage);
+    var chatFsSlot = document.getElementById('chatFsSlot');
+    if (chatFsSlot && !chatFsSlot.firstChild)
+      chatFsSlot.appendChild(fullscreenBtn(
+        document.querySelector('#messageModal .modal')));
     setupVoiceRecorder({
       micBtn: document.getElementById('chatMicBtn'),
       row: document.getElementById('voiceRecRow'),
@@ -6466,6 +6683,40 @@ function startSite(){
       document.getElementById('chatLinkRow').hidden = false;
       document.getElementById('messageLink').focus();
     });
+    document.getElementById('attachVideoBtn').addEventListener('click', function(){
+      document.getElementById('chatAttachMenu').hidden = true;
+      document.getElementById('messageVideo').click();
+    });
+    document.getElementById('attachFileBtn').addEventListener('click', function(){
+      document.getElementById('chatAttachMenu').hidden = true;
+      document.getElementById('messageFile').click();
+    });
+    ['messageVideo', 'messageFile'].forEach(function(inputId){
+      document.getElementById(inputId)
+        .addEventListener('change', function(){
+          var file = this.files && this.files[0];
+          if (!file){ updateChatSendState(); return; }
+          var kind = attachKindOf(file);
+          if (!kind || kind === 'image'){
+            showMsg('messageMsg', at('badFile'), true);
+            this.value = ''; return;
+          }
+          if (file.size > ATTACH_MAX){
+            showMsg('messageMsg', at('fileTooBig'), true);
+            this.value = ''; return;
+          }
+          showMsg('messageMsg', '');
+          chatUploadFile = file;
+          chatUploadKind = kind;
+          var thumb = document.getElementById('chatImgChipThumb');
+          thumb.removeAttribute('src');
+          thumb.style.display = 'none';
+          document.getElementById('chatImgChipName').textContent =
+            file.name;
+          document.getElementById('chatImgChipRow').hidden = false;
+          updateChatSendState();
+        });
+    });
     document.getElementById('messageImage').addEventListener('change', function(){
       var file = this.files && this.files[0];
       if (!file){ updateChatSendState(); return; }
@@ -6477,11 +6728,13 @@ function startSite(){
         return;
       }
       showMsg('messageMsg', '');
+      chatUploadKind = 'image';
       function showPreview(blob, name){
         if (chatImgObjectUrl){
           try { URL.revokeObjectURL(chatImgObjectUrl); } catch (e) {}
         }
         chatImgObjectUrl = URL.createObjectURL(blob);
+        document.getElementById('chatImgChipThumb').style.display = '';
         document.getElementById('chatImgChipThumb').src =
           chatImgObjectUrl;
         document.getElementById('chatImgChipName').textContent = name;
@@ -6509,7 +6762,11 @@ function startSite(){
     });
     document.getElementById('chatImgChipRemove').addEventListener('click', function(){
       chatUploadFile = null;
+      chatUploadKind = 'image';
       document.getElementById('messageImage').value = '';
+      document.getElementById('messageVideo').value = '';
+      document.getElementById('messageFile').value = '';
+      document.getElementById('chatImgChipThumb').style.display = '';
       document.getElementById('chatImgChipRow').hidden = true;
       if (chatImgObjectUrl){
         try { URL.revokeObjectURL(chatImgObjectUrl); } catch (e) {}
@@ -6682,8 +6939,13 @@ function startSite(){
         (fileInput.files && fileInput.files[0]);
       var link = linkRaw ? safeHttpUrl(linkRaw) : '';
       if (linkRaw && !link){ showMsg('messageMsg', at('badLink'), true); return; }
-      if (file && file.size > 5 * 1024 * 1024){
+      if (file && chatUploadKind === 'image' &&
+          file.size > 5 * 1024 * 1024){
         showMsg('messageMsg', at('badImage'), true); return;
+      }
+      if (file && chatUploadKind !== 'image' &&
+          file.size > ATTACH_MAX){
+        showMsg('messageMsg', at('fileTooBig'), true); return;
       }
       if (!body && !link && !file){ showMsg('messageMsg', at('msgEmpty'), true); return; }
       var lastMsgAt = 0;
@@ -6721,6 +6983,19 @@ function startSite(){
         });
       }
       if (!file){ insert(''); return; }
+      if (chatUploadKind !== 'image'){
+        uploadAttach(file).then(function(marker){
+          insert(marker);
+        }).catch(function(err){
+          busy(form, false);
+          showMsg('messageMsg',
+            err && err.message === 'fileTooBig' ? at('fileTooBig')
+            : err && err.message === 'badFile' ? at('badFile')
+            : friendlyError(err), true);
+          updateChatSendState();
+        });
+        return;
+      }
       var ext = file.type === 'image/jpeg' ? 'jpg'
         : ((file._name || file.name || 'image.jpg').split('.').pop() ||
            'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
@@ -9249,6 +9524,8 @@ function startSite(){
     });
     head.appendChild(backBtn);
     head.appendChild(el('h2', '', at('messagePanel')));
+    head.appendChild(fullscreenBtn(
+      document.getElementById('view-messages')));
     if (unreadAdminCount > 0)
       head.appendChild(el('span', 'msg-panel-unread',
         formatNumber(unreadAdminCount)));
@@ -9384,7 +9661,11 @@ function startSite(){
           var previewEl = el('span', 'convo-preview');
           if (convo.last){
             var previewText = convo.last.body || convo.last.link ||
-              (convo.last.image && !convo.last.voice
+              (convo.last.attach
+                ? at(convo.last.attach.kind === 'video' ? 'videoMsg'
+                    : convo.last.attach.kind === 'file' ? 'fileMsg'
+                    : 'photoMsg')
+                : convo.last.image && !convo.last.voice
                 ? at('photoMsg') : '');
             if (convo.last.own)
               previewEl.appendChild(document.createTextNode('↩ '));
@@ -9501,7 +9782,76 @@ function startSite(){
       var voiceRow = el('div', 'voice-rec-row');
       voiceRow.hidden = true;
       form.appendChild(voiceRow);
+      var attachMenu = el('div', 'chat-attach-menu');
+      attachMenu.hidden = true;
+      var attachInput = document.createElement('input');
+      attachInput.type = 'file';
+      attachInput.hidden = true;
+      var pendingAttach = null;
+      var chipRow = el('div', 'chat-chip-row');
+      chipRow.hidden = true;
+      var chip = el('span', 'chat-img-chip');
+      var chipName = el('span', 'chat-chip-name');
+      var chipRemove = el('button', 'chat-chip-remove', '✕');
+      chipRemove.type = 'button';
+      chipRemove.setAttribute('aria-label', at('removeAttach'));
+      chipRemove.addEventListener('click', function(){
+        pendingAttach = null;
+        attachInput.value = '';
+        chipRow.hidden = true;
+        sendBtn.disabled = !area.value.trim();
+      });
+      chip.appendChild(chipName);
+      chip.appendChild(chipRemove);
+      chipRow.appendChild(chip);
+      form.appendChild(chipRow);
+      form.appendChild(attachInput);
+      [['image', 'attachImage', 'image/*'],
+       ['video', 'attachVideo', 'video/mp4,video/webm,video/quicktime'],
+       ['file', 'attachFile',
+        '.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,text/plain']
+      ].forEach(function(spec){
+        var b = el('button', '');
+        b.type = 'button';
+        b.appendChild(svgIcon(spec[0]));
+        b.appendChild(el('span', '', at(spec[1])));
+        b.addEventListener('click', function(){
+          attachMenu.hidden = true;
+          attachInput.accept = spec[2];
+          attachInput.click();
+        });
+        attachMenu.appendChild(b);
+      });
+      form.appendChild(attachMenu);
+      attachInput.addEventListener('change', function(){
+        var file = attachInput.files && attachInput.files[0];
+        if (!file) return;
+        if (!attachKindOf(file)){
+          note.textContent = at('badFile');
+          note.className = 'form-msg error'; note.hidden = false;
+          attachInput.value = ''; return;
+        }
+        if (file.size > ATTACH_MAX){
+          note.textContent = at('fileTooBig');
+          note.className = 'form-msg error'; note.hidden = false;
+          attachInput.value = ''; return;
+        }
+        pendingAttach = file;
+        chipName.textContent = file.name;
+        chipRow.hidden = false;
+        note.hidden = true;
+        sendBtn.disabled = false;
+      });
       var row = el('div', 'chat-input-row');
+      var attachBtn = el('button', 'chat-attach-btn');
+      attachBtn.type = 'button';
+      attachBtn.setAttribute('aria-label', at('attach'));
+      attachBtn.appendChild(svgIcon('attach'));
+      attachBtn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        attachMenu.hidden = !attachMenu.hidden;
+      });
+      row.appendChild(attachBtn);
       var area = document.createElement('textarea');
       area.maxLength = 4000;
       area.rows = 1;
@@ -9524,7 +9874,7 @@ function startSite(){
       form.appendChild(note);
       area.addEventListener('input', function(){
         autoGrowTextarea(area);
-        sendBtn.disabled = !area.value.trim();
+        sendBtn.disabled = !area.value.trim() && !pendingAttach;
         if (area.value.trim()) sendTyping(convo.userId, 'admin');
       });
       area.addEventListener('keydown', function(event){
