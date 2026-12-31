@@ -623,6 +623,12 @@
   .users-toolbar .convo-search{flex:1 1 200px}
   .users-filter{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;min-height:48px}
   .user-email{direction:ltr;unicode-bidi:embed;word-break:break-all}
+  .warn-badge{display:inline-block;background:#b7791f;color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;margin-top:4px}
+  .admin-expand{margin-top:11px;border-top:1px solid var(--line);padding-top:11px}
+  .confirm-box{margin-top:11px;border:1.5px solid #b7791f;border-radius:12px;padding:12px;background:var(--soft)}
+  .confirm-box p{margin:0 0 7px;font-size:15px}
+  .note-area{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink);box-sizing:border-box}
+  .danger-btn{color:#c0392b;border-color:#c0392b}
   .auth-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
   #messageModal .modal{max-width:640px}
 
@@ -3619,13 +3625,20 @@ function startSite(){
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     else fallback();
   }
+  var ADMIN_STRINGS = {
+    bn:{makeAdmin:'অ্যাডমিন করুন',messageUser:'মেসেজ করুন',confirmAdminChange:'নিশ্চিত করুন — এই পরিবর্তনটা সত্যিই করতে চান?',powersGiven:'যে ক্ষমতা দেওয়া হচ্ছে',powersRemoved:'যে ক্ষমতা তুলে নেওয়া হচ্ছে',noPowers:'কোনো ক্ষমতা নয় (সাধারণ ব্যবহারকারী)',confirmBtn:'হ্যাঁ, নিশ্চিত',cancelBtn:'বাতিল',adminSaved:'অ্যাডমিন ক্ষমতা সংরক্ষিত হয়েছে।',noChange:'কোনো পরিবর্তন হয়নি।',onlyRootManage:'এই ক্ষমতা শুধু মূল অ্যাডমিন দিতে/তুলতে পারেন।',revokeAll:'সব ক্ষমতা তুলে নিন',confirmRevoke:'সব অ্যাডমিন ক্ষমতা তুলে নেওয়া হবে',lastSeen:'শেষ দেখা',neverSeen:'জানা নেই',suspicious:'সন্দেহজনক হতে পারে',dupName:'একই নামের আরেকটি অ্যাকাউন্ট আছে',dupEmail:'একই ধরনের email-এর আরেকটি অ্যাকাউন্ট আছে',spamComments:'অনেক মন্তব্য / spam-এর মতো মন্তব্য',adminNote:'গোপন অ্যাডমিন নোট',adminNotePh:'শুধু অ্যাডমিনরা দেখবেন এমন নোট লিখুন…',saveNote:'নোট সংরক্ষণ',noteSaved:'নোট সংরক্ষিত হয়েছে।',activityLog:'অ্যাডমিন কার্যকলাপ',noActivity:'এখনো কোনো কার্যকলাপ নেই।',broadcast:'সবাইকে বিজ্ঞপ্তি পাঠান',broadcastTitle:'শিরোনাম',broadcastBody:'বার্তা লিখুন…',broadcastSend:'সবাইকে পাঠান',confirmBroadcast:'সব অ্যাকাউন্টধারীকে এই বিজ্ঞপ্তি পাঠানো হবে',broadcastSent:'বিজ্ঞপ্তি পাঠানো হয়েছে।',commentQueue:'মন্তব্য অনুমোদন',noPendingComments:'অনুমোদনের অপেক্ষায় কোনো মন্তব্য নেই।',approve:'অনুমোদন',reject:'বাতিল করুন',commentApproved:'মন্তব্য অনুমোদিত হয়েছে।',commentRejected:'মন্তব্য বাতিল করা হয়েছে।',pendingCommentNote:'আপনার মন্তব্য অনুমোদনের অপেক্ষায় আছে। অনুমোদিত হলে দেখা যাবে।',adminGrantedTitle:'আপনাকে অ্যাডমিন করা হয়েছে',adminGrantedBody:'আপনাকে এই ওয়েবসাইটের অ্যাডমিন ক্ষমতা দেওয়া হয়েছে: ',adminRevokedTitle:'অ্যাডমিন ক্ষমতা তুলে নেওয়া হয়েছে',adminRevokedBody:'আপনার অ্যাডমিন ক্ষমতা পরিবর্তন করা হয়েছে।',sqlPending:'এই সুবিধাটি এখনো চালু হয়নি (database update বাকি)।'},
+    en:{makeAdmin:'Make admin',messageUser:'Message',confirmAdminChange:'Please confirm — do you really want this change?',powersGiven:'Powers being given',powersRemoved:'Powers being removed',noPowers:'No powers (regular user)',confirmBtn:'Yes, confirm',cancelBtn:'Cancel',adminSaved:'Admin powers saved.',noChange:'Nothing changed.',onlyRootManage:'Only the main admin can give/remove this power.',revokeAll:'Revoke all powers',confirmRevoke:'All admin powers will be removed',lastSeen:'Last seen',neverSeen:'Unknown',suspicious:'Possibly suspicious',dupName:'Another account has the same name',dupEmail:'Another account has a similar email',spamComments:'Many / spam-like comments',adminNote:'Private admin note',adminNotePh:'Write a note only admins can see…',saveNote:'Save note',noteSaved:'Note saved.',activityLog:'Admin activity',noActivity:'No activity yet.',broadcast:'Notify everyone',broadcastTitle:'Title',broadcastBody:'Write the message…',broadcastSend:'Send to everyone',confirmBroadcast:'This notification will be sent to all account holders',broadcastSent:'Notification sent.',commentQueue:'Comment approval',noPendingComments:'No comments waiting for approval.',approve:'Approve',reject:'Reject',commentApproved:'Comment approved.',commentRejected:'Comment rejected.',pendingCommentNote:'Your comment is waiting for approval. It will appear once approved.',adminGrantedTitle:'You are now an admin',adminGrantedBody:'You have been given admin powers on this website: ',adminRevokedTitle:'Admin powers changed',adminRevokedBody:'Your admin powers have been changed.',sqlPending:'This feature is not active yet (database update pending).'},
+    ur:{makeAdmin:'ایڈمن بنائیں',messageUser:'پیغام بھیجیں',confirmAdminChange:'تصدیق کریں — کیا آپ واقعی یہ تبدیلی چاہتے ہیں؟',powersGiven:'دیے جانے والے اختیارات',powersRemoved:'واپس لیے جانے والے اختیارات',noPowers:'کوئی اختیار نہیں (عام صارف)',confirmBtn:'جی ہاں، تصدیق',cancelBtn:'منسوخ',adminSaved:'ایڈمن اختیارات محفوظ ہو گئے۔',noChange:'کوئی تبدیلی نہیں ہوئی۔',onlyRootManage:'یہ اختیار صرف مرکزی ایڈمن دے/واپس لے سکتا ہے۔',revokeAll:'تمام اختیارات واپس لیں',confirmRevoke:'تمام ایڈمن اختیارات واپس لیے جائیں گے',lastSeen:'آخری بار دیکھا',neverSeen:'معلوم نہیں',suspicious:'مشکوک ہو سکتا ہے',dupName:'اسی نام کا ایک اور اکاؤنٹ ہے',dupEmail:'ملتی جلتی ای میل کا ایک اور اکاؤنٹ ہے',spamComments:'بہت سے / spam جیسے تبصرے',adminNote:'خفیہ ایڈمن نوٹ',adminNotePh:'صرف ایڈمنز کے لیے نوٹ لکھیں…',saveNote:'نوٹ محفوظ کریں',noteSaved:'نوٹ محفوظ ہو گیا۔',activityLog:'ایڈمن سرگرمی',noActivity:'ابھی کوئی سرگرمی نہیں۔',broadcast:'سب کو اطلاع بھیجیں',broadcastTitle:'عنوان',broadcastBody:'پیغام لکھیں…',broadcastSend:'سب کو بھیجیں',confirmBroadcast:'یہ اطلاع تمام اکاؤنٹ رکھنے والوں کو بھیجی جائے گی',broadcastSent:'اطلاع بھیج دی گئی۔',commentQueue:'تبصرے کی منظوری',noPendingComments:'منظوری کے انتظار میں کوئی تبصرہ نہیں۔',approve:'منظور کریں',reject:'مسترد کریں',commentApproved:'تبصرہ منظور ہو گیا۔',commentRejected:'تبصرہ مسترد کر دیا گیا۔',pendingCommentNote:'آپ کا تبصرہ منظوری کے انتظار میں ہے۔ منظور ہوتے ہی نظر آئے گا۔',adminGrantedTitle:'آپ کو ایڈمن بنایا گیا ہے',adminGrantedBody:'آپ کو اس ویب سائٹ کے ایڈمن اختیارات دیے گئے ہیں: ',adminRevokedTitle:'ایڈمن اختیارات تبدیل ہوئے',adminRevokedBody:'آپ کے ایڈمن اختیارات تبدیل کر دیے گئے ہیں۔',sqlPending:'یہ سہولت ابھی فعال نہیں (database update باقی ہے)۔'},
+    ar:{makeAdmin:'اجعله مشرفًا',messageUser:'راسله',confirmAdminChange:'يرجى التأكيد — هل تريد هذا التغيير حقًا؟',powersGiven:'الصلاحيات التي ستُمنح',powersRemoved:'الصلاحيات التي ستُسحب',noPowers:'لا صلاحيات (مستخدم عادي)',confirmBtn:'نعم، تأكيد',cancelBtn:'إلغاء',adminSaved:'حُفظت صلاحيات المشرف.',noChange:'لم يتغير شيء.',onlyRootManage:'المشرف الرئيسي فقط يمكنه منح/سحب هذه الصلاحية.',revokeAll:'اسحب كل الصلاحيات',confirmRevoke:'ستُسحب كل صلاحيات المشرف',lastSeen:'آخر ظهور',neverSeen:'غير معروف',suspicious:'قد يكون مشبوهًا',dupName:'يوجد حساب آخر بالاسم نفسه',dupEmail:'يوجد حساب آخر ببريد مشابه',spamComments:'تعليقات كثيرة / تشبه البريد المزعج',adminNote:'ملاحظة مشرف سرية',adminNotePh:'اكتب ملاحظة لا يراها إلا المشرفون…',saveNote:'احفظ الملاحظة',noteSaved:'حُفظت الملاحظة.',activityLog:'نشاط المشرفين',noActivity:'لا نشاط بعد.',broadcast:'أشعر الجميع',broadcastTitle:'العنوان',broadcastBody:'اكتب الرسالة…',broadcastSend:'أرسل إلى الجميع',confirmBroadcast:'سيُرسل هذا الإشعار إلى جميع أصحاب الحسابات',broadcastSent:'أُرسل الإشعار.',commentQueue:'اعتماد التعليقات',noPendingComments:'لا تعليقات بانتظار الاعتماد.',approve:'اعتماد',reject:'رفض',commentApproved:'اعتُمد التعليق.',commentRejected:'رُفض التعليق.',pendingCommentNote:'تعليقك بانتظار الاعتماد. سيظهر بعد اعتماده.',adminGrantedTitle:'أصبحت مشرفًا',adminGrantedBody:'مُنحت صلاحيات مشرف على هذا الموقع: ',adminRevokedTitle:'تغيّرت صلاحيات المشرف',adminRevokedBody:'تم تغيير صلاحيات المشرف الخاصة بك.',sqlPending:'هذه الميزة غير مفعّلة بعد (تحديث قاعدة البيانات معلّق).'}
+  };
   function at(key){
-    return (VOICE_STRINGS[currentLang] && VOICE_STRINGS[currentLang][key]) ||
+    return (ADMIN_STRINGS[currentLang] && ADMIN_STRINGS[currentLang][key]) ||
+      (VOICE_STRINGS[currentLang] && VOICE_STRINGS[currentLang][key]) ||
       (FIX_STRINGS[currentLang] && FIX_STRINGS[currentLang][key]) ||
       (AUTH_STRINGS[currentLang] && AUTH_STRINGS[currentLang][key]) ||
       (EXTRA_STRINGS[currentLang] && EXTRA_STRINGS[currentLang][key]) ||
       (NEW_STRINGS[currentLang] && NEW_STRINGS[currentLang][key]) ||
-      FIX_STRINGS.en[key] || AUTH_STRINGS.en[key] || EXTRA_STRINGS.en[key] ||
+      ADMIN_STRINGS.en[key] || FIX_STRINGS.en[key] || AUTH_STRINGS.en[key] || EXTRA_STRINGS.en[key] ||
       NEW_STRINGS.en[key] || key;
   }
   function el(tag, className, text){
@@ -3694,6 +3707,35 @@ function startSite(){
       currentProfile.permissions[p] === true);
   }
   function anyPerm(){ return PERMS.some(function(p){ return hasPerm(p); }); }
+
+  /* Admin activity log + in-site notifications (SQL Block 12).
+     Both degrade silently until the SQL has run. */
+  function logActivity(action, targetType, targetId, details){
+    if (!sb || !currentUser || !anyPerm()) return;
+    sb.from('admin_activity_log').insert({
+      actor_id: currentUser.id, actor_email: currentUser.email || '',
+      action: action, target_type: targetType || '',
+      target_id: targetId != null ? String(targetId) : '',
+      details: details || {}
+    }).then(function(){}).catch(function(){});
+  }
+  function notifyUser(userId, title, body, kind){
+    if (!sb || !userId) return Promise.resolve();
+    return sb.from('site_notifications').insert({
+      user_id: userId, title: title, body: body || '',
+      kind: kind || 'info'
+    }).then(function(){}).catch(function(){});
+  }
+  var lastSeenTouched = 0;
+  function touchLastSeen(){
+    if (!sb || !currentUser) return;
+    var now = Date.now();
+    if (now - lastSeenTouched < 5 * 60000) return;
+    lastSeenTouched = now;
+    sb.from('profiles').update({
+      last_seen_at: new Date().toISOString()
+    }).eq('id', currentUser.id).then(function(){}).catch(function(){});
+  }
   function displayNameOf(user, profile){
     if (profile && profile.display_name) return profile.display_name;
     if (user && user.user_metadata && user.user_metadata.full_name)
@@ -5012,6 +5054,7 @@ function startSite(){
   function mergeThread(messages, replies, ownIsSender){
     var items = [];
     (messages || []).forEach(function(m){
+      if (!m.body && !m.link_url && !m.image_url) return;
       var pub = publicProfileOf(m.user_id);
       items.push({ own: ownIsSender,
         name: (pub && pub.display_name) || m.display_name || '',
@@ -6459,8 +6502,18 @@ function startSite(){
         if (res.error){ fail(friendlyError(res.error)); return; }
         markCommentSent(text);
         area.value = '';
-        msg.hidden = true;
-        showToast(at('saved'));
+        var youngAccount = currentProfile && currentProfile.created_at &&
+          Date.now() - Date.parse(currentProfile.created_at) <
+            7 * 24 * 3600000 && !anyPerm();
+        if (youngAccount){
+          msg.textContent = at('pendingCommentNote');
+          msg.className = 'form-msg';
+          msg.hidden = false;
+          showToast(at('pendingCommentNote'));
+        } else {
+          msg.hidden = true;
+          showToast(at('saved'));
+        }
         if (reload) reload();
       }).catch(function(err){
         btn.disabled = false;
@@ -6595,6 +6648,8 @@ function startSite(){
         if (!window.confirm(at('confirmDelete'))) return;
         sb.from('comments').delete().eq('id', comment.id).then(function(res){
           if (res.error){ showToast(friendlyError(res.error)); return; }
+          logActivity('delete_comment', 'comment', comment.id,
+            { by: comment.display_name || '' });
           showToast(at('deleted'));
           if (reload) reload();
         }).catch(function(err){ showToast(friendlyError(err)); });
@@ -7698,6 +7753,8 @@ function startSite(){
     if (!window.confirm(at('confirmDelete'))) return;
     sb.from('posts').delete().eq('id', row.id).then(function(res){
       if (res.error){ showToast(friendlyError(res.error)); return; }
+      logActivity('delete_post', 'post', row.id,
+        { title: row.title || '' });
       showToast(at('deleted'));
       if (currentArticle && currentArticle.item.dbId === row.id)
         location.hash = '#feed';
@@ -8280,6 +8337,9 @@ function startSite(){
           msg.hidden = false;
           return;
         }
+        logActivity(row ? 'update_post' : 'publish_post', 'post',
+          row ? row.id : '', { title: titleIn.value.trim(),
+            status: statusSel.value, type: typeSel.value });
         showToast(row ? at('updated')
           : (statusSel.value === 'draft' ? at('saved') : at('published')));
         clearDraft();
@@ -8588,8 +8648,13 @@ function startSite(){
     box.appendChild(dashboardSection());
     if (hasPerm('publish')) box.appendChild(managePostsSection());
     if (hasPerm('publish')) box.appendChild(reportSection());
-    if (isRoot() || hasPerm('manage_admins'))
+    if (hasPerm('moderate_comments'))
+      box.appendChild(commentQueueSection());
+    if (isRoot() || hasPerm('manage_admins')){
       box.appendChild(usersSection());
+      box.appendChild(broadcastSection());
+      box.appendChild(activitySection());
+    }
     if (isRoot() || hasPerm('manage_admins'))
       box.appendChild(subscribersSection());
     if (hasPerm('publish')) box.appendChild(publishSection());
@@ -8598,7 +8663,7 @@ function startSite(){
     if (hasPerm('moderate_comments')) box.appendChild(modCommentsSection());
     if (isRoot()) box.appendChild(backupSection());
   }
-  var inboxState = { openUserId: null, convoSearch: '',
+  var inboxState = { openUserId: null, pendingUser: null, convoSearch: '',
     convoUnreadOnly: false, limit: 500 };
   function inboxSection(){
     var sec = adminSection(at('inbox'));
@@ -8763,6 +8828,7 @@ function startSite(){
       backBtn.type = 'button';
       backBtn.addEventListener('click', function(){
         inboxState.openUserId = null;
+        inboxState.pendingUser = null;
         renderList();
       });
       head.appendChild(backBtn);
@@ -8791,6 +8857,20 @@ function startSite(){
       typingRow.hidden = true;
       wrap.appendChild(typingRow);
       typingChannelFor(convo.userId);
+      function ensureStarter(){
+        var last = convo.messages[convo.messages.length - 1];
+        if (last) return Promise.resolve(last);
+        return sb.from('messages').insert({
+          user_id: convo.userId, display_name: convo.name || '',
+          body: '', is_read: true
+        }).select('*').single().then(function(res){
+          if (res.error) throw res.error;
+          convo.messages.push(res.data);
+          cache.messages.push(res.data);
+          inboxState.pendingUser = null;
+          return res.data;
+        });
+      }
       var form = el('form', 'chat-composer');
       var voiceRow = el('div', 'voice-rec-row');
       voiceRow.hidden = true;
@@ -8836,12 +8916,12 @@ function startSite(){
           note.hidden = false;
           return;
         }
-        var lastMessage = convo.messages[convo.messages.length - 1];
-        if (!lastMessage || !sb || !currentUser) return;
+        if (!sb || !currentUser) return;
         sendBtn.disabled = true;
-        sb.from('message_replies').insert({
+        ensureStarter().then(function(lastMessage){
+        return sb.from('message_replies').insert({
           message_id: lastMessage.id, admin_id: currentUser.id, body: text
-        }).then(function(res){
+        }); }).then(function(res){
           if (res.error){
             sendBtn.disabled = false;
             note.textContent = friendlyError(res.error);
@@ -8873,9 +8953,9 @@ function startSite(){
           note.hidden = false;
         },
         onSend: function(blob, dur, ext, mime){
-          var lastMessage = convo.messages[convo.messages.length - 1];
-          if (!lastMessage || !sb || !currentUser)
+          if (!sb || !currentUser)
             return Promise.reject(new Error('login'));
+          return ensureStarter().then(function(lastMessage){
           return uploadVoice(blob, dur, ext, mime)
             .then(function(marker){
               return sb.from('message_replies').insert({
@@ -8888,6 +8968,7 @@ function startSite(){
                 load(true);
               });
             });
+          });
         }
       });
       scrollThreadBottom(thread, false);
@@ -8921,10 +9002,21 @@ function startSite(){
                   return c.userId === inboxState.openUserId;
                 })[0];
                 if (convo){
+                  inboxState.pendingUser = null;
                   var thread = document.getElementById('adminChatThread');
                   if (thread && keepThread)
                     paintThread(thread, convo.items, at('noMessages'));
                   else renderThread(convo);
+                  return;
+                }
+                if (inboxState.pendingUser &&
+                    inboxState.pendingUser.userId === inboxState.openUserId){
+                  if (!document.getElementById('adminChatThread'))
+                    renderThread({ userId: inboxState.pendingUser.userId,
+                      name: inboxState.pendingUser.name,
+                      avatarUrl: inboxState.pendingUser.avatarUrl,
+                      bio: inboxState.pendingUser.bio,
+                      messages: [], replies: [], items: [], unread: 0 });
                   return;
                 }
                 inboxState.openUserId = null;
@@ -9025,6 +9117,195 @@ function startSite(){
     return sec;
   }
 
+  function activitySection(){
+    var sec = adminSection(at('activityLog'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    sb.from('admin_activity_log').select('*')
+      .order('created_at', { ascending: false }).limit(100)
+      .then(function(res){
+        list.textContent = '';
+        if (res.error){
+          list.appendChild(el('p', 'admin-empty', at('sqlPending')));
+          return;
+        }
+        if (!res.data || !res.data.length){
+          list.appendChild(el('p', 'admin-empty', at('noActivity')));
+          return;
+        }
+        res.data.forEach(function(row){
+          var card = el('div', 'admin-card');
+          var detail = '';
+          try {
+            detail = row.details && Object.keys(row.details).length
+              ? JSON.stringify(row.details) : '';
+          } catch (e) {}
+          card.appendChild(el('p', 'admin-body',
+            row.action + (row.target_type
+              ? ' · ' + row.target_type : '') +
+            (detail ? ' · ' + detail : '')));
+          card.appendChild(el('p', 'admin-meta',
+            (row.actor_email || '') + ' · ' + fmtTime(row.created_at)));
+          list.appendChild(card);
+        });
+      }).catch(function(){
+        list.textContent = '';
+        list.appendChild(el('p', 'admin-empty', at('sqlPending')));
+      });
+    return sec;
+  }
+  function broadcastSection(){
+    var sec = adminSection(at('broadcast'));
+    var titleInput = document.createElement('input');
+    titleInput.type = 'text';
+    titleInput.className = 'note-area';
+    titleInput.maxLength = 200;
+    titleInput.placeholder = at('broadcastTitle');
+    sec.appendChild(titleInput);
+    var bodyArea = document.createElement('textarea');
+    bodyArea.className = 'note-area';
+    bodyArea.rows = 3;
+    bodyArea.maxLength = 2000;
+    bodyArea.placeholder = at('broadcastBody');
+    bodyArea.style.marginTop = '9px';
+    sec.appendChild(bodyArea);
+    var slot = el('div', '');
+    sec.appendChild(slot);
+    var actions = el('div', 'row-actions');
+    var sendBtn = el('button', 'primary-btn', at('broadcastSend'));
+    sendBtn.type = 'button';
+    sendBtn.addEventListener('click', function(){
+      var title = titleInput.value.trim();
+      var body = bodyArea.value.trim();
+      if (!title && !body) return;
+      slot.textContent = '';
+      var confirm = el('div', 'confirm-box');
+      confirm.appendChild(el('p', '', at('confirmBroadcast') +
+        ' — ' + at('confirmAdminChange')));
+      confirm.appendChild(el('p', '', title));
+      if (body) confirm.appendChild(el('p', '', body));
+      var row = el('div', 'row-actions');
+      var yesBtn = el('button', 'primary-btn', at('confirmBtn'));
+      yesBtn.type = 'button';
+      var noBtn = el('button', 'ghost-btn', at('cancelBtn'));
+      noBtn.type = 'button';
+      noBtn.addEventListener('click', function(){
+        slot.textContent = '';
+      });
+      yesBtn.addEventListener('click', function(){
+        yesBtn.disabled = true;
+        sb.from('profiles').select('id').limit(1000)
+          .then(function(res){
+            if (res.error) throw res.error;
+            var rows = (res.data || []).map(function(p){
+              return { user_id: p.id, title: title || body,
+                body: title ? body : '', kind: 'broadcast' };
+            });
+            if (!rows.length) throw new Error('no users');
+            return sb.from('site_notifications').insert(rows);
+          }).then(function(res){
+            yesBtn.disabled = false;
+            if (res && res.error){
+              showToast(at('sqlPending'));
+              return;
+            }
+            logActivity('broadcast', 'notification', '',
+              { title: title });
+            showToast(at('broadcastSent'));
+            titleInput.value = '';
+            bodyArea.value = '';
+            slot.textContent = '';
+          }).catch(function(){
+            yesBtn.disabled = false;
+            showToast(at('sqlPending'));
+          });
+      });
+      row.appendChild(yesBtn);
+      row.appendChild(noBtn);
+      confirm.appendChild(row);
+      slot.appendChild(confirm);
+    });
+    actions.appendChild(sendBtn);
+    sec.appendChild(actions);
+    return sec;
+  }
+  function commentQueueSection(){
+    var sec = adminSection(at('commentQueue'));
+    var list = el('div', '');
+    list.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(list);
+    function load(){
+      sb.from('comments').select('*').eq('status', 'pending')
+        .order('created_at', { ascending: true }).limit(200)
+        .then(function(res){
+          list.textContent = '';
+          if (res.error){
+            list.appendChild(el('p', 'admin-empty',
+              at('sqlPending')));
+            return;
+          }
+          if (!res.data || !res.data.length){
+            list.appendChild(el('p', 'admin-empty',
+              at('noPendingComments')));
+            return;
+          }
+          res.data.forEach(function(c){
+            var card = el('div', 'admin-card');
+            card.appendChild(el('p', 'admin-body', c.body || ''));
+            card.appendChild(el('p', 'admin-meta',
+              (c.display_name || '') + ' · ' + fmtTime(c.created_at)));
+            var row = el('div', 'row-actions');
+            var okBtn = el('button', 'primary-btn', at('approve'));
+            okBtn.type = 'button';
+            okBtn.addEventListener('click', function(){
+              okBtn.disabled = true;
+              sb.from('comments').update({ status: 'approved' })
+                .eq('id', c.id).then(function(r){
+                  if (r.error){
+                    okBtn.disabled = false;
+                    showToast(friendlyError(r.error));
+                    return;
+                  }
+                  logActivity('approve_comment', 'comment', c.id,
+                    { by: c.display_name || '' });
+                  showToast(at('commentApproved'));
+                  load();
+                });
+            });
+            var noBtn = el('button', 'ghost-btn danger-btn',
+              at('reject'));
+            noBtn.type = 'button';
+            noBtn.addEventListener('click', function(){
+              if (!window.confirm(at('confirmAdminChange'))) return;
+              noBtn.disabled = true;
+              sb.from('comments').update({ status: 'rejected' })
+                .eq('id', c.id).then(function(r){
+                  if (r.error){
+                    noBtn.disabled = false;
+                    showToast(friendlyError(r.error));
+                    return;
+                  }
+                  logActivity('reject_comment', 'comment', c.id,
+                    { by: c.display_name || '' });
+                  showToast(at('commentRejected'));
+                  load();
+                });
+            });
+            row.appendChild(okBtn);
+            row.appendChild(noBtn);
+            card.appendChild(row);
+            list.appendChild(card);
+          });
+        }).catch(function(){
+          list.textContent = '';
+          list.appendChild(el('p', 'admin-empty', at('sqlPending')));
+        });
+    }
+    load();
+    return sec;
+  }
+
   /* Account holders list (root / manage_admins only, RLS-enforced
      by profiles_read). Emails come from profiles.email, filled by
      the handle_new_user trigger at signup. Passwords are never
@@ -9034,7 +9315,8 @@ function startSite(){
     var container = el('div', '');
     container.appendChild(el('p', 'admin-empty', at('loading')));
     sec.appendChild(container);
-    var state = { rows: null, query: '', filter: 'all', limit: 500 };
+    var state = { rows: null, query: '', filter: 'all', limit: 500,
+      notes: {}, commentStats: {} };
     function isAdminRow(p){
       if (p.email === ROOT_EMAIL) return true;
       return PERMS.some(function(perm){
@@ -9051,6 +9333,166 @@ function startSite(){
         return ((p.display_name || '') + ' ' + (p.email || ''))
           .toLowerCase().indexOf(q) !== -1;
       });
+    }
+
+    function suspiciousFlags(p){
+      var flags = [];
+      var rows = state.rows || [];
+      var name = (p.display_name || '').trim().toLowerCase();
+      if (name && rows.some(function(o){
+        return o.id !== p.id &&
+          (o.display_name || '').trim().toLowerCase() === name;
+      })) flags.push(at('dupName'));
+      var local = (p.email || '').split('@')[0]
+        .replace(/[0-9._-]+/g, '').toLowerCase();
+      if (local && rows.some(function(o){
+        return o.id !== p.id && (o.email || '').split('@')[0]
+          .replace(/[0-9._-]+/g, '').toLowerCase() === local;
+      })) flags.push(at('dupEmail'));
+      var cs = state.commentStats[p.id];
+      if (cs && (cs.count >= 10 || cs.repeated >= 3))
+        flags.push(at('spamComments'));
+      return flags;
+    }
+    function buildConfirm(box, p, newPerms, heading){
+      box.textContent = '';
+      var given = PERMS.filter(function(perm){
+        return newPerms[perm] === true &&
+          !(p.permissions && p.permissions[perm] === true);
+      }).map(function(perm){ return at('perm_' + perm); });
+      var removed = PERMS.filter(function(perm){
+        return newPerms[perm] !== true &&
+          p.permissions && p.permissions[perm] === true;
+      }).map(function(perm){ return at('perm_' + perm); });
+      var confirm = el('div', 'confirm-box');
+      confirm.appendChild(el('p', '',
+        (heading ? heading + ' — ' : '') +
+        at('confirmAdminChange')));
+      confirm.appendChild(el('p', '',
+        (p.display_name || '') + ' · ' + (p.email || '')));
+      confirm.appendChild(el('p', '', at('powersGiven') + ': ' +
+        (given.length ? given.join(', ') : at('noPowers'))));
+      if (removed.length)
+        confirm.appendChild(el('p', '', at('powersRemoved') + ': ' +
+          removed.join(', ')));
+      var row = el('div', 'row-actions');
+      var yesBtn = el('button', 'primary-btn', at('confirmBtn'));
+      yesBtn.type = 'button';
+      var noBtn = el('button', 'ghost-btn', at('cancelBtn'));
+      noBtn.type = 'button';
+      noBtn.addEventListener('click', function(){ box.hidden = true; });
+      yesBtn.addEventListener('click', function(){
+        yesBtn.disabled = true;
+        sb.from('profiles').update({ permissions: newPerms })
+          .eq('id', p.id).then(function(res){
+            yesBtn.disabled = false;
+            if (res.error){
+              showToast(friendlyError(res.error));
+              return;
+            }
+            var wasAdmin = PERMS.some(function(perm){
+              return p.permissions && p.permissions[perm] === true;
+            });
+            var isAdmin = PERMS.some(function(perm){
+              return newPerms[perm] === true;
+            });
+            logActivity(isAdmin ? 'grant_admin' : 'revoke_admin',
+              'profile', p.id, { email: p.email, given: given,
+                removed: removed });
+            if (isAdmin && given.length)
+              notifyUser(p.id, at('adminGrantedTitle'),
+                at('adminGrantedBody') + given.join(', '), 'admin');
+            else if (wasAdmin && removed.length)
+              notifyUser(p.id, at('adminRevokedTitle'),
+                at('adminRevokedBody'), 'admin');
+            p.permissions = newPerms;
+            showToast(at('adminSaved'));
+            box.hidden = true;
+            paint();
+          }).catch(function(err){
+            yesBtn.disabled = false;
+            showToast(friendlyError(err));
+          });
+      });
+      row.appendChild(yesBtn);
+      row.appendChild(noBtn);
+      confirm.appendChild(row);
+      box.appendChild(confirm);
+    }
+    function buildAdminPanel(box, p){
+      box.textContent = '';
+      var row = el('div', 'perm-row');
+      var boxes = {};
+      PERMS.forEach(function(perm){
+        var label = el('label', '');
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = !!(p.permissions &&
+          p.permissions[perm] === true);
+        if (perm === 'manage_admins' && !isRoot()){
+          input.disabled = true;
+          label.title = at('onlyRootManage');
+        }
+        boxes[perm] = input;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(at('perm_' + perm)));
+        row.appendChild(label);
+      });
+      box.appendChild(row);
+      if (!isRoot())
+        box.appendChild(el('p', 'admin-meta', at('onlyRootManage')));
+      var actions = el('div', 'row-actions');
+      var saveBtn = el('button', 'primary-btn', at('save'));
+      saveBtn.type = 'button';
+      saveBtn.addEventListener('click', function(){
+        var newPerms = {};
+        PERMS.forEach(function(perm){
+          newPerms[perm] = boxes[perm].checked;
+        });
+        var changed = PERMS.some(function(perm){
+          return newPerms[perm] !==
+            !!(p.permissions && p.permissions[perm] === true);
+        });
+        if (!changed){ showToast(at('noChange')); return; }
+        buildConfirm(box, p, newPerms, '');
+      });
+      actions.appendChild(saveBtn);
+      box.appendChild(actions);
+    }
+    function buildNotePanel(box, p){
+      box.textContent = '';
+      var area = document.createElement('textarea');
+      area.className = 'note-area';
+      area.rows = 3;
+      area.maxLength = 2000;
+      area.placeholder = at('adminNotePh');
+      area.value = state.notes[p.id] || '';
+      box.appendChild(area);
+      var actions = el('div', 'row-actions');
+      var saveBtn = el('button', 'primary-btn', at('saveNote'));
+      saveBtn.type = 'button';
+      saveBtn.addEventListener('click', function(){
+        saveBtn.disabled = true;
+        sb.from('admin_notes').upsert({
+          user_id: p.id, note: area.value.trim(),
+          updated_by: currentUser ? currentUser.id : null,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' }).then(function(res){
+          saveBtn.disabled = false;
+          if (res.error){
+            showToast(at('sqlPending'));
+            return;
+          }
+          state.notes[p.id] = area.value.trim();
+          showToast(at('noteSaved'));
+          box.hidden = true;
+        }).catch(function(){
+          saveBtn.disabled = false;
+          showToast(at('sqlPending'));
+        });
+      });
+      actions.appendChild(saveBtn);
+      box.appendChild(actions);
     }
     function paint(){
       var active = document.activeElement;
@@ -9145,6 +9587,70 @@ function startSite(){
           p.email === ROOT_EMAIL ? at('rootAdmin')
             : perms.length ? at('adminPerms') + ': ' + perms.join(', ')
             : at('noPerms')));
+        card.appendChild(el('p', 'admin-meta', at('lastSeen') + ': ' +
+          (p.last_seen_at ? fmtTime(p.last_seen_at) : at('neverSeen'))));
+        var flags = suspiciousFlags(p);
+        if (flags.length){
+          var badge = el('span', 'warn-badge',
+            '⚠ ' + at('suspicious') + ': ' + flags.join(' · '));
+          card.appendChild(badge);
+        }
+        var actions = el('div', 'row-actions');
+        var expand = el('div', 'admin-expand');
+        expand.hidden = true;
+        if (hasPerm('read_messages') &&
+            (!currentUser || p.id !== currentUser.id)){
+          var msgBtn = el('button', 'ghost-btn', at('messageUser'));
+          msgBtn.type = 'button';
+          msgBtn.addEventListener('click', function(){
+            inboxState.openUserId = p.id;
+            inboxState.pendingUser = { userId: p.id,
+              name: p.display_name || '', avatarUrl: p.avatar_url || '',
+              bio: p.bio || '' };
+            renderAdmin();
+            var inbox = document.getElementById('adminInbox');
+            if (inbox) inbox.scrollIntoView({ behavior: 'smooth' });
+          });
+          actions.appendChild(msgBtn);
+        }
+        if (p.email !== ROOT_EMAIL &&
+            (!currentUser || p.id !== currentUser.id)){
+          var adminBtn = el('button', 'ghost-btn', at('makeAdmin'));
+          adminBtn.type = 'button';
+          adminBtn.addEventListener('click', function(){
+            if (!expand.hidden && expand._mode === 'admin'){
+              expand.hidden = true; return;
+            }
+            expand._mode = 'admin';
+            buildAdminPanel(expand, p);
+            expand.hidden = false;
+          });
+          actions.appendChild(adminBtn);
+          if (perms.length){
+            var revokeBtn = el('button', 'ghost-btn danger-btn',
+              at('revokeAll'));
+            revokeBtn.type = 'button';
+            revokeBtn.addEventListener('click', function(){
+              expand._mode = 'revoke';
+              buildConfirm(expand, p, {}, at('confirmRevoke'));
+              expand.hidden = false;
+            });
+            actions.appendChild(revokeBtn);
+          }
+        }
+        var noteBtn = el('button', 'ghost-btn', at('adminNote'));
+        noteBtn.type = 'button';
+        noteBtn.addEventListener('click', function(){
+          if (!expand.hidden && expand._mode === 'note'){
+            expand.hidden = true; return;
+          }
+          expand._mode = 'note';
+          buildNotePanel(expand, p);
+          expand.hidden = false;
+        });
+        actions.appendChild(noteBtn);
+        card.appendChild(actions);
+        card.appendChild(expand);
         container.appendChild(card);
       });
       if (restoreSearch){
@@ -9156,13 +9662,20 @@ function startSite(){
     function load(){
       if (!sb) return;
       var cols = 'id,email,display_name,avatar_url,bio,permissions,' +
-        'created_at,email_updates';
+        'created_at,email_updates,last_seen_at';
       sb.from('profiles').select(cols)
         .order('created_at', { ascending: false }).limit(state.limit)
         .then(function(res){
           if (res.error){
-            /* email_updates column may not exist yet (SQL Block 10):
-               retry without it so the list still works. */
+            return sb.from('profiles').select(
+              'id,email,display_name,avatar_url,bio,permissions,' +
+              'created_at,email_updates')
+              .order('created_at', { ascending: false })
+              .limit(state.limit);
+          }
+          return res;
+        }).then(function(res){
+          if (res.error){
             return sb.from('profiles').select(
               'id,email,display_name,avatar_url,bio,permissions,created_at')
               .order('created_at', { ascending: false })
@@ -9178,6 +9691,33 @@ function startSite(){
           }
           state.rows = res.data || [];
           paint();
+          sb.from('admin_notes').select('user_id,note')
+            .then(function(nr){
+              if (nr.error || !nr.data) return;
+              nr.data.forEach(function(n){
+                state.notes[n.user_id] = n.note || '';
+              });
+            }).catch(function(){});
+          sb.from('comments').select('user_id,body')
+            .order('created_at', { ascending: false }).limit(1000)
+            .then(function(cr){
+              if (cr.error || !cr.data) return;
+              var stats = {};
+              cr.data.forEach(function(c){
+                if (!c.user_id) return;
+                if (!stats[c.user_id])
+                  stats[c.user_id] = { count: 0, bodies: {},
+                    repeated: 0 };
+                var st = stats[c.user_id];
+                st.count++;
+                var key = String(c.body || '').trim().toLowerCase();
+                st.bodies[key] = (st.bodies[key] || 0) + 1;
+                if (st.bodies[key] > st.repeated)
+                  st.repeated = st.bodies[key];
+              });
+              state.commentStats = stats;
+              paint();
+            }).catch(function(){});
         }).catch(function(err){
           container.textContent = '';
           container.appendChild(el('p', 'admin-empty',
@@ -9692,6 +10232,18 @@ function startSite(){
             });
         }).catch(function(){}));
     }
+    if (currentUser){
+      jobs.push(sb.from('site_notifications').select('*')
+        .eq('user_id', uid)
+        .order('created_at', { ascending: false }).limit(30)
+        .then(function(res){
+          (res.data || []).forEach(function(n){
+            items.push({ id: 'site-' + n.id, kind: 'site',
+              text: n.title || '', sub: n.body || '',
+              at: n.created_at });
+          });
+        }).catch(function(){}));
+    }
     return Promise.all(jobs).then(function(){
       var seenIds = {};
       NOTIFS = items.filter(function(item){
@@ -10175,6 +10727,7 @@ function startSite(){
     fetchCounts();
     initRealtime();
     if (currentUser){
+      touchLastSeen();
       refreshUnreadReplies();
       typingChannelFor(currentUser.id);
     }
