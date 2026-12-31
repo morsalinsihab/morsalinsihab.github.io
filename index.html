@@ -36,7 +36,7 @@
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
 <title>Morsalin Sihab</title>
-<script>try{var _t=window.localStorage.getItem('ms-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);var _q=new URLSearchParams(window.location.search).get('lang');var _l=(_q==='bn'||_q==='en'||_q==='ar'||_q==='ur')?_q:window.localStorage.getItem('ms-lang');if(_l==='bn'||_l==='en'||_l==='ar'||_l==='ur'){document.documentElement.setAttribute('lang',_l);document.documentElement.setAttribute('dir',(_l==='ar'||_l==='ur')?'rtl':'ltr');}var _ua=navigator.userAgent||'';var _deskUA=!/Mobile|Android.*Mobile|iPhone|iPod/i.test(_ua)&&(/Windows NT|Macintosh|X11|Linux x86_64|CrOS/i.test(_ua));var _touch=(navigator.maxTouchPoints||0)>0;var _small=Math.min(screen.width||9999,screen.height||9999)<820;if(_deskUA&&_touch&&_small){var _m=document.querySelector('meta[name="viewport"]');if(_m)_m.setAttribute('content','width=1024, viewport-fit=cover');document.documentElement.setAttribute('data-view','desktop-mode');}}catch(e){}</script>
+<script>try{var _t=window.localStorage.getItem('ms-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);var _q=new URLSearchParams(window.location.search).get('lang');var _l=(_q==='bn'||_q==='en'||_q==='ar'||_q==='ur')?_q:window.localStorage.getItem('ms-lang');if(_l==='bn'||_l==='en'||_l==='ar'||_l==='ur'){document.documentElement.setAttribute('lang',_l);document.documentElement.setAttribute('dir',(_l==='ar'||_l==='ur')?'rtl':'ltr');}var _ua=navigator.userAgent||'';var _deskUA=!/Mobile|Android.*Mobile|iPhone|iPod/i.test(_ua)&&(/Windows NT|Macintosh|X11|Linux x86_64|CrOS/i.test(_ua));var _touch=(navigator.maxTouchPoints||0)>0;var _small=Math.min(screen.width||9999,screen.height||9999)<820;if(_deskUA&&_touch&&_small){var _m=document.querySelector('meta[name="viewport"]');if(_m)_m.setAttribute('content','width=1024, viewport-fit=cover');document.documentElement.setAttribute('data-view','desktop-mode');}}catch(e){}window.__msInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__msInstallPrompt=e;window.dispatchEvent(new Event('ms-install-ready'));});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -3526,10 +3526,10 @@ function startSite(){
   };
 
   var VOICE_STRINGS = {
-    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন',emailUpdatesTitle:'Email-এ আপডেট',emailUpdatesText:'নতুন লেখা প্রকাশিত হলে আপনার অ্যাকাউন্টের email-এ জানানো হবে। যেকোনো সময় এখান থেকে বন্ধ করতে পারবেন।',emailOptInLabel:'Email-এ আপডেট পেতে চাই',emailOptInOn:'ঠিক আছে। আপনার email-এ একটি confirmation email যাবে—সেটিতে confirm করলেই email আপডেট চালু হবে।',emailOptInOff:'Email আপডেট বন্ধ করা হয়েছে।',emailOptFailed:'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',emailAskTitle:'Email-এ আপডেট পেতে চান?',emailAskText:'নতুন লেখা প্রকাশিত হলে আপনার email-এ জানানো হবে। পরে প্রোফাইল থেকে বন্ধও করতে পারবেন।',emailAskYes:'হ্যাঁ, চাই',emailAskNo:'না, ধন্যবাদ',emailConfirmNote:'চালু আছে। Confirmation email-এ confirm না করে থাকলে inbox (spam-সহ) দেখুন।'},
-    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again',emailUpdatesTitle:'Email updates',emailUpdatesText:'Get an email at your account address when a new writing is published. You can turn this off here anytime.',emailOptInLabel:'I want email updates',emailOptInOn:'Done. A confirmation email will be sent to your address — confirm it to start email updates.',emailOptInOff:'Email updates turned off.',emailOptFailed:'Could not save. Please try again.',emailAskTitle:'Want email updates?',emailAskText:'Get an email when a new writing is published. You can turn this off later in your profile.',emailAskYes:'Yes, please',emailAskNo:'No, thanks',emailConfirmNote:'On. If you have not confirmed yet, check your inbox (including spam) for the confirmation email.'},
-    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں',emailUpdatesTitle:'ای میل اپڈیٹس',emailUpdatesText:'نئی تحریر شائع ہونے پر آپ کے اکاؤنٹ ای میل پر اطلاع جائے گی۔ یہاں سے کسی بھی وقت بند کر سکتے ہیں۔',emailOptInLabel:'میں ای میل اپڈیٹس چاہتا ہوں',emailOptInOn:'ٹھیک ہے۔ آپ کے ای میل پر confirmation ای میل جائے گی—اس کی تصدیق کرتے ہی ای میل اپڈیٹس فعال ہو جائیں گی۔',emailOptInOff:'ای میل اپڈیٹس بند کر دی گئیں۔',emailOptFailed:'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',emailAskTitle:'ای میل اپڈیٹس چاہتے ہیں؟',emailAskText:'نئی تحریر شائع ہونے پر آپ کے ای میل پر اطلاع جائے گی۔ بعد میں پروفائل سے بند بھی کر سکتے ہیں۔',emailAskYes:'جی ہاں',emailAskNo:'نہیں، شکریہ',emailConfirmNote:'فعال ہے۔ اگر ابھی تصدیق نہیں کی تو inbox (spam سمیت) میں confirmation ای میل دیکھیں۔'},
-    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا',emailUpdatesTitle:'تحديثات البريد الإلكتروني',emailUpdatesText:'سيصلك بريد إلى عنوان حسابك عند نشر كتابة جديدة. يمكنك إيقاف هذا من هنا في أي وقت.',emailOptInLabel:'أريد تحديثات بالبريد الإلكتروني',emailOptInOn:'تم. ستصلك رسالة تأكيد إلى بريدك — أكّدها لبدء تحديثات البريد الإلكتروني.',emailOptInOff:'تم إيقاف تحديثات البريد الإلكتروني.',emailOptFailed:'تعذّر الحفظ. حاول مرة أخرى.',emailAskTitle:'هل تريد تحديثات بالبريد الإلكتروني؟',emailAskText:'سيصلك بريد عند نشر كتابة جديدة. يمكنك إيقاف هذا لاحقًا من ملفك الشخصي.',emailAskYes:'نعم، أريد',emailAskNo:'لا، شكرًا',emailConfirmNote:'مفعّل. إن لم تؤكّد بعد، تفقّد بريدك (بما فيه الرسائل غير المرغوبة) بحثًا عن رسالة التأكيد.'}
+    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',installAndroid:'ইনস্টল করতে browser-এর মেনু (⋮) থেকে “Install app” বা “Add to Home screen” বাছুন।',installInApp:'ইনস্টল করতে এই পেজটি Chrome বা Safari browser-এ খুলুন, তারপর মেনু থেকে “Install app” / “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন',emailUpdatesTitle:'Email-এ আপডেট',emailUpdatesText:'নতুন লেখা প্রকাশিত হলে আপনার অ্যাকাউন্টের email-এ জানানো হবে। যেকোনো সময় এখান থেকে বন্ধ করতে পারবেন।',emailOptInLabel:'Email-এ আপডেট পেতে চাই',emailOptInOn:'ঠিক আছে। আপনার email-এ একটি confirmation email যাবে—সেটিতে confirm করলেই email আপডেট চালু হবে।',emailOptInOff:'Email আপডেট বন্ধ করা হয়েছে।',emailOptFailed:'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',emailAskTitle:'Email-এ আপডেট পেতে চান?',emailAskText:'নতুন লেখা প্রকাশিত হলে আপনার email-এ জানানো হবে। পরে প্রোফাইল থেকে বন্ধও করতে পারবেন।',emailAskYes:'হ্যাঁ, চাই',emailAskNo:'না, ধন্যবাদ',emailConfirmNote:'চালু আছে। Confirmation email-এ confirm না করে থাকলে inbox (spam-সহ) দেখুন।'},
+    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',installAndroid:'To install, open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.',installInApp:'To install, open this page in Chrome or Safari, then choose “Install app” / “Add to Home Screen” from the menu.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again',emailUpdatesTitle:'Email updates',emailUpdatesText:'Get an email at your account address when a new writing is published. You can turn this off here anytime.',emailOptInLabel:'I want email updates',emailOptInOn:'Done. A confirmation email will be sent to your address — confirm it to start email updates.',emailOptInOff:'Email updates turned off.',emailOptFailed:'Could not save. Please try again.',emailAskTitle:'Want email updates?',emailAskText:'Get an email when a new writing is published. You can turn this off later in your profile.',emailAskYes:'Yes, please',emailAskNo:'No, thanks',emailConfirmNote:'On. If you have not confirmed yet, check your inbox (including spam) for the confirmation email.'},
+    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',installAndroid:'انسٹال کرنے کے لیے browser کے مینو (⋮) سے “Install app” یا “Add to Home screen” منتخب کریں۔',installInApp:'انسٹال کرنے کے لیے یہ صفحہ Chrome یا Safari میں کھولیں، پھر مینو سے “Install app” / “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں',emailUpdatesTitle:'ای میل اپڈیٹس',emailUpdatesText:'نئی تحریر شائع ہونے پر آپ کے اکاؤنٹ ای میل پر اطلاع جائے گی۔ یہاں سے کسی بھی وقت بند کر سکتے ہیں۔',emailOptInLabel:'میں ای میل اپڈیٹس چاہتا ہوں',emailOptInOn:'ٹھیک ہے۔ آپ کے ای میل پر confirmation ای میل جائے گی—اس کی تصدیق کرتے ہی ای میل اپڈیٹس فعال ہو جائیں گی۔',emailOptInOff:'ای میل اپڈیٹس بند کر دی گئیں۔',emailOptFailed:'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',emailAskTitle:'ای میل اپڈیٹس چاہتے ہیں؟',emailAskText:'نئی تحریر شائع ہونے پر آپ کے ای میل پر اطلاع جائے گی۔ بعد میں پروفائل سے بند بھی کر سکتے ہیں۔',emailAskYes:'جی ہاں',emailAskNo:'نہیں، شکریہ',emailConfirmNote:'فعال ہے۔ اگر ابھی تصدیق نہیں کی تو inbox (spam سمیت) میں confirmation ای میل دیکھیں۔'},
+    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',installAndroid:'للتثبيت افتح قائمة المتصفح (⋮) واختر «Install app» أو «Add to Home screen».',installInApp:'للتثبيت افتح هذه الصفحة في Chrome أو Safari ثم اختر «Install app» / «Add to Home Screen» من القائمة.',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا',emailUpdatesTitle:'تحديثات البريد الإلكتروني',emailUpdatesText:'سيصلك بريد إلى عنوان حسابك عند نشر كتابة جديدة. يمكنك إيقاف هذا من هنا في أي وقت.',emailOptInLabel:'أريد تحديثات بالبريد الإلكتروني',emailOptInOn:'تم. ستصلك رسالة تأكيد إلى بريدك — أكّدها لبدء تحديثات البريد الإلكتروني.',emailOptInOff:'تم إيقاف تحديثات البريد الإلكتروني.',emailOptFailed:'تعذّر الحفظ. حاول مرة أخرى.',emailAskTitle:'هل تريد تحديثات بالبريد الإلكتروني؟',emailAskText:'سيصلك بريد عند نشر كتابة جديدة. يمكنك إيقاف هذا لاحقًا من ملفك الشخصي.',emailAskYes:'نعم، أريد',emailAskNo:'لا، شكرًا',emailConfirmNote:'مفعّل. إن لم تؤكّد بعد، تفقّد بريدك (بما فيه الرسائل غير المرغوبة) بحثًا عن رسالة التأكيد.'}
   };
   function friendlyError(err){
     if (err && typeof console !== 'undefined' && console.error)
@@ -5796,21 +5796,33 @@ function startSite(){
   function installDismissedRecently(){
     try {
       var atMs = Number(window.localStorage.getItem(
-        'ms-install-dismissed') || 0);
+        'ms-install-dismissed-v2') || 0);
       return atMs && Date.now() - atMs < 7 * 24 * 3600 * 1000;
     } catch (e) { return false; }
+  }
+  function isInAppBrowser(){
+    return /FBAN|FBAV|Instagram|Messenger|WhatsApp|Line\/|Twitter/i
+      .test(navigator.userAgent || '');
+  }
+  function isMobileDevice(){
+    return /Android|iPhone|iPad|iPod|Mobile/i
+      .test(navigator.userAgent || '') ||
+      (navigator.maxTouchPoints > 0 &&
+       Math.min(screen.width || 9999, screen.height || 9999) < 820);
   }
   function paintInstallBanner(){
     var banner = document.getElementById('installBanner');
     if (!banner) return;
     document.getElementById('installBannerTitle').textContent =
       at('installTitle');
-    var ios = isIosDevice() && !deferredInstallPrompt;
+    var noPrompt = !deferredInstallPrompt;
     document.getElementById('installBannerText').textContent =
-      ios ? at('installIos') : at('installText');
+      !noPrompt ? at('installText') :
+      isInAppBrowser() ? at('installInApp') :
+      isIosDevice() ? at('installIos') : at('installAndroid');
     var mainBtn = document.getElementById('installBannerBtn');
     mainBtn.textContent = at('installNow');
-    mainBtn.hidden = ios;
+    mainBtn.hidden = noPrompt;
     document.getElementById('installBannerLater').textContent =
       at('installLater');
   }
@@ -5818,7 +5830,11 @@ function startSite(){
     var banner = document.getElementById('installBanner');
     if (!banner || isInstalledApp() || installDismissedRecently())
       return;
-    if (!deferredInstallPrompt && !isIosDevice()) return;
+    /* Show once on every mobile browser, even when the browser
+       never fires beforeinstallprompt (Samsung Internet, Firefox,
+       in-app browsers, Chrome engagement rules) — paintInstallBanner
+       then gives menu instructions instead of a native prompt. */
+    if (!deferredInstallPrompt && !isMobileDevice()) return;
     paintInstallBanner();
     banner.hidden = false;
   }
@@ -5827,7 +5843,7 @@ function startSite(){
     if (banner) banner.hidden = true;
     if (remember){
       try {
-        window.localStorage.setItem('ms-install-dismissed',
+        window.localStorage.setItem('ms-install-dismissed-v2',
           String(Date.now()));
       } catch (e) {}
     }
@@ -5860,6 +5876,7 @@ function startSite(){
       if (!deferredInstallPrompt){ maybeShowInstallBanner(); return; }
       var promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
+      window.__msInstallPrompt = null;
       hideInstallBanner(false);
       if (btn) btn.hidden = true;
       promptEvent.prompt();
@@ -5876,23 +5893,28 @@ function startSite(){
       if (btn) btn.hidden = true;
       return;
     }
-    window.addEventListener('beforeinstallprompt', function(event){
-      event.preventDefault();
-      deferredInstallPrompt = event;
-      if (!isInstalledApp()){
+    function onInstallReady(){
+      deferredInstallPrompt = window.__msInstallPrompt || null;
+      if (deferredInstallPrompt && !isInstalledApp()){
         if (btn) btn.hidden = false;
-        /* Suggestion on entry, shortly after load so it does not
-           fight first paint; dismissal remembered for 7 days. */
-        setTimeout(maybeShowInstallBanner, 1200);
+        paintInstallBanner();
       }
-    });
+    }
+    window.addEventListener('ms-install-ready', onInstallReady);
+    onInstallReady();
+    /* Suggestion on entry for every mobile browser, shortly after
+       load so it does not fight first paint; dismissal 7 days. */
+    if (isMobileDevice()) setTimeout(maybeShowInstallBanner, 1500);
+    if (navigator.getInstalledRelatedApps){
+      navigator.getInstalledRelatedApps().then(function(apps){
+        if (apps && apps.length) hideInstallBanner(false);
+      }).catch(function(){});
+    }
     window.addEventListener('appinstalled', function(){
       deferredInstallPrompt = null;
       if (btn) btn.hidden = true;
       afterAppInstalled();
     });
-    if (isIosDevice())
-      setTimeout(maybeShowInstallBanner, 2500);
   }
   function openAuth(tab){
     applyAuthTexts();
