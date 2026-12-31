@@ -758,6 +758,15 @@
   .admin-chat .chat-head{padding:11px 16px}
   .admin-chat .chat-back-btn{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:42px;padding:8px 16px;font-size:14.5px;font-weight:700}
   .admin-chat .chat-back-btn:hover{background:var(--soft);color:var(--soft-ink)}
+  /* standalone admin message panel (#messages), separate from Admin panel */
+  .msg-panel-wrap{max-width:860px}
+  .msg-panel-head{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+  .msg-panel-head h2{margin:0;font-size:26px;flex:1;min-width:0}
+  .msg-panel-back{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:44px;padding:9px 18px;font-size:15px;font-weight:700}
+  .msg-panel-back:hover{background:var(--soft);color:var(--soft-ink)}
+  .msg-panel-unread{background:#c0392b;color:#fff;border-radius:999px;min-width:26px;height:26px;padding:0 9px;font-size:13px;font-weight:700;line-height:26px;text-align:center}
+  .msg-panel-body .admin-chat{height:min(76dvh,720px)}
+  .inbox-link-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   @media (max-width:640px){
     #messageModal{padding:0}
     #messageModal .modal{max-width:none;height:100dvh;border-radius:0}
@@ -1600,6 +1609,13 @@
     <section class="wrap page">
       <h2 id="adminTitle">Admin</h2>
       <div id="adminContent"></div>
+    </section>
+  </div>
+
+  <!-- admin message panel: standalone inbox, separate from Admin panel -->
+  <div class="view" id="view-messages" hidden>
+    <section class="wrap page msg-panel-wrap">
+      <div id="messagesPanelContent"></div>
     </section>
   </div>
 
@@ -3254,6 +3270,8 @@ function startSite(){
     if (typeof rerenderTurnstile === 'function') rerenderTurnstile();
     if (!document.getElementById('view-admin').hidden &&
         typeof renderAdmin === 'function') renderAdmin();
+    if (!document.getElementById('view-messages').hidden &&
+        typeof renderMessagesPanel === 'function') renderMessagesPanel();
     if (currentArticle && !document.getElementById('view-article').hidden){
       var draftArea = document.querySelector(
         '#articlePage .comment-form:not(.reply-box) textarea');
@@ -3308,7 +3326,8 @@ function startSite(){
     reviews: document.getElementById('view-reviews'),
     about: document.getElementById('view-about'),
     article: document.getElementById('view-article'),
-    admin: document.getElementById('view-admin')
+    admin: document.getElementById('view-admin'),
+    messages: document.getElementById('view-messages')
   };
   var navLinks = document.querySelectorAll('nav.main a, nav.bottom-nav a');
   var progress = document.getElementById('progress');
@@ -3377,6 +3396,8 @@ function startSite(){
     }
     if (active === 'posts' && typeof renderPosts === 'function') renderPosts();
     if (active === 'admin' && typeof renderAdmin === 'function') renderAdmin();
+    if (active === 'messages' &&
+        typeof renderMessagesPanel === 'function') renderMessagesPanel();
     progress.hidden = active !== 'article';
     if (active !== 'article') applySeo();
     if (scroll) window.scrollTo(0, 0);
@@ -3469,7 +3490,7 @@ function startSite(){
       resetSent:'Reset link আপনার email-এ পাঠানো হয়েছে।',passSaved:'নতুন পাসওয়ার্ড সংরক্ষিত হয়েছে।',
       msgSent:'বার্তা পাঠানো হয়েছে। ধন্যবাদ!',msgEmpty:'বার্তা, link বা ছবির যেকোনো একটি দিন।',
       badLink:'সঠিক http/https link দিন।',badImage:'শুধু ছবি (সর্বোচ্চ 5MB) দেওয়া যাবে।',
-      inbox:'বার্তা',publish:'নতুন লেখা প্রকাশ',manageAdmins:'অ্যাডমিন ক্ষমতা ব্যবস্থাপনা',
+      inbox:'বার্তা',messagePanel:'বার্তা',openMessagePanel:'বার্তা প্যানেল খুলুন',backToSite:'সাইটে ফিরুন',publish:'নতুন লেখা প্রকাশ',manageAdmins:'অ্যাডমিন ক্ষমতা ব্যবস্থাপনা',
       modComments:'মন্তব্য তদারকি',markRead:'পড়া হয়েছে',unread:'নতুন',noMessages:'কোনো বার্তা নেই।',myMessages:'আমার বার্তা',noMyMessages:'আপনি এখনো কোনো বার্তা পাঠাননি।',replyPh:'উত্তর লিখুন…',sendReply:'উত্তর পাঠান',replySent:'উত্তর পাঠানো হয়েছে।',replyEmpty:'উত্তর লিখুন।',newReply:'নতুন উত্তর',installApp:'অ্যাপ ইনস্টল করুন',
       type:'ধরন',category:'বিভাগ',title:'শিরোনাম',excerpt:'সারাংশ',body:'মূল লেখা',
       coverUrl:'Cover ছবির URL (ঐচ্ছিক)',videoF:'Video (ঐচ্ছিক)',videoGuide:'ছোট video হলে সরাসরি upload করুন। বড় video হলে YouTube-এ দিয়ে link বসান—video website-এর ভেতরেই চলবে।',videoUploadTitle:'ছোট video — সরাসরি upload',videoUploadHint:'MP4, WebM বা MOV, সর্বোচ্চ 50MB।',videoPick:'Video বাছুন',videoYtTitle:'বড় video — YouTube link',videoYtHint:'YouTube link বসালে video এই website-এর ভেতরেই চলবে, YouTube-এ যেতে হবে না।',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'Video upload হচ্ছে…',videoUploaded:'Video upload হয়েছে।',videoTooBig:'Video-টা 50MB-এর বেশি। এত বড় video YouTube-এ দিয়ে উপরের YouTube link-এর ঘরে link বসান।',videoBadType:'এই file চলবে না—MP4, WebM বা MOV video বাছুন।',videoUploadFailed:'Video upload হয়নি। আবার চেষ্টা করুন।',videoRemove:'Video সরান',videoWaitUpload:'Video upload শেষ হওয়া পর্যন্ত অপেক্ষা করুন।',watchOnYoutube:'YouTube-এ দেখুন',tags:'ট্যাগ (কমা দিয়ে আলাদা)',author:'লেখক (বুক রিভিউতে)',
@@ -3489,7 +3510,7 @@ function startSite(){
       resetSent:'A reset link has been sent to your email.',passSaved:'New password saved.',
       msgSent:'Message sent. Thank you!',msgEmpty:'Please add a message, a link, or an image.',
       badLink:'Please enter a valid http/https link.',badImage:'Only images up to 5MB are allowed.',
-      inbox:'Inbox',publish:'Publish new writing',manageAdmins:'Manage admin powers',
+      inbox:'Inbox',messagePanel:'Messages',openMessagePanel:'Open message panel',backToSite:'Back to site',publish:'Publish new writing',manageAdmins:'Manage admin powers',
       modComments:'Moderate comments',markRead:'Mark read',unread:'New',noMessages:'No messages.',myMessages:'My messages',noMyMessages:'You have not sent any messages yet.',replyPh:'Write a reply…',sendReply:'Send reply',replySent:'Reply sent.',replyEmpty:'Please write a reply.',newReply:'New reply',installApp:'Install app',
       type:'Type',category:'Category',title:'Title',excerpt:'Excerpt',body:'Body',
       coverUrl:'Cover image URL (optional)',videoF:'Video (optional)',videoGuide:'For a small video, upload it directly. For a big video, put it on YouTube and paste the link — it will play inside this website.',videoUploadTitle:'Small video — direct upload',videoUploadHint:'MP4, WebM or MOV, up to 50MB.',videoPick:'Choose video',videoYtTitle:'Big video — YouTube link',videoYtHint:'With a YouTube link the video plays inside this website, no need to go to YouTube.',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'Uploading video…',videoUploaded:'Video uploaded.',videoTooBig:'This video is over 50MB. Put such a big video on YouTube and paste the link in the YouTube link box.',videoBadType:'This file will not work — choose an MP4, WebM or MOV video.',videoUploadFailed:'Video upload failed. Please try again.',videoRemove:'Remove video',videoWaitUpload:'Please wait for the video upload to finish.',watchOnYoutube:'Watch on YouTube',tags:'Tags (comma separated)',author:'Author (for book review)',
@@ -3509,7 +3530,7 @@ function startSite(){
       resetSent:'ری سیٹ لنک آپ کے ای میل پر بھیج دیا گیا ہے۔',passSaved:'نیا پاس ورڈ محفوظ ہو گیا۔',
       msgSent:'پیغام بھیج دیا گیا۔ شکریہ!',msgEmpty:'پیغام، لنک یا تصویر میں سے کچھ دیں۔',
       badLink:'درست http/https لنک دیں۔',badImage:'صرف 5MB تک کی تصاویر کی اجازت ہے۔',
-      inbox:'پیغامات',publish:'نئی تحریر شائع کریں',manageAdmins:'ایڈمن اختیارات کا انتظام',
+      inbox:'پیغامات',messagePanel:'پیغامات',openMessagePanel:'پیغام پینل کھولیں',backToSite:'سائٹ پر واپس',publish:'نئی تحریر شائع کریں',manageAdmins:'ایڈمن اختیارات کا انتظام',
       modComments:'تبصروں کی نگرانی',markRead:'پڑھا ہوا قرار دیں',unread:'نیا',noMessages:'کوئی پیغام نہیں۔',myMessages:'میرے پیغامات',noMyMessages:'آپ نے ابھی کوئی پیغام نہیں بھیجا۔',replyPh:'جواب لکھیں…',sendReply:'جواب بھیجیں',replySent:'جواب بھیج دیا گیا۔',replyEmpty:'جواب لکھیں۔',newReply:'نیا جواب',installApp:'ایپ انسٹال کریں',
       type:'قسم',category:'زمرہ',title:'عنوان',excerpt:'خلاصہ',body:'اصل تحریر',
       coverUrl:'سرورق تصویر کا URL (اختیاری)',videoF:'ویڈیو (اختیاری)',videoGuide:'چھوٹی ویڈیو ہو تو براہ راست اپ لوڈ کریں۔ بڑی ویڈیو ہو تو YouTube پر ڈال کر لنک لگائیں — ویڈیو اسی ویب سائٹ کے اندر چلے گی۔',videoUploadTitle:'چھوٹی ویڈیو — براہ راست اپ لوڈ',videoUploadHint:'MP4، WebM یا MOV، زیادہ سے زیادہ 50MB۔',videoPick:'ویڈیو منتخب کریں',videoYtTitle:'بڑی ویڈیو — YouTube لنک',videoYtHint:'YouTube لنک لگانے سے ویڈیو اسی ویب سائٹ کے اندر چلے گی، YouTube پر جانے کی ضرورت نہیں۔',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'ویڈیو اپ لوڈ ہو رہی ہے…',videoUploaded:'ویڈیو اپ لوڈ ہو گئی۔',videoTooBig:'یہ ویڈیو 50MB سے زیادہ ہے۔ اتنی بڑی ویڈیو YouTube پر ڈال کر اوپر YouTube لنک والے خانے میں لنک لگائیں۔',videoBadType:'یہ فائل نہیں چلے گی — MP4، WebM یا MOV ویڈیو منتخب کریں۔',videoUploadFailed:'ویڈیو اپ لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔',videoRemove:'ویڈیو ہٹائیں',videoWaitUpload:'ویڈیو اپ لوڈ مکمل ہونے تک انتظار کریں۔',watchOnYoutube:'YouTube پر دیکھیں',tags:'ٹیگز (کوما سے الگ)',author:'مصنف (کتاب کے جائزے کے لیے)',
@@ -3529,7 +3550,7 @@ function startSite(){
       resetSent:'تم إرسال رابط إعادة التعيين إلى بريدك.',passSaved:'تم حفظ كلمة المرور الجديدة.',
       msgSent:'تم إرسال الرسالة. شكرًا!',msgEmpty:'أضف رسالة أو رابطًا أو صورة.',
       badLink:'أدخل رابط http/https صحيحًا.',badImage:'يُسمح بالصور حتى 5MB فقط.',
-      inbox:'الرسائل',publish:'نشر كتابة جديدة',manageAdmins:'إدارة صلاحيات المشرفين',
+      inbox:'الرسائل',messagePanel:'الرسائل',openMessagePanel:'افتح لوحة الرسائل',backToSite:'عودة إلى الموقع',publish:'نشر كتابة جديدة',manageAdmins:'إدارة صلاحيات المشرفين',
       modComments:'الإشراف على التعليقات',markRead:'تحديد كمقروء',unread:'جديد',noMessages:'لا رسائل.',myMessages:'رسائلي',noMyMessages:'لم ترسل أي رسالة بعد.',replyPh:'اكتب ردًا…',sendReply:'أرسل الرد',replySent:'تم إرسال الرد.',replyEmpty:'اكتب ردًا.',newReply:'رد جديد',installApp:'ثبّت التطبيق',
       type:'النوع',category:'الفئة',title:'العنوان',excerpt:'الملخص',body:'النص',
       coverUrl:'رابط صورة الغلاف (اختياري)',videoF:'فيديو (اختياري)',videoGuide:'إن كان الفيديو صغيرًا فارفعه مباشرة. وإن كان كبيرًا فضعه على YouTube والصق الرابط — سيعمل داخل هذا الموقع.',videoUploadTitle:'فيديو صغير — رفع مباشر',videoUploadHint:'MP4 أو WebM أو MOV، حتى 50MB.',videoPick:'اختر فيديو',videoYtTitle:'فيديو كبير — رابط YouTube',videoYtHint:'برابط YouTube يعمل الفيديو داخل هذا الموقع، دون الحاجة للذهاب إلى YouTube.',videoYtPlaceholder:'https://www.youtube.com/watch?v=…',uploadingVideo:'جارٍ رفع الفيديو…',videoUploaded:'تم رفع الفيديو.',videoTooBig:'هذا الفيديو أكبر من 50MB. ضع فيديو بهذا الحجم على YouTube والصق الرابط في خانة رابط YouTube.',videoBadType:'هذا الملف لن يعمل — اختر فيديو MP4 أو WebM أو MOV.',videoUploadFailed:'فشل رفع الفيديو. حاول مرة أخرى.',videoRemove:'أزل الفيديو',videoWaitUpload:'انتظر حتى ينتهي رفع الفيديو.',watchOnYoutube:'شاهد على YouTube',tags:'الوسوم (مفصولة بفواصل)',author:'المؤلف (لمراجعة كتاب)',
@@ -5476,12 +5497,9 @@ function startSite(){
   function openMessagesFromFab(){
     if (!currentUser){ openAuth('signin'); return; }
     if (hasPerm('read_messages')){
-      if (location.hash === '#admin') renderAdmin();
-      else location.hash = '#admin';
-      setTimeout(function(){
-        var inbox = document.getElementById('adminInbox');
-        if (inbox) inbox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      /* admin: standalone message panel, not the Admin panel */
+      if (location.hash === '#messages') renderMessagesPanel();
+      else location.hash = '#messages';
       return;
     }
     openMessage(true);
@@ -5745,6 +5763,9 @@ function startSite(){
         btn.disabled = false;
         renderAuthBar();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
         if (currentArticle &&
             !document.getElementById('view-article').hidden)
           preserveCommentDraft(function(){ route(false); });
@@ -5876,6 +5897,9 @@ function startSite(){
         renderSearch();
         if (!document.getElementById('view-article').hidden) route(false);
         if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
         showToast(adminView ? at('adminView') : at('normalView'));
       });
       bar.appendChild(viewBtn);
@@ -8008,6 +8032,9 @@ function startSite(){
         location.hash = '#feed';
       loadDbPosts();
       if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
     }).catch(function(err){ showToast(friendlyError(err)); });
   }
   function paintBookmarkButtons(){
@@ -8767,6 +8794,9 @@ function startSite(){
           uploadedVideoUrl = ''; ytIn.value = ''; paintVideoState(); }
         loadDbPosts();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
         if (onDone) onDone();
       }).catch(function(err){
         btn.disabled = false;
@@ -9065,7 +9095,7 @@ function startSite(){
       }
       return;
     }
-    if (hasPerm('read_messages')) box.appendChild(inboxSection());
+    if (hasPerm('read_messages')) box.appendChild(inboxLinkSection());
     box.appendChild(dashboardSection());
     if (hasPerm('publish')) box.appendChild(managePostsSection());
     if (hasPerm('publish')) box.appendChild(reportSection());
@@ -9086,8 +9116,58 @@ function startSite(){
   }
   var inboxState = { openUserId: null, pendingUser: null, convoSearch: '',
     convoUnreadOnly: false, limit: 500 };
-  function inboxSection(){
+  function inboxLinkSection(){
     var sec = adminSection(at('inbox'));
+    var row = el('div', 'inbox-link-row');
+    var btn = el('button', 'primary-btn', at('openMessagePanel'));
+    btn.type = 'button';
+    btn.addEventListener('click', function(){
+      location.hash = '#messages';
+    });
+    row.appendChild(btn);
+    if (unreadAdminCount > 0)
+      row.appendChild(el('span', 'msg-panel-unread',
+        formatNumber(unreadAdminCount)));
+    sec.appendChild(row);
+    return sec;
+  }
+  /* Standalone admin message panel (#messages): Messenger-style
+     thread list + conversation, separate from the Admin panel,
+     like the chat regular accounts get. */
+  function renderMessagesPanel(){
+    var box = document.getElementById('messagesPanelContent');
+    if (!box) return;
+    box.textContent = '';
+    var head = el('div', 'msg-panel-head');
+    var backBtn = el('button', 'msg-panel-back',
+      '← ' + at('backToSite'));
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', function(){
+      location.hash = '#feed';
+    });
+    head.appendChild(backBtn);
+    head.appendChild(el('h2', '', at('messagePanel')));
+    if (unreadAdminCount > 0)
+      head.appendChild(el('span', 'msg-panel-unread',
+        formatNumber(unreadAdminCount)));
+    box.appendChild(head);
+    if (!currentUser || !hasPerm('read_messages')){
+      box.appendChild(el('p', 'admin-empty', at('noAccess')));
+      if (!currentUser){
+        var loginBtn = el('button', 'primary-btn', at('login'));
+        loginBtn.type = 'button';
+        loginBtn.addEventListener('click', function(){
+          openAuth('signin');
+        });
+        box.appendChild(loginBtn);
+      }
+      return;
+    }
+    box.appendChild(inboxSection(true));
+  }
+  function inboxSection(standalone){
+    var sec = standalone ? el('div', 'msg-panel-body')
+      : adminSection(at('inbox'));
     sec.id = 'adminInbox';
     var container = el('div', '');
     container.appendChild(el('p', 'admin-empty', at('loading')));
@@ -9482,7 +9562,8 @@ function startSite(){
     load(false);
     if (inboxPollTimer) clearInterval(inboxPollTimer);
     inboxPollTimer = setInterval(function(){
-      if (document.getElementById('view-admin').hidden) return;
+      if (document.getElementById('view-admin').hidden &&
+          document.getElementById('view-messages').hidden) return;
       if (!document.body.contains(container)){
         clearInterval(inboxPollTimer);
         inboxPollTimer = null;
@@ -10054,9 +10135,8 @@ function startSite(){
             inboxState.pendingUser = { userId: p.id,
               name: p.display_name || '', avatarUrl: p.avatar_url || '',
               bio: p.bio || '' };
-            renderAdmin();
-            var inbox = document.getElementById('adminInbox');
-            if (inbox) inbox.scrollIntoView({ behavior: 'smooth' });
+            if (location.hash === '#messages') renderMessagesPanel();
+            else location.hash = '#messages';
           });
           actions.appendChild(msgBtn);
         }
@@ -11236,6 +11316,9 @@ function startSite(){
     refreshNotifications();
     if (!currentUser || !sb){
       if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
       return;
     }
     sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle()
@@ -11248,6 +11331,9 @@ function startSite(){
         fetchCounts();
         rerenderLists();
         if (!document.getElementById('view-admin').hidden) renderAdmin();
+        if (!document.getElementById('view-messages').hidden &&
+            typeof renderMessagesPanel === 'function')
+          renderMessagesPanel();
         if (currentArticle &&
             !document.getElementById('view-article').hidden)
           preserveCommentDraft(function(){ route(false); });
