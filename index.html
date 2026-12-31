@@ -3332,9 +3332,20 @@ function startSite(){
   var navLinks = document.querySelectorAll('nav.main a, nav.bottom-nav a');
   var progress = document.getElementById('progress');
 
+  var pendingChatOpen = false;
   function route(scroll){
     if (typeof stopSpeaking === 'function') stopSpeaking();
     var hash = (location.hash || '').slice(1);
+    if (hash === 'chat'){
+      /* push-notification tap: open own chat thread */
+      pendingChatOpen = true;
+      hash = 'feed';
+      if (typeof currentUser !== 'undefined' && currentUser &&
+          typeof openMessagesFromFab === 'function'){
+        pendingChatOpen = false;
+        setTimeout(openMessagesFromFab, 60);
+      }
+    }
     var readMatch = hash.match(/^read\/(post|article|project|review)\/(\d+)$/);
     var postMatch = hash.match(/^post\/([A-Za-z0-9][A-Za-z0-9-]*)$/);
     var active = 'feed';
@@ -5856,6 +5867,10 @@ function startSite(){
   }
   function renderAuthBar(){
     var bar = document.getElementById('authBar');
+    if (pendingChatOpen && currentUser){
+      pendingChatOpen = false;
+      setTimeout(openMessagesFromFab, 60);
+    }
     if (!bar) return;
     bar.textContent = '';
     if (!currentUser){
@@ -11024,6 +11039,7 @@ function startSite(){
       pushCheckPending = false;
       pushSubscriptionKnown = true;
       pushSubscribed = !!sub;
+      if (sub && currentUser) savePushSubscription(sub).catch(function(){});
       renderUpdatesBox();
     }).catch(function(){
       if (seq !== pushCheckSeq) return;

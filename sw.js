@@ -9,7 +9,7 @@
    IMPORTANT: bump CACHE version on EVERY publish that changes
    index.html or other precached files, so installed apps purge
    the old cache and pick up the new version. */
-var CACHE = 'morsalin-sihab-v45';
+var CACHE = 'morsalin-sihab-v46';
 var PRECACHE = [
   './',
   './index.html',
@@ -93,7 +93,10 @@ self.addEventListener('fetch', function (event) {
   );
 });
 
-/* Web Push: payload {title, body, url} from push-sender Edge Function. */
+/* Web Push: payload {title, body, url, tag, icon} from push-sender
+   Edge Function. Message pushes are Messenger-style heads-up:
+   sender name as title, message text as body, tag per conversation
+   so a new message replaces/updates the previous one. */
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {
@@ -102,8 +105,13 @@ self.addEventListener('push', function (event) {
   var title = data.title || 'Morsalin Sihab';
   var options = {
     body: data.body || '',
-    icon: './icon-192.png',
+    icon: data.icon || './icon-192.png',
     badge: './icon-192.png',
+    tag: data.tag || undefined,
+    renotify: !!data.tag,
+    vibrate: [200, 100, 200],
+    requireInteraction: false,
+    timestamp: data.timestamp || Date.now(),
     data: { url: data.url || './' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
