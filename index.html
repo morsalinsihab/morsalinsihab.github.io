@@ -619,6 +619,10 @@
   .perm-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:9px}
   .perm-row label{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;font-weight:500}
   .perm-email{color:var(--muted);font-size:14px}
+  .users-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .users-toolbar .convo-search{flex:1 1 200px}
+  .users-filter{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;min-height:48px}
+  .user-email{direction:ltr;unicode-bidi:embed;word-break:break-all}
   .auth-badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
   #messageModal .modal{max-width:640px}
 
@@ -3385,7 +3389,7 @@ function startSite(){
       save:'সংরক্ষণ',saved:'সংরক্ষিত হয়েছে।',rootAdmin:'মূল অ্যাডমিন',noAccess:'এই পাতায় প্রবেশের অনুমতি নেই।',
       perm_publish:'লেখা প্রকাশ',perm_moderate_comments:'মন্তব্য তদারকি',
       perm_read_messages:'বার্তা পড়া',perm_manage_admins:'অ্যাডমিন ব্যবস্থাপনা',loading:'লোড হচ্ছে…',
-      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ',like:'পছন্দ',views:'বার পড়া হয়েছে',related:'সম্পর্কিত লেখা',dailyHadith:'আজকের হাদিস',googleLogin:'Google দিয়ে লগইন করুন',googleUnavailable:'Google login এখনো চালু হয়নি। Email দিয়ে লগইন করুন।',loginToLike:'পছন্দ করতে আগে লগইন করুন।',unreadMessages:'অপঠিত বার্তা',captchaRequired:'আগে উপরের যাচাই (captcha) সম্পন্ন করুন।',captchaFailed:'যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।',captchaRetry:'যাচাই লোড হয়নি। আবার চেষ্টা করুন, অথবা Google দিয়ে লগইন করুন।'},
+      subscribers:'সাবস্ক্রাইবার',noSubscribers:'কোনো সাবস্ক্রাইবার নেই।',alreadySub:'এই email ইতিমধ্যে সাবস্ক্রাইব করা আছে।',subCount:'মোট {n} জন',t_article:'লেখা',t_post:'পোস্ট',t_project:'কাজ',t_review:'বুক রিভিউ',like:'পছন্দ',views:'বার পড়া হয়েছে',related:'সম্পর্কিত লেখা',dailyHadith:'আজকের হাদিস',googleLogin:'Google দিয়ে লগইন করুন',googleUnavailable:'Google login এখনো চালু হয়নি। Email দিয়ে লগইন করুন।',loginToLike:'পছন্দ করতে আগে লগইন করুন।',unreadMessages:'অপঠিত বার্তা',captchaRequired:'আগে উপরের যাচাই (captcha) সম্পন্ন করুন।',captchaFailed:'যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।',captchaRetry:'যাচাই লোড হয়নি। আবার চেষ্টা করুন, অথবা Google দিয়ে লগইন করুন।',usersList:'অ্যাকাউন্টধারীদের তালিকা',totalUsers:'মোট অ্যাকাউন্ট',searchUsers:'নাম বা email খুঁজুন…',noUsers:'এখনো কোনো অ্যাকাউন্ট নেই।',noUsersFound:'কাউকে পাওয়া যায়নি।',copyEmails:'Email গুলো কপি করুন',emailsCopied:'Email কপি হয়েছে',joinedOn:'অ্যাকাউন্ট খুলেছেন',emailUpdatesOn:'Email আপডেট: চালু',emailUpdatesOff:'Email আপডেট: বন্ধ',emailUpdatesUnknown:'Email আপডেট: জানা নেই',adminPerms:'অ্যাডমিন ক্ষমতা',noPerms:'সাধারণ ব্যবহারকারী',filterAll:'সবাই',filterAdmins:'শুধু অ্যাডমিন',filterEmailOn:'Email আপডেট চালু যাদের',passwordNote:'নিরাপত্তার জন্য পাসওয়ার্ড দেখানো যায় না — পাসওয়ার্ড শুধু গোপন hash হিসেবে থাকে, আসল পাসওয়ার্ড কেউ দেখতে পারে না।'},
     en:{login:'Login',logout:'Logout',admin:'Admin',signup:'Sign up',forgot:'Forgot password?',
       email:'Email',password:'Password',password8:'Password (at least 8 characters)',name:'Name',
       sendReset:'Send reset link',newPassword:'New password',savePassword:'Save password',
@@ -3405,7 +3409,7 @@ function startSite(){
       save:'Save',saved:'Saved.',rootAdmin:'Main Admin',noAccess:'You do not have access to this page.',
       perm_publish:'Publish writings',perm_moderate_comments:'Moderate comments',
       perm_read_messages:'Read messages',perm_manage_admins:'Manage admins',loading:'Loading…',
-      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review',like:'Like',views:'views',related:'Related writings',dailyHadith:'Hadith of the day',googleLogin:'Log in with Google',googleUnavailable:'Google login is not enabled yet. Please log in with email.',loginToLike:'Please log in to like.',unreadMessages:'Unread messages',captchaRequired:'Please complete the captcha verification above first.',captchaFailed:'Verification failed. Please try again.',captchaRetry:'Captcha could not load. Please try again, or log in with Google.'},
+      subscribers:'Subscribers',noSubscribers:'No subscribers yet.',alreadySub:'This email is already subscribed.',subCount:'{n} total',t_article:'Writing',t_post:'Post',t_project:'Work',t_review:'Book review',like:'Like',views:'views',related:'Related writings',dailyHadith:'Hadith of the day',googleLogin:'Log in with Google',googleUnavailable:'Google login is not enabled yet. Please log in with email.',loginToLike:'Please log in to like.',unreadMessages:'Unread messages',captchaRequired:'Please complete the captcha verification above first.',captchaFailed:'Verification failed. Please try again.',captchaRetry:'Captcha could not load. Please try again, or log in with Google.',usersList:'Account holders',totalUsers:'Total accounts',searchUsers:'Search name or email…',noUsers:'No accounts yet.',noUsersFound:'No one found.',copyEmails:'Copy emails',emailsCopied:'Emails copied',joinedOn:'Joined',emailUpdatesOn:'Email updates: on',emailUpdatesOff:'Email updates: off',emailUpdatesUnknown:'Email updates: unknown',adminPerms:'Admin powers',noPerms:'Regular user',filterAll:'Everyone',filterAdmins:'Admins only',filterEmailOn:'Email updates on',passwordNote:'Passwords cannot be shown for security — only a secret hash is stored, no one can see the real password.'},
     ur:{login:'لاگ ان',logout:'لاگ آؤٹ',admin:'ایڈمن',signup:'اکاؤنٹ بنائیں',forgot:'پاس ورڈ بھول گئے؟',
       email:'ای میل',password:'پاس ورڈ',password8:'پاس ورڈ (کم از کم 8 حروف)',name:'نام',
       sendReset:'ری سیٹ لنک بھیجیں',newPassword:'نیا پاس ورڈ',savePassword:'پاس ورڈ محفوظ کریں',
@@ -3425,7 +3429,7 @@ function startSite(){
       save:'محفوظ کریں',saved:'محفوظ ہو گیا۔',rootAdmin:'مرکزی ایڈمن',noAccess:'اس صفحے تک رسائی کی اجازت نہیں۔',
       perm_publish:'تحریریں شائع کرنا',perm_moderate_comments:'تبصروں کی نگرانی',
       perm_read_messages:'پیغامات پڑھنا',perm_manage_admins:'ایڈمنز کا انتظام',loading:'لوڈ ہو رہا ہے…',
-      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ',like:'پسند',views:'مشاہدات',related:'متعلقہ تحریریں',dailyHadith:'آج کی حدیث',googleLogin:'Google سے لاگ ان کریں',googleUnavailable:'Google لاگ ان ابھی فعال نہیں۔ ای میل سے لاگ ان کریں۔',loginToLike:'پسند کرنے کے لیے پہلے لاگ ان کریں۔',unreadMessages:'ناخواندہ پیغامات',captchaRequired:'پہلے اوپر دی گئی تصدیق (captcha) مکمل کریں۔',captchaFailed:'تصدیق ناکام ہو گئی۔ دوبارہ کوشش کریں۔',captchaRetry:'تصدیق لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں، یا Google سے لاگ ان کریں۔'},
+      subscribers:'سبسکرائبرز',noSubscribers:'ابھی کوئی سبسکرائبر نہیں۔',alreadySub:'یہ ای میل پہلے سے سبسکرائب ہے۔',subCount:'کل {n}',t_article:'تحریر',t_post:'پوسٹ',t_project:'کام',t_review:'کتاب کا جائزہ',like:'پسند',views:'مشاہدات',related:'متعلقہ تحریریں',dailyHadith:'آج کی حدیث',googleLogin:'Google سے لاگ ان کریں',googleUnavailable:'Google لاگ ان ابھی فعال نہیں۔ ای میل سے لاگ ان کریں۔',loginToLike:'پسند کرنے کے لیے پہلے لاگ ان کریں۔',unreadMessages:'ناخواندہ پیغامات',captchaRequired:'پہلے اوپر دی گئی تصدیق (captcha) مکمل کریں۔',captchaFailed:'تصدیق ناکام ہو گئی۔ دوبارہ کوشش کریں۔',captchaRetry:'تصدیق لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں، یا Google سے لاگ ان کریں۔',usersList:'اکاؤنٹ رکھنے والوں کی فہرست',totalUsers:'کل اکاؤنٹس',searchUsers:'نام یا ای میل تلاش کریں…',noUsers:'ابھی کوئی اکاؤنٹ نہیں۔',noUsersFound:'کوئی نہیں ملا۔',copyEmails:'ای میلز کاپی کریں',emailsCopied:'ای میلز کاپی ہو گئیں',joinedOn:'اکاؤنٹ بنایا',emailUpdatesOn:'ای میل اپڈیٹس: آن',emailUpdatesOff:'ای میل اپڈیٹس: آف',emailUpdatesUnknown:'ای میل اپڈیٹس: معلوم نہیں',adminPerms:'ایڈمن اختیارات',noPerms:'عام صارف',filterAll:'سب',filterAdmins:'صرف ایڈمنز',filterEmailOn:'ای میل اپڈیٹس آن والے',passwordNote:'حفاظت کے لیے پاس ورڈ نہیں دکھائے جا سکتے — صرف خفیہ hash محفوظ ہوتا ہے، اصل پاس ورڈ کوئی نہیں دیکھ سکتا۔'},
     ar:{login:'تسجيل الدخول',logout:'تسجيل الخروج',admin:'المشرف',signup:'إنشاء حساب',forgot:'نسيت كلمة المرور؟',
       email:'البريد الإلكتروني',password:'كلمة المرور',password8:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم',
       sendReset:'أرسل رابط إعادة التعيين',newPassword:'كلمة مرور جديدة',savePassword:'احفظ كلمة المرور',
@@ -3445,7 +3449,7 @@ function startSite(){
       save:'احفظ',saved:'تم الحفظ.',rootAdmin:'المشرف الرئيسي',noAccess:'ليس لديك صلاحية لهذه الصفحة.',
       perm_publish:'نشر الكتابات',perm_moderate_comments:'الإشراف على التعليقات',
       perm_read_messages:'قراءة الرسائل',perm_manage_admins:'إدارة المشرفين',loading:'جارٍ التحميل…',
-      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدات',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة',captchaRequired:'يرجى إكمال التحقق (captcha) أعلاه أولًا.',captchaFailed:'فشل التحقق. يرجى المحاولة مرة أخرى.',captchaRetry:'تعذّر تحميل التحقق. يرجى المحاولة مرة أخرى، أو تسجيل الدخول عبر Google.'}
+      subscribers:'المشتركون',noSubscribers:'لا مشتركين بعد.',alreadySub:'هذا البريد مشترك بالفعل.',subCount:'المجموع {n}',t_article:'كتابة',t_post:'منشور',t_project:'عمل',t_review:'مراجعة كتاب',like:'إعجاب',views:'مشاهدات',related:'كتابات ذات صلة',dailyHadith:'حديث اليوم',googleLogin:'تسجيل الدخول عبر Google',googleUnavailable:'تسجيل الدخول عبر Google غير مفعّل بعد. سجّل الدخول بالبريد الإلكتروني.',loginToLike:'سجّل الدخول للإعجاب.',unreadMessages:'رسائل غير مقروءة',captchaRequired:'يرجى إكمال التحقق (captcha) أعلاه أولًا.',captchaFailed:'فشل التحقق. يرجى المحاولة مرة أخرى.',captchaRetry:'تعذّر تحميل التحقق. يرجى المحاولة مرة أخرى، أو تسجيل الدخول عبر Google.',usersList:'قائمة أصحاب الحسابات',totalUsers:'مجموع الحسابات',searchUsers:'ابحث بالاسم أو البريد…',noUsers:'لا حسابات بعد.',noUsersFound:'لم يتم العثور على أحد.',copyEmails:'انسخ البريدات',emailsCopied:'تم نسخ البريدات',joinedOn:'أنشأ الحساب',emailUpdatesOn:'تحديثات البريد: مفعّلة',emailUpdatesOff:'تحديثات البريد: متوقفة',emailUpdatesUnknown:'تحديثات البريد: غير معروف',adminPerms:'صلاحيات المشرف',noPerms:'مستخدم عادي',filterAll:'الجميع',filterAdmins:'المشرفون فقط',filterEmailOn:'تحديثات البريد مفعّلة لديهم',passwordNote:'لا يمكن إظهار كلمات المرور لأسباب أمنية — تُحفظ بصمة سرية فقط، ولا يمكن لأحد رؤية كلمة المرور الحقيقية.'}
   };
 
   var EXTRA_STRINGS = {
@@ -8456,8 +8460,11 @@ function startSite(){
     }
     if (hasPerm('moderate_comments'))
       commentsEl = card(at('totalComments'), null);
-    if (isRoot() || hasPerm('manage_admins'))
+    var usersEl = null;
+    if (isRoot() || hasPerm('manage_admins')){
+      usersEl = card(at('totalUsers'), null);
       subsEl = card(at('totalSubscribers'), null);
+    }
     if (hasPerm('read_messages'))
       unreadEl = card(at('unreadMsgs'), null);
     function countInto(table, target, filter){
@@ -8469,6 +8476,7 @@ function startSite(){
       }).catch(function(){ target.textContent = '—'; });
     }
     if (commentsEl) countInto('comments', commentsEl);
+    if (usersEl) countInto('profiles', usersEl);
     if (subsEl) countInto('subscribers', subsEl);
     if (likesEl) countInto('likes', likesEl);
     if (postsEl) countInto('posts', postsEl, function(q){
@@ -8553,6 +8561,8 @@ function startSite(){
     box.appendChild(dashboardSection());
     if (hasPerm('publish')) box.appendChild(managePostsSection());
     if (hasPerm('publish')) box.appendChild(reportSection());
+    if (isRoot() || hasPerm('manage_admins'))
+      box.appendChild(usersSection());
     if (isRoot() || hasPerm('manage_admins'))
       box.appendChild(subscribersSection());
     if (hasPerm('publish')) box.appendChild(publishSection());
@@ -8985,6 +8995,169 @@ function startSite(){
     });
     sec.appendChild(btn);
     sec.appendChild(note);
+    return sec;
+  }
+
+  /* Account holders list (root / manage_admins only, RLS-enforced
+     by profiles_read). Emails come from profiles.email, filled by
+     the handle_new_user trigger at signup. Passwords are never
+     available: Supabase Auth stores only hashes. */
+  function usersSection(){
+    var sec = adminSection(at('usersList'));
+    var container = el('div', '');
+    container.appendChild(el('p', 'admin-empty', at('loading')));
+    sec.appendChild(container);
+    var state = { rows: null, query: '', filter: 'all', limit: 500 };
+    function isAdminRow(p){
+      if (p.email === ROOT_EMAIL) return true;
+      return PERMS.some(function(perm){
+        return p.permissions && p.permissions[perm] === true;
+      });
+    }
+    function visibleRows(){
+      var q = state.query.trim().toLowerCase();
+      return (state.rows || []).filter(function(p){
+        if (state.filter === 'admins' && !isAdminRow(p)) return false;
+        if (state.filter === 'emailOn' && p.email_updates !== true)
+          return false;
+        if (!q) return true;
+        return ((p.display_name || '') + ' ' + (p.email || ''))
+          .toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    function paint(){
+      var active = document.activeElement;
+      var restoreSearch = active && active.id === 'usersSearchInput';
+      var selStart = restoreSearch ? active.selectionStart : null;
+      container.textContent = '';
+      if (!state.rows){
+        container.appendChild(el('p', 'admin-empty', at('loading')));
+        return;
+      }
+      var rows = visibleRows();
+      var toolbar = el('div', 'users-toolbar');
+      var searchWrap = el('div', 'convo-search');
+      searchWrap.appendChild(svgIcon('search'));
+      var searchInput = document.createElement('input');
+      searchInput.type = 'search';
+      searchInput.id = 'usersSearchInput';
+      searchInput.placeholder = at('searchUsers');
+      searchInput.setAttribute('aria-label', at('searchUsers'));
+      searchInput.value = state.query;
+      searchInput.addEventListener('input', function(){
+        state.query = this.value;
+        paint();
+      });
+      searchWrap.appendChild(searchInput);
+      toolbar.appendChild(searchWrap);
+      var filterSel = document.createElement('select');
+      filterSel.className = 'users-filter';
+      [['all', at('filterAll')], ['admins', at('filterAdmins')],
+       ['emailOn', at('filterEmailOn')]].forEach(function(pair){
+        var opt = document.createElement('option');
+        opt.value = pair[0];
+        opt.textContent = pair[1];
+        filterSel.appendChild(opt);
+      });
+      filterSel.value = state.filter;
+      filterSel.addEventListener('change', function(){
+        state.filter = this.value;
+        paint();
+      });
+      toolbar.appendChild(filterSel);
+      var copyBtn = el('button', 'ghost-btn', at('copyEmails'));
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', function(){
+        var emails = visibleRows().map(function(p){ return p.email; })
+          .filter(Boolean).join('\n');
+        if (!emails) return;
+        copyTextFallback(emails,
+          function(){ showToast(at('emailsCopied')); },
+          function(){ showToast(at('copyFailed')); });
+      });
+      toolbar.appendChild(copyBtn);
+      container.appendChild(toolbar);
+      container.appendChild(el('p', 'admin-meta',
+        at('subCount').replace('{n}', formatNumber(rows.length))));
+      container.appendChild(el('p', 'admin-meta', at('passwordNote')));
+      if (state.rows.length >= state.limit){
+        var olderBtn = el('button', 'ghost-btn load-older-btn',
+          at('loadOlder'));
+        olderBtn.type = 'button';
+        olderBtn.addEventListener('click', function(){
+          state.limit += 500;
+          load();
+        });
+        container.appendChild(olderBtn);
+      }
+      if (!rows.length){
+        container.appendChild(el('p', 'admin-empty',
+          state.rows.length ? at('noUsersFound') : at('noUsers')));
+      }
+      rows.forEach(function(p){
+        var card = el('div', 'admin-card');
+        var head = el('div', 'perm-head');
+        head.appendChild(userAvatar(p.display_name || '', p.avatar_url,
+          'perm-avatar', 'perm-avatar perm-avatar-initial'));
+        var main = el('div', '');
+        main.appendChild(el('p', 'admin-body', p.display_name || '—'));
+        var emailEl = el('p', 'perm-email user-email', p.email || '—');
+        main.appendChild(emailEl);
+        if (p.bio) main.appendChild(el('p', 'perm-email', p.bio));
+        head.appendChild(main);
+        card.appendChild(head);
+        var meta = [at('joinedOn') + ': ' + fmtTime(p.created_at),
+          p.email_updates === true ? at('emailUpdatesOn')
+            : p.email_updates === false ? at('emailUpdatesOff')
+            : at('emailUpdatesUnknown')];
+        card.appendChild(el('p', 'admin-meta', meta.join(' · ')));
+        var perms = PERMS.filter(function(perm){
+          return p.permissions && p.permissions[perm] === true;
+        }).map(function(perm){ return at('perm_' + perm); });
+        card.appendChild(el('p', 'admin-meta',
+          p.email === ROOT_EMAIL ? at('rootAdmin')
+            : perms.length ? at('adminPerms') + ': ' + perms.join(', ')
+            : at('noPerms')));
+        container.appendChild(card);
+      });
+      if (restoreSearch){
+        searchInput.focus();
+        try { searchInput.setSelectionRange(selStart, selStart); }
+        catch (e) {}
+      }
+    }
+    function load(){
+      if (!sb) return;
+      var cols = 'id,email,display_name,avatar_url,bio,permissions,' +
+        'created_at,email_updates';
+      sb.from('profiles').select(cols)
+        .order('created_at', { ascending: false }).limit(state.limit)
+        .then(function(res){
+          if (res.error){
+            /* email_updates column may not exist yet (SQL Block 10):
+               retry without it so the list still works. */
+            return sb.from('profiles').select(
+              'id,email,display_name,avatar_url,bio,permissions,created_at')
+              .order('created_at', { ascending: false })
+              .limit(state.limit);
+          }
+          return res;
+        }).then(function(res){
+          if (res.error){
+            container.textContent = '';
+            container.appendChild(el('p', 'admin-empty',
+              friendlyError(res.error)));
+            return;
+          }
+          state.rows = res.data || [];
+          paint();
+        }).catch(function(err){
+          container.textContent = '';
+          container.appendChild(el('p', 'admin-empty',
+            friendlyError(err)));
+        });
+    }
+    load();
     return sec;
   }
   function subscribersSection(){
