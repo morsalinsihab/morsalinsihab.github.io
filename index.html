@@ -784,7 +784,20 @@
   .like-btn:hover{border-color:var(--soft-line);background:var(--soft)}
   .like-btn.liked{background:var(--soft);border-color:var(--soft-ink);color:var(--soft-ink)}
   .like-btn:disabled{opacity:.55;cursor:wait}
-  .views-count{color:var(--muted);font-size:15px;font-weight:600}
+  .views-count{color:var(--muted);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+  .views-count .ui-icon,.card-stats .ui-icon{width:18px;height:18px;flex:none}
+  .card-stats{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .engagement-row.is-top{margin:12px 0 2px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:4px}
+  .ig-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--ink);min-width:44px;min-height:44px;padding:6px 8px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+  .ig-btn:hover{background:var(--soft)}
+  .ig-btn .ui-icon{width:25px;height:25px}
+  .ig-btn.small .ui-icon{width:20px;height:20px}
+  .ig-btn.liked{color:#e0245e}
+  .ig-btn.liked .ui-icon{fill:currentColor}
+  .ig-spacer{flex:1}
+  .ig-views{width:100%;padding-inline-start:8px}
+  .engagement-row .ig-btn{border:0;background:transparent;border-radius:12px;padding:6px 8px;min-height:44px}
+  .engagement-row .ig-btn .ui-icon{margin-inline-end:0}
   .engagement-note{color:var(--muted);font-size:14.5px}
   .related{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
   .related h2{font-size:22px;margin:0 0 14px}
@@ -1007,6 +1020,8 @@
   .notif-time{display:block;color:var(--muted);font-size:12.5px}
   .notif-empty{color:var(--muted);text-align:center;padding:22px 8px}
   .push-box{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+  .email-toggle{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+  .email-toggle input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
   .push-box b{font-size:15px}.push-box p{color:var(--muted);font-size:13.5px;margin:4px 0 10px}
   .typing-row{padding:4px 18px;color:var(--muted);font-size:13.5px;font-style:italic}
   .typing-row[hidden]{display:none}
@@ -2724,6 +2739,7 @@ function startSite(){
       page.appendChild(meta);
     }
 
+    appendEngagement(page, entry);
     appendArticleTools(page, entry);
     var coverFigure = mediaFigure(coverOf(item), item, entry.title,
       'cover-figure' + (entry.kind === 'review' ? ' is-book' : ''));
@@ -2764,58 +2780,6 @@ function startSite(){
       page.appendChild(ext);
     }
 
-    /* share: শিরোনাম ও সারাংশ শেয়ার/কপি হয় */
-    var shareRow = document.createElement('div');
-    shareRow.className = 'share-row';
-    var shareLabel = document.createElement('span');
-    shareLabel.className = 'share-label';
-    shareLabel.textContent = t('share');
-    shareRow.appendChild(shareLabel);
-    var shareUrl = location.origin + location.pathname +
-      '?lang=' + currentLang + readHash(entry);
-    var shareText = localized(entry.title, item.originalLang) +
-      (localized(entry.text, item.originalLang)
-        ? '\n' + localized(entry.text, item.originalLang) : '') +
-      '\n— Morsalin Sihab\n' + shareUrl;
-    var note = document.createElement('span');
-    note.className = 'share-note';
-    note.setAttribute('role', 'status');
-    if (navigator.share){
-      var shareBtn = document.createElement('button');
-      shareBtn.type = 'button';
-      shareBtn.className = 'share-btn';
-      shareBtn.textContent = t('shareBtn');
-      shareBtn.addEventListener('click', function(){
-        navigator.share({
-          title: localized(entry.title, item.originalLang),
-          text: shareText, url: shareUrl
-        }).catch(function(){ /* ব্যবহারকারী বাতিল করেছেন */ });
-      });
-      shareRow.appendChild(shareBtn);
-    }
-    var copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'share-btn';
-    copyBtn.textContent = t('copyBtn');
-    copyBtn.addEventListener('click', function(){
-      copyTextFallback(shareText,
-        function(){ note.textContent = t('copied'); },
-        function(){ note.textContent = at('copyFailed'); });
-    });
-    shareRow.appendChild(copyBtn);
-    var copyLinkBtn = document.createElement('button');
-    copyLinkBtn.type = 'button';
-    copyLinkBtn.className = 'share-btn copy-link-btn';
-    copyLinkBtn.textContent = at('copyLink');
-    copyLinkBtn.addEventListener('click', function(){
-      copyTextFallback(shareUrl,
-        function(){ note.textContent = at('linkCopied'); },
-        function(){ note.textContent = at('copyFailed'); });
-    });
-    shareRow.appendChild(copyLinkBtn);
-    shareRow.appendChild(note);
-    page.appendChild(shareRow);
-
     /* author card: শুধু নাম, কোনো ব্যক্তিগত তথ্য নয় */
     var authorCard = document.createElement('div');
     authorCard.className = 'author-card';
@@ -2841,7 +2805,6 @@ function startSite(){
     authorCard.appendChild(aText);
     page.appendChild(authorCard);
 
-    appendEngagement(page, entry);
     appendRelated(page, entry);
     appendComments(page, entry);
 
@@ -3252,10 +3215,10 @@ function startSite(){
      is_root()), অন্য admin-দের power profiles.permissions-এ। */
   var SUPABASE_URL = 'https://ioirzcbuttxjdmvzgunx.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_QoN6fw5WZrXg7V3Zz289eA_ya-THF0y';
-  /* Newsletter provider (Kit) — DORMANT since 2026-12-30: visible
-     email subscribe box replaced by login + push notification box
-     at his request. Constant kept for possible future use; nothing
-     posts to it and subscribers data is kept untouched. */
+  /* Newsletter provider (Kit), form 10406437, double opt-in.
+     Used since 2026-12-30 for account-holder email opt-in
+     (profile toggle + one-time prompt after first login).
+     The visible subscribe box stays replaced by login + push. */
   var NEWSLETTER_FORM_ACTION = 'https://app.kit.com/forms/10406437/subscriptions';
   var SITE_URL = 'https://morsalinsihab.github.io/';
   var ROOT_EMAIL = 'morsalinsihab@gmail.com';
@@ -3465,10 +3428,10 @@ function startSite(){
   };
 
   var VOICE_STRINGS = {
-    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন'},
-    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again'},
-    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں'},
-    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا'}
+    bn:{installTitle:'অ্যাপ হিসেবে ইনস্টল করুন',installText:'হোম স্ক্রিন থেকে সরাসরি খুলুন, নতুন লেখার বিজ্ঞপ্তিও পান।',installNow:'ইনস্টল করুন',installLater:'পরে',installIos:'ইনস্টল করতে Share বোতামে চাপ দিয়ে “Add to Home Screen” বাছুন।',pushDeniedHow:'Browser-এ বিজ্ঞপ্তির অনুমতি বন্ধ আছে। Address bar-এর পাশের lock/site settings থেকে Notifications Allow করে আবার চেষ্টা করুন।',pushIosInstall:'iPhone/iPad-এ বিজ্ঞপ্তি পেতে আগে অ্যাপটি Home Screen-এ ইনস্টল করুন (Share → Add to Home Screen), তারপর অ্যাপ থেকে চালু করুন।',pushSaveFailed:'অনুমতি পাওয়া গেছে, কিন্তু বিজ্ঞপ্তি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',voiceMsg:'ভয়েস বার্তা',recordVoice:'ভয়েস বার্তা রেকর্ড করুন',recording:'রেকর্ড হচ্ছে…',stopRecord:'থামান',cancelRecord:'বাতিল',sendVoice:'ভয়েস পাঠান',micDenied:'Microphone-এর অনুমতি পাওয়া যায়নি। Browser settings থেকে microphone Allow করুন।',voiceUnsupported:'এই browser-এ ভয়েস রেকর্ড চলবে না।',voiceTooLong:'ভয়েস বার্তা সর্বোচ্চ ২ মিনিট।',playVoice:'ভয়েস শুনুন',pauseVoice:'থামান',react:'রিয়েক্ট দিন',reactionsUnavailable:'রিয়েকশন এখনো চালু হয়নি।',holdToRecord:'ভয়েস রেকর্ড করতে mic-এ একবার চাপ দিন, অথবা চেপে ধরে ছাড়লেই পাঠান',slideToCancel:'বাতিল করতে বামে টানুন',slideToLock:'Lock করতে উপরে টানুন',releaseToSend:'ছাড়লেই পাঠানো হবে',pauseRecord:'রেকর্ড থামান',resumeRecord:'আবার রেকর্ড করুন',deleteRecord:'রেকর্ড মুছুন',voiceTooShort:'খুব ছোট হয়েছে, আবার বলুন',emailUpdatesTitle:'Email-এ আপডেট',emailUpdatesText:'নতুন লেখা প্রকাশিত হলে আপনার অ্যাকাউন্টের email-এ জানানো হবে। যেকোনো সময় এখান থেকে বন্ধ করতে পারবেন।',emailOptInLabel:'Email-এ আপডেট পেতে চাই',emailOptInOn:'ঠিক আছে। আপনার email-এ একটি confirmation email যাবে—সেটিতে confirm করলেই email আপডেট চালু হবে।',emailOptInOff:'Email আপডেট বন্ধ করা হয়েছে।',emailOptFailed:'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',emailAskTitle:'Email-এ আপডেট পেতে চান?',emailAskText:'নতুন লেখা প্রকাশিত হলে আপনার email-এ জানানো হবে। পরে প্রোফাইল থেকে বন্ধও করতে পারবেন।',emailAskYes:'হ্যাঁ, চাই',emailAskNo:'না, ধন্যবাদ',emailConfirmNote:'চালু আছে। Confirmation email-এ confirm না করে থাকলে inbox (spam-সহ) দেখুন।'},
+    en:{installTitle:'Install the app',installText:'Open it straight from your home screen and get new-writing notifications.',installNow:'Install',installLater:'Later',installIos:'To install, tap Share and choose “Add to Home Screen”.',pushDeniedHow:'Notification permission is blocked in this browser. Allow Notifications in the site settings next to the address bar, then try again.',pushIosInstall:'On iPhone/iPad, first install the app to your Home Screen (Share → Add to Home Screen), then enable notifications inside the app.',pushSaveFailed:'Permission was granted, but the subscription could not be saved. Please try again.',voiceMsg:'Voice message',recordVoice:'Record a voice message',recording:'Recording…',stopRecord:'Stop',cancelRecord:'Cancel',sendVoice:'Send voice',micDenied:'Microphone permission was not granted. Allow the microphone in your browser settings.',voiceUnsupported:'Voice recording is not supported in this browser.',voiceTooLong:'Voice messages can be at most 2 minutes.',playVoice:'Play voice message',pauseVoice:'Pause',react:'React',reactionsUnavailable:'Reactions are not enabled yet.',holdToRecord:'Tap the mic to record, or hold and release to send',slideToCancel:'Slide left to cancel',slideToLock:'Slide up to lock',releaseToSend:'Release to send',pauseRecord:'Pause recording',resumeRecord:'Resume recording',deleteRecord:'Delete recording',voiceTooShort:'Too short, please try again',emailUpdatesTitle:'Email updates',emailUpdatesText:'Get an email at your account address when a new writing is published. You can turn this off here anytime.',emailOptInLabel:'I want email updates',emailOptInOn:'Done. A confirmation email will be sent to your address — confirm it to start email updates.',emailOptInOff:'Email updates turned off.',emailOptFailed:'Could not save. Please try again.',emailAskTitle:'Want email updates?',emailAskText:'Get an email when a new writing is published. You can turn this off later in your profile.',emailAskYes:'Yes, please',emailAskNo:'No, thanks',emailConfirmNote:'On. If you have not confirmed yet, check your inbox (including spam) for the confirmation email.'},
+    ur:{installTitle:'ایپ انسٹال کریں',installText:'ہوم اسکرین سے براہِ راست کھولیں اور نئی تحریر کی اطلاعات پائیں۔',installNow:'انسٹال کریں',installLater:'بعد میں',installIos:'انسٹال کرنے کے لیے Share دبا کر “Add to Home Screen” منتخب کریں۔',pushDeniedHow:'Browser میں اطلاع کی اجازت بند ہے۔ Address bar کے پاس site settings سے Notifications Allow کر کے دوبارہ کوشش کریں۔',pushIosInstall:'iPhone/iPad پر پہلے ایپ Home Screen پر انسٹال کریں (Share ← Add to Home Screen)، پھر ایپ کے اندر اطلاعات فعال کریں۔',pushSaveFailed:'اجازت مل گئی، لیکن اطلاع محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',voiceMsg:'آواز کا پیغام',recordVoice:'آواز کا پیغام ریکارڈ کریں',recording:'ریکارڈ ہو رہا ہے…',stopRecord:'روکیں',cancelRecord:'منسوخ',sendVoice:'آواز بھیجیں',micDenied:'Microphone کی اجازت نہیں ملی۔ Browser settings سے microphone Allow کریں۔',voiceUnsupported:'اس browser میں آواز ریکارڈ نہیں ہوتی۔',voiceTooLong:'آواز کا پیغام زیادہ سے زیادہ 2 منٹ۔',playVoice:'آواز سنیں',pauseVoice:'روکیں',react:'ردعمل دیں',reactionsUnavailable:'ردعمل ابھی فعال نہیں۔',holdToRecord:'ریکارڈ کرنے کے لیے mic پر ایک بار دبائیں، یا دبائے رکھ کر چھوڑتے ہی بھیجیں',slideToCancel:'منسوخ کرنے کے لیے بائیں کھینچیں',slideToLock:'Lock کے لیے اوپر کھینچیں',releaseToSend:'چھوڑتے ہی بھیجا جائے گا',pauseRecord:'ریکارڈ روکیں',resumeRecord:'دوبارہ ریکارڈ کریں',deleteRecord:'ریکارڈ مٹائیں',voiceTooShort:'بہت چھوٹا ہے، دوبارہ کہیں',emailUpdatesTitle:'ای میل اپڈیٹس',emailUpdatesText:'نئی تحریر شائع ہونے پر آپ کے اکاؤنٹ ای میل پر اطلاع جائے گی۔ یہاں سے کسی بھی وقت بند کر سکتے ہیں۔',emailOptInLabel:'میں ای میل اپڈیٹس چاہتا ہوں',emailOptInOn:'ٹھیک ہے۔ آپ کے ای میل پر confirmation ای میل جائے گی—اس کی تصدیق کرتے ہی ای میل اپڈیٹس فعال ہو جائیں گی۔',emailOptInOff:'ای میل اپڈیٹس بند کر دی گئیں۔',emailOptFailed:'محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',emailAskTitle:'ای میل اپڈیٹس چاہتے ہیں؟',emailAskText:'نئی تحریر شائع ہونے پر آپ کے ای میل پر اطلاع جائے گی۔ بعد میں پروفائل سے بند بھی کر سکتے ہیں۔',emailAskYes:'جی ہاں',emailAskNo:'نہیں، شکریہ',emailConfirmNote:'فعال ہے۔ اگر ابھی تصدیق نہیں کی تو inbox (spam سمیت) میں confirmation ای میل دیکھیں۔'},
+    ar:{installTitle:'ثبّت التطبيق',installText:'افتحه مباشرة من الشاشة الرئيسية واحصل على إشعارات الكتابات الجديدة.',installNow:'ثبّت',installLater:'لاحقًا',installIos:'للتثبيت اضغط Share واختر «Add to Home Screen».',pushDeniedHow:'إذن الإشعارات محظور في هذا المتصفح. اسمح بالإشعارات من إعدادات الموقع بجانب شريط العنوان ثم حاول مجددًا.',pushIosInstall:'على iPhone/iPad ثبّت التطبيق أولًا على الشاشة الرئيسية (Share ← Add to Home Screen) ثم فعّل الإشعارات داخل التطبيق.',pushSaveFailed:'تم منح الإذن، لكن تعذّر حفظ الاشتراك. حاول مرة أخرى.',voiceMsg:'رسالة صوتية',recordVoice:'سجّل رسالة صوتية',recording:'جارٍ التسجيل…',stopRecord:'إيقاف',cancelRecord:'إلغاء',sendVoice:'أرسل الصوت',micDenied:'لم يتم منح إذن الميكروفون. اسمح بالميكروفون من إعدادات المتصفح.',voiceUnsupported:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',voiceTooLong:'الرسالة الصوتية بحد أقصى دقيقتان.',playVoice:'تشغيل الرسالة الصوتية',pauseVoice:'إيقاف مؤقت',react:'تفاعل',reactionsUnavailable:'التفاعلات غير مفعّلة بعد.',holdToRecord:'اضغط الميكروفون مرة للتسجيل، أو اضغط مطولًا واتركه للإرسال',slideToCancel:'اسحب لليسار للإلغاء',slideToLock:'اسحب لأعلى للقفل',releaseToSend:'اترك للإرسال',pauseRecord:'إيقاف التسجيل مؤقتًا',resumeRecord:'استئناف التسجيل',deleteRecord:'حذف التسجيل',voiceTooShort:'قصير جدًا، حاول مجددًا',emailUpdatesTitle:'تحديثات البريد الإلكتروني',emailUpdatesText:'سيصلك بريد إلى عنوان حسابك عند نشر كتابة جديدة. يمكنك إيقاف هذا من هنا في أي وقت.',emailOptInLabel:'أريد تحديثات بالبريد الإلكتروني',emailOptInOn:'تم. ستصلك رسالة تأكيد إلى بريدك — أكّدها لبدء تحديثات البريد الإلكتروني.',emailOptInOff:'تم إيقاف تحديثات البريد الإلكتروني.',emailOptFailed:'تعذّر الحفظ. حاول مرة أخرى.',emailAskTitle:'هل تريد تحديثات بالبريد الإلكتروني؟',emailAskText:'سيصلك بريد عند نشر كتابة جديدة. يمكنك إيقاف هذا لاحقًا من ملفك الشخصي.',emailAskYes:'نعم، أريد',emailAskNo:'لا، شكرًا',emailConfirmNote:'مفعّل. إن لم تؤكّد بعد، تفقّد بريدك (بما فيه الرسائل غير المرغوبة) بحثًا عن رسالة التأكيد.'}
   };
   function friendlyError(err){
     if (err && typeof console !== 'undefined' && console.error)
@@ -3569,6 +3532,10 @@ function startSite(){
       trash: [['path', { d:'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6' }]],
       lock: [['rect', { x:'5', y:'11', width:'14', height:'9', rx:'2' }],
              ['path', { d:'M8 11V8a4 4 0 0 1 8 0v3' }]],
+      share: [['circle', { cx:'6', cy:'12', r:'2.6' }],['circle', { cx:'17.5', cy:'5.5', r:'2.6' }],['circle', { cx:'17.5', cy:'18.5', r:'2.6' }],['path', { d:'M8.3 10.8l6.9-4M8.3 13.2l6.9 4' }]],
+      copy: [['rect', { x:'9', y:'9', width:'11', height:'11', rx:'2' }],['path', { d:'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }]],
+      heart: [['path', { d:'M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2z' }]],
+      comment: [['path', { d:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z' }]],
       info: [['circle', { cx:'12', cy:'12', r:'9' }],
              ['line', { x1:'12', y1:'11', x2:'12', y2:'16' }],
              ['circle', { cx:'12', cy:'8', r:'0.6', fill:'currentColor' }]]
@@ -5153,6 +5120,121 @@ function startSite(){
     }
     openMessage(true);
   }
+  /* ——— email updates opt-in (Kit) ———
+     Account holders only. Opt-in state: profiles.email_updates /
+     email_asked_at when those columns exist (SQL Block 10), with
+     localStorage fallback so it works before the SQL is run.
+     Turning on POSTs the account email to the Kit form (double
+     opt-in: Kit sends a confirmation email) and records the
+     email in subscribers. Turning off records opt-out in
+     profiles/localStorage; Kit itself can only be unsubscribed
+     via the unsubscribe link in Kit emails (no API key on a
+     static site), so broadcasts must exclude opted-out rows. */
+  var emailPromptShownFor = null;
+  function emailLocal(kind){
+    if (!currentUser) return null;
+    try {
+      return window.localStorage.getItem(
+        'ms-email-' + kind + '-' + currentUser.id);
+    } catch (e) { return null; }
+  }
+  function emailLocalSet(kind, value){
+    if (!currentUser) return;
+    try {
+      window.localStorage.setItem(
+        'ms-email-' + kind + '-' + currentUser.id, value);
+    } catch (e) {}
+  }
+  function emailOptState(){
+    if (currentProfile &&
+        typeof currentProfile.email_updates === 'boolean')
+      return currentProfile.email_updates;
+    var v = emailLocal('opt');
+    return v === '1' ? true : (v === '0' ? false : null);
+  }
+  function emailAskedState(){
+    if (currentProfile && currentProfile.email_asked_at) return true;
+    return emailLocal('asked') === '1';
+  }
+  function saveEmailPref(optIn){
+    var now = new Date().toISOString();
+    if (currentProfile){
+      currentProfile.email_updates = !!optIn;
+      currentProfile.email_asked_at = now;
+    }
+    emailLocalSet('opt', optIn ? '1' : '0');
+    emailLocalSet('asked', '1');
+    if (!sb || !currentUser) return Promise.resolve();
+    /* Best-effort DB record: before SQL Block 10 the columns do
+       not exist and this fails silently; localStorage carries it. */
+    return sb.from('profiles')
+      .update({ email_updates: !!optIn, email_asked_at: now })
+      .eq('id', currentUser.id)
+      .then(function(){}).catch(function(){});
+  }
+  function subscribeKit(email){
+    var jobs = [];
+    if (NEWSLETTER_FORM_ACTION && email){
+      try {
+        var fd = new FormData();
+        fd.append('email_address', email);
+        jobs.push(fetch(NEWSLETTER_FORM_ACTION, {
+          method: 'POST', mode: 'no-cors', body: fd
+        }).catch(function(){}));
+      } catch (e) {}
+    }
+    if (sb && email){
+      jobs.push(sb.from('subscribers').insert({ email: email })
+        .then(function(){}).catch(function(){}));
+    }
+    return Promise.all(jobs);
+  }
+  function setEmailUpdates(optIn){
+    if (!currentUser || !currentUser.email)
+      return Promise.reject(new Error('login'));
+    var jobs = [saveEmailPref(optIn)];
+    if (optIn) jobs.push(subscribeKit(currentUser.email));
+    return Promise.all(jobs).then(function(){});
+  }
+  /* One-time prompt after first account creation / first login
+     (existing accounts: once on next login). Asked flag is saved
+     when shown, so Yes/No/dismiss all count as asked. */
+  function maybeAskEmailUpdates(){
+    if (!currentUser || !currentUser.email) return;
+    if (emailPromptShownFor === currentUser.id) return;
+    if (emailAskedState()) return;
+    if (openModalState){
+      setTimeout(maybeAskEmailUpdates, 2500);
+      return;
+    }
+    emailPromptShownFor = currentUser.id;
+    saveEmailPref(emailOptState() === true);
+    openModal(function(){ return at('emailAskTitle'); },
+      function(modal, close){
+        modal.appendChild(el('p', '', at('emailAskText')));
+        var actions = el('div', 'updates-actions');
+        var yes = el('button', 'primary-btn', at('emailAskYes'));
+        yes.type = 'button';
+        var no = el('button', 'ghost-btn', at('emailAskNo'));
+        no.type = 'button';
+        yes.addEventListener('click', function(){
+          yes.disabled = true; no.disabled = true;
+          setEmailUpdates(true).then(function(){
+            showToast(at('emailOptInOn'));
+            close();
+          }).catch(function(){
+            yes.disabled = false; no.disabled = false;
+            showToast(at('emailOptFailed'));
+          });
+        });
+        no.addEventListener('click', function(){
+          setEmailUpdates(false).then(close).catch(close);
+        });
+        actions.appendChild(yes);
+        actions.appendChild(no);
+        modal.appendChild(actions);
+      });
+  }
   /* ——— আমার প্রোফাইল: নিজের ছবি / নাম / bio ——— */
   function openMyProfile(){
     if (!currentUser){ openAuth('signin'); return; }
@@ -5212,6 +5294,37 @@ function startSite(){
       emailIn.value = currentUser.email || '';
       emailIn.readOnly = true;
       form.appendChild(field(at('email'), emailIn));
+      /* Email updates opt-in toggle (saves immediately) */
+      var emailBox = el('div', 'push-box');
+      emailBox.appendChild(el('b', '', at('emailUpdatesTitle')));
+      emailBox.appendChild(el('p', '', at('emailUpdatesText')));
+      var emailLabel = el('label', 'email-toggle');
+      var emailToggle = document.createElement('input');
+      emailToggle.type = 'checkbox';
+      emailToggle.checked = emailOptState() === true;
+      emailLabel.appendChild(emailToggle);
+      emailLabel.appendChild(document.createTextNode(
+        ' ' + at('emailOptInLabel')));
+      emailBox.appendChild(emailLabel);
+      var emailNote = el('p', '');
+      emailNote.setAttribute('role', 'status');
+      emailNote.textContent = emailToggle.checked
+        ? at('emailConfirmNote') : '';
+      emailBox.appendChild(emailNote);
+      emailToggle.addEventListener('change', function(){
+        var on = emailToggle.checked;
+        emailToggle.disabled = true;
+        setEmailUpdates(on).then(function(){
+          emailToggle.disabled = false;
+          emailNote.textContent = on ? at('emailConfirmNote') : '';
+          showToast(at(on ? 'emailOptInOn' : 'emailOptInOff'));
+        }).catch(function(){
+          emailToggle.disabled = false;
+          emailToggle.checked = !on;
+          emailNote.textContent = at('emailOptFailed');
+        });
+      });
+      form.appendChild(emailBox);
       var btn = el('button', 'primary-btn', at('save'));
       btn.type = 'submit';
       form.appendChild(btn);
@@ -6432,9 +6545,11 @@ function startSite(){
   }
   function appendStats(container, entry){
     var pid = entryPostId(entry);
-    var p = el('p', 'card-stats',
-      '♥ ' + formatNumber(likeCounts[pid] || 0) +
-      ' · 👁 ' + formatNumber(viewCounts[pid] || 0) + '  ');
+    var p = el('p', 'card-stats');
+    p.appendChild(svgIcon('heart'));
+    p.appendChild(document.createTextNode(formatNumber(likeCounts[pid] || 0) + ' · '));
+    p.appendChild(svgIcon('eye'));
+    p.appendChild(document.createTextNode(formatNumber(viewCounts[pid] || 0) + '  '));
     p.appendChild(bookmarkButton(entry));
     container.appendChild(p);
     paintBookmarkButtons();
@@ -6527,14 +6642,16 @@ function startSite(){
   }
   function appendEngagement(page, entry){
     var pid = entryPostId(entry);
-    var row = el('div', 'engagement-row');
+    var row = el('div', 'engagement-row is-top');
     var liked = !!myLikes[pid];
-    var likeBtn = el('button', 'like-btn' + (liked ? ' liked' : ''));
+    var likeBtn = el('button', 'ig-btn' + (liked ? ' liked' : ''));
     likeBtn.type = 'button';
     likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
     function paintLike(){
-      likeBtn.textContent = (myLikes[pid] ? '♥ ' : '♡ ') +
-        at('like') + ' · ' + formatNumber(likeCounts[pid] || 0);
+      likeBtn.textContent = '';
+      likeBtn.appendChild(svgIcon('heart'));
+      likeBtn.appendChild(document.createTextNode(formatNumber(likeCounts[pid] || 0)));
+      likeBtn.setAttribute('aria-label', at('like')); likeBtn.title = at('like');
       likeBtn.classList.toggle('liked', !!myLikes[pid]);
       likeBtn.setAttribute('aria-pressed', myLikes[pid] ? 'true' : 'false');
     }
@@ -6593,8 +6710,73 @@ function startSite(){
       });
     });
     row.appendChild(likeBtn);
-    var views = el('span', 'views-count',
-      '👁 ' + formatNumber(viewCounts[pid] || 0) + ' ' + at('views'));
+    var commentBtn = el('button', 'ig-btn');
+    commentBtn.type = 'button';
+    commentBtn.setAttribute('aria-label', at('comments'));
+    commentBtn.title = at('comments');
+    commentBtn.appendChild(svgIcon('comment'));
+    var commentCount = document.createTextNode('');
+    commentBtn.appendChild(commentCount);
+    commentBtn.addEventListener('click', function(){
+      var sec = document.querySelector('#articlePage .comments');
+      if (sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    row.appendChild(commentBtn);
+    if (sb){
+      sb.from('comments').select('id', { count:'exact', head:true })
+        .eq('post_id', commentPostId(entry)).then(function(res){
+          if (!res.error && typeof res.count === 'number')
+            commentCount.textContent = formatNumber(res.count);
+        }).catch(function(){});
+    }
+    var shareUrl = location.origin + location.pathname +
+      '?lang=' + currentLang + readHash(entry);
+    var shareText = localized(entry.title, entry.item.originalLang) +
+      (localized(entry.text, entry.item.originalLang)
+        ? '\n' + localized(entry.text, entry.item.originalLang) : '') +
+      '\n— Morsalin Sihab\n' + shareUrl;
+    function iconBtn(icon, label, small, fn){
+      var b = el('button', 'ig-btn' + (small ? ' small' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-label', label); b.title = label;
+      b.appendChild(svgIcon(icon));
+      b.addEventListener('click', fn);
+      row.appendChild(b);
+      return b;
+    }
+    iconBtn('send', t('shareBtn'), false, function(){
+      if (navigator.share){
+        navigator.share({ title: localized(entry.title, entry.item.originalLang),
+          text: shareText, url: shareUrl }).catch(function(){});
+      } else {
+        copyTextFallback(shareUrl,
+          function(){ note.textContent = at('linkCopied'); },
+          function(){ note.textContent = at('copyFailed'); });
+      }
+    });
+    iconBtn('copy', t('copyBtn'), true, function(){
+      copyTextFallback(shareText,
+        function(){ note.textContent = t('copied'); },
+        function(){ note.textContent = at('copyFailed'); });
+    });
+    iconBtn('link', at('copyLink'), true, function(){
+      copyTextFallback(shareUrl,
+        function(){ note.textContent = at('linkCopied'); },
+        function(){ note.textContent = at('copyFailed'); });
+    });
+    row.appendChild(el('span', 'ig-spacer'));
+    var bm = bookmarkButton(entry);
+    bm.classList.add('ig-btn'); bm.setAttribute('data-icon-only','1');
+    bm.setAttribute('aria-label', at('saveItem')); bm.title = at('saveItem');
+    row.appendChild(bm); paintBookmarkButtons();
+    var views = el('span', 'views-count ig-views');
+    function paintViews(){
+      views.textContent = '';
+      views.appendChild(svgIcon('eye'));
+      views.appendChild(document.createTextNode(
+        formatNumber(viewCounts[pid] || 0) + ' ' + at('views')));
+    }
+    paintViews();
     row.appendChild(views);
     row.appendChild(note);
     page.appendChild(row);
@@ -6625,8 +6807,7 @@ function startSite(){
               });
           }
         }).then(function(){
-          views.textContent = '👁 ' + formatNumber(viewCounts[pid] || 0) +
-            ' ' + at('views');
+          paintViews();
         }).catch(function(){});
       }
     }
@@ -6762,7 +6943,7 @@ function startSite(){
       setLocalizedText(a, x.entry.title, x.entry.item.originalLang);
       li.appendChild(a);
       li.appendChild(el('span', 'pop-meta',
-        ' · 👁 ' + formatNumber(x.views)));
+        ' · ' + formatNumber(x.views) + ' ' + at('views')));
       ol.appendChild(li);
     });
     sec.appendChild(ol);
@@ -7330,7 +7511,8 @@ function startSite(){
       var icon = svgIcon('bookmark');
       if (saved) icon.style.fill = 'currentColor';
       btn.appendChild(icon);
-      btn.appendChild(document.createTextNode(at('saveItem')));
+      if (!btn.getAttribute('data-icon-only'))
+        btn.appendChild(document.createTextNode(at('saveItem')));
       btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
     });
   }
@@ -7936,7 +8118,6 @@ function startSite(){
     var tools = el('div', 'article-tools');
     var badge = statusBadge(item);
     if (badge) tools.appendChild(badge);
-    tools.appendChild(bookmarkButton(entry));
     var smaller = el('button', 'mini-btn', 'A−');
     smaller.type = 'button';
     smaller.setAttribute('aria-label', at('fontSmaller'));
@@ -8080,7 +8261,7 @@ function startSite(){
       row.category ? categoryLabel(row.category) : '',
       fmtTime(row.created_at)].filter(Boolean).join(' · ');
     if (showStats)
-      meta += ' · 👁 ' + formatNumber(viewCounts[row.id] || 0) +
+      meta += ' · ' + formatNumber(viewCounts[row.id] || 0) + ' ' + at('views') +
         ' · ♥ ' + formatNumber(likeCounts[row.id] || 0);
     card.appendChild(el('p', 'admin-meta', meta));
     if (hasPerm('publish')){
@@ -9544,6 +9725,7 @@ function startSite(){
         if (currentArticle &&
             !document.getElementById('view-article').hidden)
           preserveCommentDraft(function(){ route(false); });
+        maybeAskEmailUpdates();
       });
   }
   function initAuth(){
